@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دخول التاجر | ولف ولاء</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: #f7f6fa;
+  color: #171522;
+  min-height: 100vh;
+}
+
+header {
+  height: 75px;
+  background: #fff;
+  border-bottom: 1px solid #eeeaf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: #5d36a8;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.home {
+  color: #5d36a8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 18px;
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 440px;
+  padding: 38px 30px;
+  border: 1px solid #eeeaf3;
+  border-radius: 23px;
+  box-shadow: 0 12px 45px rgba(40, 20, 70, 0.07);
+}
+
+.card-logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  background: #f0eafa;
+  color: #5d36a8;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #85818e;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.field {
+  margin-bottom: 21px;
+}
+
+input {
+  width: 100%;
+  height: 53px;
+  border: 1px solid #e4e0ea;
+  border-radius: 12px;
+  padding: 0 15px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  font-family: inherit;
+}
+
+input:focus {
+  border-color: #7651bd;
+  box-shadow: 0 0 0 3px #f0eafa;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-left: 55px;
+}
+
+.show-password {
+  position: absolute;
+  left: 13px;
+  top: 16px;
+  border: 0;
+  background: none;
+  color: #6b4ba6;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3px 0 23px;
+  font-size: 13px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #77717f;
+}
+
+.remember input {
+  width: 15px;
+  height: 15px;
+}
+
+.forgot {
+  color: #6845a9;
+  text-decoration: none;
+}
+
+.submit {
+  width: 100%;
+  height: 54px;
+  background: #5d36a8;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.submit:active {
+  transform: scale(.99);
+}
+
+.notice {
+  display: none;
+  margin-top: 16px;
+  padding: 12px;
+  background: #fff5e8;
+  color: #8b5b19;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.register {
+  text-align: center;
+  margin-top: 26px;
+  color: #85818e;
+  font-size: 14px;
+}
+
+.register a {
+  color: #5d36a8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  color: #aaa5b0;
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media(max-width: 480px) {
+  header { padding: 0 18px; }
+  .login-card { padding: 32px 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">♥</div>
+    <span>ولف ولاء</span>
+  </div>
+  <a class="home" href="index.html">العودة للرئيسية ←</a>
+</header>
+
+<main>
+  <section class="login-card">
+
+    <div class="card-logo">♥</div>
+
+    <h1>مرحباً بعودتك</h1>
+    <p class="subtitle">
+      سجّل دخولك إلى حساب التاجر<br>
+      وأدر برنامج الولاء الخاص بمتجرك
+    </p>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="name@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <div class="password-wrap">
+          <input
+            id="password"
+            type="password"
+            placeholder="أدخل كلمة المرور"
+            autocomplete="current-password"
+            required
+          >
+          <button class="show-password" type="button" onclick="togglePassword()">
+            إظهار
+          </button>
+        </div>
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox">
+          تذكرني
+        </label>
+        <a class="forgot" href="mailto:support@example.com">
+          نسيت كلمة المرور؟
+        </a>
+      </div>
+
+      <button class="submit" type="submit">
+        تسجيل الدخول
+      </button>
+
+      <div class="notice" id="notice">
+        صفحة الدخول جاهزة من ناحية التصميم، لكن تسجيل الدخول الفعلي يحتاج ربط قاعدة البيانات ونظام التحقق.
+      </div>
+
+    </form>
+
+    <div class="register">
+      ليس لديك حساب تاجر؟
+      <a href="merchant-register.html">سجّل متجرك الآن</a>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2026 ولف ولاء — جميع الحقوق محفوظة
+</footer>
+
+<script>
+function togglePassword() {
+  const password = document.getElementById("password");
+  const button = document.querySelector(".show-password");
+
+  if (password.type === "password") {
+    password.type = "text";
+    button.textContent = "إخفاء";
+  } else {
+    password.type = "password";
+    button.textContent = "إظهار";
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("notice").style.display = "block";
+});
+</script>
+
+</body>
+</html>

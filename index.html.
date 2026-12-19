@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ولف ولاء | بطاقة ولاء رقمية لمتجرك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --purple:#54258c;
+  --dark:#291044;
+  --light:#f7f5fa;
+  --text:#17131d;
+  --muted:#777080;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Tajawal',sans-serif;
+  color:var(--text);
+  background:#fff;
+}
+header{
+  height:92px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  border-bottom:1px solid #f0edf3;
+  background:white;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:27px;
+  font-weight:800;
+  color:var(--dark);
+}
+.heart{color:var(--purple);font-size:29px}
+nav{display:flex;align-items:center;gap:28px}
+nav a{
+  text-decoration:none;
+  color:#292331;
+  font-size:16px;
+}
+.btn{
+  background:var(--purple);
+  color:white;
+  border:0;
+  border-radius:14px;
+  padding:15px 25px;
+  font-family:inherit;
+  font-size:17px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+.menu{display:none;font-size:28px;background:none;border:0}
+main{overflow:hidden}
+.stats{
+  width:max-content;
+  max-width:90%;
+  margin:48px auto 28px;
+  border:1px solid #e9e4ef;
+  border-radius:50px;
+  padding:12px 25px;
+  font-size:19px;
+  font-weight:700;
+  color:var(--dark);
+}
+.stats strong{color:var(--purple)}
+.hero{
+  text-align:center;
+  padding:10px 20px 55px;
+}
+h1{
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.35;
+  color:var(--dark);
+  margin:20px auto;
+  font-weight:800;
+}
+h1 span{color:var(--purple)}
+.description{
+  max-width:760px;
+  margin:20px auto 32px;
+  font-size:25px;
+  line-height:1.9;
+  color:#686171;
+}
+.description strong{color:#30233d}
+.hero .btn{
+  border-radius:50px;
+  padding:19px 55px;
+  font-size:23px;
+  box-shadow:0 12px 30px #54258c20;
+}
+.wallets{
+  display:flex;
+  justify-content:center;
+  gap:38px;
+  margin-top:30px;
+  font-size:19px;
+  color:var(--dark);
+}
+.wallets span{white-space:nowrap}
+.cards{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  padding:20px 15px 65px;
+  direction:ltr;
+}
+.loyalty-card{
+  width:320px;
+  min-width:280px;
+  height:440px;
+  padding:25px;
+  border-radius:25px;
+  background:#21182c;
+  color:white;
+  box-shadow:0 15px 35px #25133420;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.loyalty-card:nth-child(2){
+  background:var(--dark);
+  transform:translateY(-15px);
+}
+.loyalty-card:nth-child(3){background:#f0eaf6;color:var(--dark)}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:15px;
+}
+.card-brand{font-size:20px;font-weight:800}
+.stamps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  text-align:center;
+  font-size:29px;
+}
+.stamps span{
+  border:1px solid #ffffff55;
+  border-radius:12px;
+  padding:12px 0;
+}
+.qr{
+  background:white;
+  color:#111;
+  width:125px;
+  height:125px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  border-radius:12px;
+}
+.card-foot{text-align:center;font-size:16px}
+.features{
+  background:var(--light);
+  padding:65px 7%;
+  text-align:center;
+}
+.features h2{font-size:34px;color:var(--dark)}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+.feature{
+  background:white;
+  padding:30px 20px;
+  border-radius:22px;
+}
+.feature .symbol{font-size:35px;color:var(--purple)}
+.feature h3{color:var(--dark)}
+.feature p{color:var(--muted);line-height:1.8}
+footer{
+  text-align:center;
+  padding:35px 15px;
+  background:var(--dark);
+  color:white;
+}
+@media(max-width:700px){
+  header{height:78px;padding:0 20px}
+  nav{display:none}
+  .menu{display:block;color:var(--dark)}
+  .logo{font-size:23px}
+  .stats{font-size:15px;margin-top:30px}
+  .description{font-size:19px}
+  .hero .btn{font-size:19px;padding:17px 35px}
+  .wallets{gap:17px;font-size:15px}
+  .cards{justify-content:flex-start;overflow-x:auto}
+  .loyalty-card{min-width:270px;height:390px}
+  .feature-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="heart">♥</span>
+    <span>ولف ولاء</span>
+  </div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#features">المميزات</a>
+    <a href="#cards">بطاقات الولاء</a>
+    <a href="#merchant">للتجار</a>
+  </nav>
+  <a class="btn" href="#merchant">ابدأ التجربة</a>
+  <button class="menu" onclick="document.getElementById('mobileNav').hidden=!document.getElementById('mobileNav').hidden">☰</button>
+</header>
+
+<div id="mobileNav" hidden style="padding:20px;text-align:center;background:#f7f5fa">
+  <a href="#home">الرئيسية</a> |
+  <a href="#features">المميزات</a> |
+  <a href="#merchant">للتجار</a>
+</div>
+
+<main id="home">
+  <div class="stats">
+    <strong>+280</strong> نشاط يستخدم بطاقات الولاء
+  </div>
+
+  <section class="hero">
+    <h1>
+      خلّ عميلك يرجع لك.<br>
+      <span>مرة ورا مرة.</span>
+    </h1>
+
+    <p class="description">
+      بطاقة ولاء رقمية لمتجرك، بهويتك.
+      يحفظها عميلك في محفظة جواله ويجمع
+      <strong>الأختام والمكافآت</strong>
+      بدون تحميل تطبيق.
+    </p>
+
+    <a class="btn" href="#merchant">جرّب ولف ولاء مجاناً ←</a>
+
+    <div class="wallets">
+      <span>محفظة أبل </span>
+      <span>محفظة جوجل 💳</span>
+    </div>
+  </section>
+
+  <section class="cards" id="cards">
+    <div class="loyalty-card">
+      <div class="card-head">
+        <span>الاسم<br>مقهى ولف</span>
+        <span class="card-brand">ولف ولاء ♥</span>
+      </div>
+      <div class="stamps">
+        <span>♥</span><span>♥</span><span>♥</span>
+        <span>♥</span><span>○</span><span>○</span>
+      </div>
+      <div class="card-foot">المكافأة: قهوة مجانية</div>
+      <div class="qr">▦</div>
+    </div>
+
+    <div class="loyalty-card">
+      <div class="card-head">
+        <span>الاسم<br>متجر تجريبي</span>
+        <span class="card-brand">ولف ولاء ♥</span>
+      </div>
+      <div class="stamps">
+        <span>♥</span><span>♥</span><span>♥</span>
+        <span>♥</span><span>♥</span><span>○</span>
+      </div>
+      <div class="card-foot">المكافأة: هدية مجانية</div>
+      <div class="qr">▦</div>
+    </div>
+
+    <div class="loyalty-card">
+      <div class="card-head">
+        <span>الاسم<br>صالون تجريبي</span>
+        <span class="card-brand">ولف ولاء ♥</span>
+      </div>
+      <div class="stamps">
+        <span>♥</span><span>♥</span><span>○</span>
+        <span>○</span><span>○</span><span>○</span>
+      </div>
+      <div class="card-foot">المكافأة: خدمة مجانية</div>
+      <div class="qr">▦</div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>ولاء عملائك أصبح أسهل</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="symbol">♥</div>
+        <h3>بطاقة رقمية</h3>
+        <p>بطاقة ولاء باسم وشعار وألوان متجرك.</p>
+      </div>
+      <div class="feature">
+        <div class="symbol">▦</div>
+        <h3>مسح QR</h3>
+        <p>تسجيل الزيارات والأختام بسهولة.</p>
+      </div>
+      <div class="feature">
+        <div class="symbol">🎁</div>
+        <h3>مكافآت ذكية</h3>
+        <p>كافئ عملاءك وشجعهم على العودة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="merchant" class="hero">
+    <h1 style="font-size:42px">ابدأ برنامج الولاء لمتجرك</h1>
+    <p class="description">انضم إلى ولف ولاء وامنح عملاءك تجربة مختلفة.</p>
+    <a class="btn" href="merchant-login.html">دخول التاجر</a>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="justify-content:center;color:white">
+    <span class="heart">♥</span> ولف ولاء
+  </div>
+  <p>كل زيارة تستحق مكافأة 💜</p>
+  <small>© 2026 ولف ولاء - جميع الحقوق محفوظة</small>
+</footer>
+
+</body>
+</html>

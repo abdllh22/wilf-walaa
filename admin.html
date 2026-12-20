@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة ولف ولاء</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6fa;color:#211b2d;font-family:Arial,sans-serif}
+header{background:#fff;padding:22px;border-bottom:1px solid #eee}
+header h2{color:#482b78;margin:0}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;border:1px solid #e8e2ef;border-radius:16px;padding:20px;margin-bottom:16px}
+input,button{width:100%;padding:14px;border-radius:10px;font-size:16px;margin-top:10px}
+input{border:1px solid #ddd;background:#fff}
+button{border:0;background:#492c7b;color:white;cursor:pointer}
+button.secondary{background:#eee;color:#333}
+button.reject{background:#a63b48}
+button:disabled{opacity:.5}
+.muted{color:#817b89}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1;min-width:110px}
+#dashboard{display:none}
+.status{color:#805d20;background:#fff5df;padding:6px 10px;border-radius:8px;display:inline-block}
+</style>
+</head>
+<body>
+<header>
+<h2>💜 ولف ولاء | الإدارة العامة</h2>
+<p class="muted">لوحة تحكم مالك المنصة</p>
+</header>
+
+<main>
+<section id="login" class="card">
+<h2>دخول المدير العام</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="login()">تسجيل الدخول</button>
+<p id="loginMessage" class="muted"></p>
+</section>
+
+<section id="dashboard">
+<div class="card">
+<h2>مرحباً بك في الإدارة العامة</h2>
+<div class="row">
+<div class="card">طلبات الانتظار: <b id="pendingCount">0</b></div>
+<div class="card">المقبولة: <b id="approvedCount">0</b></div>
+<div class="card">المرفوضة: <b id="rejectedCount">0</b></div>
+</div>
+<button onclick="loadRequests()">تحديث الطلبات ↻</button>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<h2>طلبات تسجيل التجار</h2>
+<div id="requests"></div>
+</section>
+</main>
+
+<script>
+const db = window.supabase.createClient(
+'https://afymnkgvypiwdncqfxkx.supabase.co',
+'sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb'
+);
+
+let currentUser = null;
+
+async function login(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const msg=document.getElementById('loginMessage');
+
+msg.textContent='جارٍ التحقق...';
+
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){msg.textContent='تعذر تسجيل الدخول: '+error.message;return;}
+
+const {data:admin,error:adminError}=await db
+.from('platform_admins').select('role')
+.eq('user_id',data.user.id).maybeSingle();
+
+if(adminError || !admin || admin.role!=='super_admin'){
+await db.auth.signOut();
+msg.textContent='هذا الحساب غير مصرح له بدخول الإدارة.';
+return;
+}
+
+currentUser=data.user;
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
+loadRequests();
+}
+
+async function loadRequests(){
+const box=document.getElementById('requests');
+box.innerHTML='<div class="card">جارٍ تحميل الطلبات...</div>';
+
+const {data,error}=await db
+.from('merchant_registration_requests')
+.select('*')
+.order('created_at',{ascending:false});
+
+if(error){
+box.innerHTML='<div class="card">تعذر تحميل الطلبات: '+error.message+'</div>';
+return;
+}
+
+const pending=data.filter(x=>x.status==='pending').length;
+const approved=data.filter(x=>x.status==='approved').length;
+const rejected=data.filter(x=>x.status==='rejected').length;
+
+document.getElementById('pendingCount').textContent=pending;
+document.getElementById('approvedCount').textContent=approved;
+document.getElementById('rejectedCount').textContent=rejected;
+
+if(!data.length){
+box.innerHTML='<div class="card">لا توجد طلبات تسجيل حتى الآن.</div>';
+return;
+}
+
+box.innerHTML=data.map(x=>`
+<div class="card">
+<h3>${safe(x.store_name)}</h3>
+<p>صاحب المنشأة: ${safe(x.owner_full_name)}</p>
+<p>الجوال: ${safe(x.phone)}</p>
+<p>البريد: ${safe(x.email)}</p>
+<p>النشاط: ${safe(x.activity_category_code||'غير محدد')}</p>
+<p>الحالة: <span class="status">${safe(x.status)}</span></p>
+<p class="muted">${new Date(x.created_at).toLocaleString('ar-SA')}</p>
+${x.status==='pending'?`
+<div class="row">
+<button onclick="review('${x.id}','approved')">قبول الطلب</button>
+<button class="reject" onclick="review('${x.id}','rejected')">رفض الطلب</button>
+</div>`:''}
+</div>`).join('');
+}
+
+async function review(id,status){
+if(!confirm(status==='approved'?'هل توافق على طلب التاجر؟':'هل تريد رفض الطلب؟'))return;
+
+const {error}=await db
+.from('merchant_registration_requests')
+.update({
+status:status,
+reviewed_by:currentUser.id,
+reviewed_at:new Date().toISOString()
+})
+.eq('id',id)
+.eq('status','pending');
+
+if(error){alert('تعذر تحديث الطلب: '+error.message);return;}
+alert('تم تحديث حالة الطلب.');
+loadRequests();
+}
+
+function safe(value){
+return String(value??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+async function logout(){
+await db.auth.signOut();
+location.reload();
+}
+</script>
+</body>
+</html>

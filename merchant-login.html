@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5d36a8">
 <title>دخول التاجر | ولف ولاء</title>
 
 <style>
@@ -21,7 +22,7 @@ body {
 }
 
 header {
-  height: 75px;
+  min-height: 75px;
   background: #fff;
   border-bottom: 1px solid #eeeaf3;
   display: flex;
@@ -57,7 +58,7 @@ header {
 }
 
 main {
-  min-height: calc(100vh - 75px);
+  min-height: calc(100vh - 115px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,7 +134,7 @@ input:focus {
 }
 
 .password-wrap input {
-  padding-left: 55px;
+  padding-left: 65px;
 }
 
 .show-password {
@@ -170,6 +171,7 @@ input:focus {
 .forgot {
   color: #6845a9;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .submit {
@@ -213,6 +215,11 @@ input:focus {
   text-decoration: none;
 }
 
+.register a:hover,
+.home:hover {
+  text-decoration: underline;
+}
+
 footer {
   text-align: center;
   color: #aaa5b0;
@@ -221,8 +228,13 @@ footer {
 }
 
 @media(max-width: 480px) {
-  header { padding: 0 18px; }
-  .login-card { padding: 32px 22px; }
+  header {
+    padding: 0 18px;
+  }
+
+  .login-card {
+    padding: 32px 22px;
+  }
 }
 </style>
 </head>
@@ -234,7 +246,10 @@ footer {
     <div class="logo">♥</div>
     <span>ولف ولاء</span>
   </div>
-  <a class="home" href="index.html">العودة للرئيسية ←</a>
+
+  <a class="home" href="./index.html">
+    العودة للرئيسية ←
+  </a>
 </header>
 
 <main>
@@ -243,6 +258,7 @@ footer {
     <div class="card-logo">♥</div>
 
     <h1>مرحباً بعودتك</h1>
+
     <p class="subtitle">
       سجّل دخولك إلى حساب التاجر<br>
       وأدر برنامج الولاء الخاص بمتجرك
@@ -254,6 +270,7 @@ footer {
         <label for="email">البريد الإلكتروني</label>
         <input
           id="email"
+          name="email"
           type="email"
           placeholder="name@example.com"
           autocomplete="email"
@@ -263,15 +280,22 @@ footer {
 
       <div class="field">
         <label for="password">كلمة المرور</label>
+
         <div class="password-wrap">
           <input
             id="password"
+            name="password"
             type="password"
             placeholder="أدخل كلمة المرور"
             autocomplete="current-password"
             required
           >
-          <button class="show-password" type="button" onclick="togglePassword()">
+
+          <button
+            class="show-password"
+            type="button"
+            id="togglePassword"
+          >
             إظهار
           </button>
         </div>
@@ -279,10 +303,11 @@ footer {
 
       <div class="options">
         <label class="remember">
-          <input type="checkbox">
+          <input type="checkbox" name="remember">
           تذكرني
         </label>
-        <a class="forgot" href="mailto:support@example.com">
+
+        <a class="forgot" href="register.html">
           نسيت كلمة المرور؟
         </a>
       </div>
@@ -291,15 +316,15 @@ footer {
         تسجيل الدخول
       </button>
 
-      <div class="notice" id="notice">
-        صفحة الدخول جاهزة من ناحية التصميم، لكن تسجيل الدخول الفعلي يحتاج ربط قاعدة البيانات ونظام التحقق.
-      </div>
+      <div class="notice" id="notice" role="status"></div>
 
     </form>
 
     <div class="register">
       ليس لديك حساب تاجر؟
-      <a href="merchant-register.html">سجّل متجرك الآن</a>
+      <a href="./register.html">
+        سجّل متجرك الآن
+      </a>
     </div>
 
   </section>
@@ -310,23 +335,32 @@ footer {
 </footer>
 
 <script>
-function togglePassword() {
+(function() {
+
   const password = document.getElementById("password");
-  const button = document.querySelector(".show-password");
+  const toggle = document.getElementById("togglePassword");
+  const notice = document.getElementById("notice");
+  const loginForm = document.getElementById("loginForm");
 
-  if (password.type === "password") {
-    password.type = "text";
-    button.textContent = "إخفاء";
-  } else {
-    password.type = "password";
-    button.textContent = "إظهار";
-  }
-}
+  toggle.addEventListener("click", function() {
+    if (password.type === "password") {
+      password.type = "text";
+      toggle.textContent = "إخفاء";
+    } else {
+      password.type = "password";
+      toggle.textContent = "إظهار";
+    }
+  });
 
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  document.getElementById("notice").style.display = "block";
-});
+  loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    notice.style.display = "block";
+    notice.textContent =
+      "واجهة الدخول جاهزة، ويلزم ربط نظام المصادقة لتسجيل الدخول الفعلي.";
+  });
+
+})();
 </script>
 
 </body>

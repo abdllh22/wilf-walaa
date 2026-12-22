@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2e83"><title>دخول المشرف | ولف ولاء</title>
+<script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
 *{box-sizing:border-box}:root{--p:#4b2e83;--ink:#251d31;--muted:#81798d;--line:#e8e0f1;--bg:#f8f6fb}
@@ -22,7 +23,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--p);color:#fff;pad
 <button id="submit" type="submit">تسجيل الدخول</button><div id="message" class="msg" role="status" aria-live="polite"></div></form>
 <div class="links"><a href="./supervisor-request.html">طلب انضمام كمشرف</a><a href="./index.html">العودة للموقع</a></div></section><footer>© 2026 ولف ولاء · معن، نبني ولاءك فعل.</footer></main>
 <script>
-(()=>{const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});const form=document.getElementById('loginForm'),btn=document.getElementById('submit'),msg=document.getElementById('message');const show=(t,c)=>{msg.textContent=t;msg.className='msg '+c;};
+(()=>{const db=window.supabase.createClient(window.WILF_SUPABASE_URL,window.WILF_SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});const form=document.getElementById('loginForm'),btn=document.getElementById('submit'),msg=document.getElementById('message');const show=(t,c)=>{msg.textContent=t;msg.className='msg '+c;};
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;btn.disabled=true;btn.textContent='جارٍ التحقق...';msg.style.display='none';
 try{const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim().toLowerCase(),password:document.getElementById('password').value});if(error)throw error;
 const {data:staff,error:staffError}=await db.from('platform_staff').select('role,status').eq('user_id',data.user.id).maybeSingle();

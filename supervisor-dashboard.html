@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2e83"><title>لوحة المشرف | ولف ولاء</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
+<style>
+*{box-sizing:border-box}:root{--p:#4b2e83;--ink:#251d31;--muted:#81798d;--line:#e8e0f1;--bg:#f8f6fb}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--p);font-size:19px;font-weight:800}.heart{width:40px;height:40px;border-radius:13px;background:var(--p);color:#fff;display:grid;place-items:center;font-size:23px}
+button{border:0;border-radius:10px;background:#f0edf4;color:#493b5d;padding:10px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+main{max-width:1120px;margin:28px auto;padding:0 18px 50px}.welcome h1{margin:0;color:var(--p);font-size:25px}.welcome p{margin:8px 0 20px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 4px 18px #28144605}.stat span{font-size:13px;color:var(--muted)}.stat b{display:block;color:var(--p);font-size:25px;margin-top:8px}
+h2{font-size:17px;margin:0 0 12px}.section{margin-top:18px}.section p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:12px}.item{background:#faf8fd;border:1px solid var(--line);border-radius:12px;padding:15px}.item b{display:block;color:var(--p);font-size:14px;margin-bottom:5px}.item span{font-size:12px;color:var(--muted);line-height:1.7}
+.banner{margin-top:20px;background:#f1ebf9;border:1px solid #e5d9f4;border-radius:14px;padding:16px;color:#503477;font-size:13px;line-height:1.9}
+@media(max-width:680px){.grid,.list{grid-template-columns:1fr}header{padding:0 16px}main{margin-top:20px}.welcome h1{font-size:22px}}
+</style></head><body>
+<header><div class="brand"><span class="heart">♥</span><span>ولف ولاء | لوحة المشرف</span></div><button id="logout">تسجيل الخروج</button></header>
+<main><section class="welcome"><h1 id="greeting">مرحبًا بك في لوحة المشرف</h1><p>متابعة عمليات المنصة ورفع التقارير إلى المدير العام.</p></section>
+<div class="grid"><div class="card stat"><span>المتاجر النشطة</span><b>—</b></div><div class="card stat"><span>الاشتراكات التي تحتاج متابعة</span><b>—</b></div><div class="card stat"><span>التقارير المرفوعة</span><b>—</b></div></div>
+<section class="card section"><h2>مهام المشرف</h2><div class="list">
+<div class="item"><b>إدارة التجار</b><span>مراجعة حالة المتاجر والاشتراكات وتجهيز ملاحظات المتابعة.</span></div>
+<div class="item"><b>متابعة موظف السوشال ميديا</b><span>هذه المهمة غير مفعّلة حاليًا، ويمكن إضافتها لاحقًا إذا احتجنا.</span></div>
+<div class="item"><b>التقارير</b><span>إعداد التقارير ورفع التوصيات للمدير العام لاتخاذ القرار النهائي.</span></div>
+</div><div class="banner">صلاحيات المشرف لا تشمل اعتماد الاشتراكات نهائيًا أو إدارة حسابات الموظفين أو تغيير صلاحيات المدير العام. القرارات النهائية تبقى للمدير العام.</div></section>
+</main>
+<script>
+(()=>{const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});
+async function init(){const {data:{session}}=await db.auth.getSession();if(!session){location.replace('./supervisor-login.html');return;}const {data:user}=await db.auth.getUser();const {data:staff,error}=await db.from('platform_staff').select('role,status').eq('user_id',user.user.id).maybeSingle();if(error||!staff||staff.role!=='supervisor'||staff.status!=='active'){await db.auth.signOut();location.replace('./supervisor-login.html');return;}const {data:request}=await db.from('supervisor_registration_requests').select('full_name').eq('user_id',user.user.id).maybeSingle();if(request?.full_name)document.getElementById('greeting').textContent='مرحبًا بك، '+request.full_name;}
+document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();location.replace('./supervisor-login.html');});init();
+})();
+</script></body></html>

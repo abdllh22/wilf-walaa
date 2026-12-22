@@ -83,7 +83,7 @@ button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b
 'use strict';
 const SUPABASE_URL='https://afymnkgvypiwdncqfxkx.supabase.co';
 const SUPABASE_KEY='sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
 const el=id=>document.getElementById(id);
 let currentUser=null, allRequests=[], busy=false;
 
@@ -123,13 +123,35 @@ async function handleLogin(event){
 }
 
 async function restoreSession(){
- const {data,error}=await db.auth.getSession();
- if(error||!data.session)return;
+ clearMessage(el('loginMessage'));
  try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  if(!data.session)return;
   const {data:userData,error:userError}=await db.auth.getUser();
-  if(userError||!userData.user||!(await verifyAdmin(userData.user))){await db.auth.signOut();return;}
-  currentUser=userData.user;showDashboard();await loadRequests();
- }catch(_){await db.auth.signOut();}
+  if(userError)throw userError;
+  if(!userData.user){
+   await db.auth.signOut();
+   showLogin('انتهت صلاحية الجلسة. سجّل الدخول مرة أخرى.');
+   return;
+  }
+  const allowed=await verifyAdmin(userData.user);
+  if(!allowed){
+   await db.auth.signOut();
+   showLogin('هذا الحساب غير مصرح له بدخول الإدارة العامة.');
+   return;
+  }
+  currentUser=userData.user;
+  showDashboard();
+  await loadRequests();
+ }catch(error){
+  // لا نحذف الجلسة عند فشل الشبكة أو تعذر استعلام الصلاحية مؤقتاً.
+  currentUser=null;
+  el('dashboard').style.display='none';
+  el('login').style.display='block';
+  el('logoutBtn').hidden=true;
+  showMessage(el('loginMessage'),'تعذر التحقق من الجلسة حالياً، لكن لم نحذفها. تحقق من الاتصال ثم أعد تحميل الصفحة. التفاصيل: '+(error?.message||'خطأ غير معروف'),'error');
+ }
 }
 
 async function loadRequests(){

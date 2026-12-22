@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلبات المشرفين | ولف ولاء</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
+<style>
+:root{--p:#4b2e83;--ink:#251d31;--muted:#81798d;--line:#e8e0f1;--bg:#f8f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px max(18px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:19px;color:var(--p);font-weight:800}a{color:var(--p);text-decoration:none;font-size:13px;font-weight:700}
+main{max-width:1050px;margin:26px auto;padding:0 16px 45px}.intro{margin-bottom:18px}.intro h1{margin:0;color:var(--p);font-size:24px}.intro p{color:var(--muted);font-size:13px;line-height:1.8}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin:13px 0;box-shadow:0 5px 20px #321a5108}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f3fc;border-radius:12px;padding:14px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:25px;color:var(--p);margin-top:5px}
+h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{font-size:13px;line-height:1.8;overflow-wrap:anywhere}.item b{color:#5c526a}
+.pill{display:inline-block;background:#fff3d9;color:#855d18;padding:5px 10px;border-radius:30px;font-size:12px}
+.actions{display:flex;gap:9px;margin-top:17px}button{border:0;border-radius:10px;padding:11px 17px;background:var(--p);color:#fff;font:inherit;font-weight:700;cursor:pointer}button.reject{background:#a63b48}button:disabled{opacity:.5;cursor:wait}
+.msg{display:none;padding:12px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.7}.msg.error{display:block;background:#fff0f0;color:#a12626}.msg.success{display:block;background:#eaf7ef;color:#17643a}
+.empty{text-align:center;color:var(--muted);padding:30px}.meta{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.card{padding:16px}.actions button{flex:1}}
+</style></head>
+<body>
+<header><div class="brand">♥ ولف ولاء | مراجعة طلبات المشرفين</div><a href="./admin.html">العودة إلى الإدارة العامة ←</a></header>
+<main>
+<div class="intro"><h1>طلبات الانضمام كمشرف</h1><p>هذه الصفحة للمدير العام فقط. لا تُمنح صلاحية المشرف إلا بعد اعتماد الطلب.</p></div>
+<div class="card"><div class="stats"><div class="stat"><span>قيد الانتظار</span><b id="pending">—</b></div><div class="stat"><span>مقبولة</span><b id="approved">—</b></div><div class="stat"><span>مرفوضة</span><b id="rejected">—</b></div></div></div>
+<div id="message" class="msg" role="status" aria-live="polite"></div>
+<div id="list" class="card empty">جارٍ التحقق من صلاحية المدير العام...</div>
+</main>
+<script>
+(() => {
+ const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
+ const $=id=>document.getElementById(id);let admin=null,rows=[],busy=false;
+ const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=v=>{if(!v)return '—';const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('ar-SA');};
+ const msg=(t,type)=>{$('message').textContent=t;$('message').className='msg '+type;};
+ async function init(){
+  const {data:{session},error}=await db.auth.getSession();if(error||!session){location.replace('./admin.html');return;}
+  const {data:userData,error:userError}=await db.auth.getUser();if(userError||!userData.user){location.replace('./admin.html');return;}
+  const {data:role,error:roleError}=await db.from('platform_admins').select('role').eq('user_id',userData.user.id).maybeSingle();
+  if(roleError||role?.role!=='super_admin'){document.body.innerHTML='<main><div class="card">غير مصرح لك بالوصول إلى هذه الصفحة.</div></main>';return;}
+  admin=userData.user;await load();
+ }
+ async function load(){
+  if(busy)return;busy=true;
+  try{
+   const {data,error}=await db.from('supervisor_registration_requests').select('id,user_id,full_name,mobile,national_id,birth_date,status,review_note,created_at').order('created_at',{ascending:false}).limit(300);
+   if(error)throw error;rows=data||[];
+   $('pending').textContent=rows.filter(x=>x.status==='pending').length;
+   $('approved').textContent=rows.filter(x=>x.status==='approved').length;
+   $('rejected').textContent=rows.filter(x=>x.status==='rejected').length;
+   render();
+  }catch(e){msg('تعذر تحميل الطلبات: '+(e.message||'خطأ غير معروف'),'error');$('list').innerHTML='';}
+  finally{busy=false;}
+ }
+ function render(){
+  const pending=rows.filter(x=>x.status==='pending');
+  if(!pending.length){$('list').className='card empty';$('list').textContent='لا توجد طلبات مشرفين بانتظار المراجعة.';return;}
+  $('list').className='';
+  $('list').innerHTML=pending.map(x=>'<article class="card"><h2>'+esc(x.full_name)+'</h2><div class="grid">'+
+   '<div class="item"><b>رقم الجوال:</b> '+esc(x.mobile)+'</div>'+
+   '<div class="item"><b>رقم الهوية / الإقامة:</b> '+esc(x.national_id)+'</div>'+
+   '<div class="item"><b>تاريخ الميلاد:</b> '+date(x.birth_date)+'</div>'+
+   '<div class="item"><b>البريد:</b> '+esc(x.user_id)+'</div>'+
+   '<div class="item"><b>الحالة:</b> <span class="pill">قيد الانتظار</span></div></div>'+
+   '<div class="meta">تاريخ تقديم الطلب: '+new Date(x.created_at).toLocaleString('ar-SA')+'</div>'+
+   '<div class="actions"><button data-id="'+esc(x.id)+'" data-decision="approved">قبول المشرف</button><button class="reject" data-id="'+esc(x.id)+'" data-decision="rejected">رفض الطلب</button></div></article>').join('');
+ }
+ async function review(id,decision){
+  if(busy)return;const row=rows.find(x=>x.id===id);if(!row||row.status!=='pending')return;
+  const verb=decision==='approved'?'قبول':'رفض';if(!confirm('تأكيد '+verb+' طلب '+row.full_name+'؟'))return;
+  const note=decision==='rejected'?(prompt('سبب الرفض (اختياري):','')||''):null;
+  busy=true;document.querySelectorAll('[data-id="'+CSS.escape(id)+'"]').forEach(b=>b.disabled=true);
+  try{
+   const {error}=await db.rpc('review_supervisor_registration',{p_request_id:id,p_decision:decision,p_review_note:note});
+   if(error)throw error;
+   msg(decision==='approved'?'تم قبول المشرف وتفعيل صلاحية حسابه.':'تم رفض طلب الانضمام.','success');
+   await load();
+  }catch(e){msg('تعذر تنفيذ المراجعة: '+(e.message||'تحقق من صلاحيات المدير العام.'),'error');}
+  finally{busy=false;}
+ }
+ $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)review(b.dataset.id,b.dataset.decision);});
+ init();
+})();
+</script></body></html>

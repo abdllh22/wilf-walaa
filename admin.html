@@ -56,7 +56,14 @@ button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b
 <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
 <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="loginBtn" type="submit" style="width:100%;margin-top:18px">تسجيل الدخول</button>
+<button id="forgotPasswordBtn" class="secondary" type="button" style="width:100%;margin-top:10px">نسيت كلمة المرور؟</button>
 <div id="loginMessage" class="message" role="status" aria-live="polite"></div>
+</form>
+<form id="recoveryForm" style="display:none;margin-top:18px">
+<label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+<label for="confirmPassword">تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+<button id="savePasswordBtn" type="submit" style="width:100%;margin-top:14px">حفظ كلمة المرور الجديدة</button>
+<div id="recoveryMessage" class="message" role="status" aria-live="polite"></div>
 </form>
 </section>
 <section id="dashboard">
@@ -102,6 +109,7 @@ async function verifyAdmin(user){
  if(error)throw error;
  return data?.role==='super_admin';
 }
+function showRecoveryForm(){el("loginForm").style.display="none";el("recoveryForm").style.display="block";el("login").style.display="block";el("dashboard").style.display="none";el("logoutBtn").hidden=true;showMessage(el("recoveryMessage"),"أدخل كلمة مرور جديدة لا تقل عن 8 أحرف.","");}
 function showDashboard(){
  el('login').style.display='none';el('dashboard').style.display='block';el('logoutBtn').hidden=false;
 }
@@ -110,6 +118,33 @@ function showLogin(message=''){
  if(message)showMessage(el('loginMessage'),message,'error');
 }
 
+async function sendPasswordRecovery(){
+ clearMessage(el('loginMessage'));
+ const email=el('email').value.trim().toLowerCase();
+ if(email!=='a.binashwan@gmail.com'){showMessage(el('loginMessage'),'أدخل بريد حساب المدير العام المسجل لاستلام رابط الاستعادة.','error');return;}
+ const button=el('forgotPasswordBtn');button.disabled=true;button.textContent='جارٍ إرسال الرابط...';
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+  if(error)throw error;
+  showMessage(el('loginMessage'),'إذا كان البريد مسجلاً ومسموحاً له باستعادة الحساب، فسيصلك رابط الاستعادة. افحص الوارد والرسائل غير المرغوب فيها.','success');
+ }catch(error){showMessage(el('loginMessage'),'تعذر إرسال رابط الاستعادة: '+(error.message||'تحقق من إعدادات البريد ونطاق إعادة التوجيه في Supabase.'),'error');}
+ finally{button.disabled=false;button.textContent='نسيت كلمة المرور؟';}
+}
+async function handlePasswordRecovery(event){
+ event.preventDefault();clearMessage(el('recoveryMessage'));
+ const password=el('newPassword').value,confirm=el('confirmPassword').value;
+ if(password.length<8){showMessage(el('recoveryMessage'),'استخدم 8 أحرف على الأقل.','error');return;}
+ if(password!==confirm){showMessage(el('recoveryMessage'),'كلمتا المرور غير متطابقتين.','error');return;}
+ const button=el('savePasswordBtn');button.disabled=true;button.textContent='جارٍ الحفظ...';
+ try{
+  const {data,error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  showMessage(el('recoveryMessage'),'تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول.','success');
+  el('recoveryForm').style.display='none';el('loginForm').style.display='block';
+  el('email').value=data.user?.email||'a.binashwan@gmail.com';el('password').value='';
+ }catch(error){showMessage(el('recoveryMessage'),'تعذر تحديث كلمة المرور: '+(error.message||'انتهت صلاحية رابط الاستعادة. اطلب رابطاً جديداً.'),'error');}
+ finally{button.disabled=false;button.textContent='حفظ كلمة المرور الجديدة';}
+}
 async function handleLogin(event){
  event.preventDefault();clearMessage(el('loginMessage'));
  const button=el('loginBtn');button.disabled=true;button.textContent='جارٍ التحقق...';
@@ -221,6 +256,8 @@ async function reviewRequest(id,status){
 }
 
 el('loginForm').addEventListener('submit',handleLogin);
+el('forgotPasswordBtn').addEventListener('click',sendPasswordRecovery);
+el('recoveryForm').addEventListener('submit',handlePasswordRecovery);
 el('refreshBtn').addEventListener('click',loadRequests);
 el('statusFilter').addEventListener('change',renderRequests);
 el('searchInput').addEventListener('input',renderRequests);
@@ -230,6 +267,7 @@ el('requests').addEventListener('click',event=>{
 });
 el('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload();});
 db.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){showRecoveryForm();}
  if(event==='SIGNED_OUT'){showLogin();}
 });
 restoreSession();

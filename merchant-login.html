@@ -27,13 +27,13 @@ footer{text-align:center;color:#aaa5b0;font-size:12px;padding:20px}@media(max-wi
 <form id="loginForm">
 <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="username" required></div>
 <div class="field"><label for="password">كلمة المرور</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required><button class="show-password" type="button" id="togglePassword">إظهار</button></div></div>
-<div class="options"><label class="remember"><input type="checkbox" name="remember"> تذكرني</label><a class="forgot" href="./register.html">مساعدة في الدخول</a></div>
+<div class="options"><label class="remember"><input type="checkbox" name="remember"> تذكرني</label><span class="forgot" title="استعادة كلمة المرور ستتاح بعد إعداد البريد الرسمي">استعادة كلمة المرور قريباً</span></div>
 <button class="submit" id="submitBtn" type="submit">تسجيل الدخول</button><div class="notice" id="notice" role="status" aria-live="polite"></div>
 </form><div class="register">ليس لديك حساب تاجر؟ <a href="./register.html">سجّل متجرك الآن</a></div></section></main>
 <footer>© 2026 ولف ولاء — جميع الحقوق محفوظة</footer>
 <script>
 (() => {
- const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:document.querySelector('[name=remember]').checked,detectSessionInUrl:true}});
  const form=document.getElementById('loginForm'), notice=document.getElementById('notice'), button=document.getElementById('submitBtn');
  const show=(text,type='')=>{notice.textContent=text;notice.className='notice'+(type?' '+type:'');notice.style.display='block';};
  document.getElementById('togglePassword').addEventListener('click',()=>{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';document.getElementById('togglePassword').textContent=p.type==='password'?'إظهار':'إخفاء';});

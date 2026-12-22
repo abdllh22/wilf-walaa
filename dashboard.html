@@ -349,5 +349,25 @@
       alert('تم حفظ إعدادات بطاقة الولاء بنجاح');
     }
   </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
+<script>
+(() => {
+ const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const guard=document.createElement('div');
+ guard.id='authGuard';guard.style.cssText='position:fixed;inset:0;z-index:9999;background:#F8F7FC;display:grid;place-items:center;color:#4C1D95;font:600 16px Tajawal,sans-serif';
+ guard.textContent='جارٍ التحقق من صلاحية الدخول...';document.body.appendChild(guard);
+ (async()=>{
+  const {data:{session},error}=await db.auth.getSession();
+  if(error||!session){window.location.replace('./merchant-login.html');return;}
+  const {data:request,error:requestError}=await db.from('merchant_registration_requests').select('status').eq('user_id',session.user.id).maybeSingle();
+  if(requestError||!request||request.status!=='approved'){await db.auth.signOut();window.location.replace('./merchant-login.html');return;}
+  const {data:members,error:memberError}=await db.from('organization_members').select('organization_id').eq('user_id',session.user.id).eq('role','owner').eq('status','active').limit(1);
+  if(memberError||!members?.length){await db.auth.signOut();window.location.replace('./merchant-login.html');return;}
+  const {data:org,error:orgError}=await db.from('organizations').select('id').eq('id',members[0].organization_id).eq('status','active').maybeSingle();
+  if(orgError||!org){await db.auth.signOut();window.location.replace('./merchant-login.html');return;}
+  guard.remove();
+ })();
+})();
+</script>
 </body>
 </html>

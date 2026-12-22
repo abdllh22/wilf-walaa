@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b2e83">
 <title>طلب الانضمام كمشرف | ولف ولاء</title>
+<script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
 :root{--p:#4b2e83;--p2:#6543a0;--ink:#241b32;--muted:#81798d;--line:#e8e0f1;--bg:#f8f6fb}
@@ -47,7 +48,7 @@ footer{text-align:center;color:#9b94a4;font-size:12px;margin-top:20px}
 </section><footer>© 2026 ولف ولاء · معن، نبني ولاءك فعل.</footer></main>
 <script>
 (() => {
- const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const db=window.supabase.createClient(window.WILF_SUPABASE_URL,window.WILF_SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
  const form=document.getElementById('form'),button=document.getElementById('submit'),message=document.getElementById('message');
  const show=(text,type)=>{message.textContent=text;message.className='message '+type;};
  const maxDate=new Date();maxDate.setFullYear(maxDate.getFullYear()-18);document.getElementById('birthDate').max=maxDate.toISOString().slice(0,10);

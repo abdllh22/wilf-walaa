@@ -47,7 +47,7 @@ button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b
 <body>
 <header>
 <div class="brand"><div class="logo">♥</div><div><h1>ولف ولاء | الإدارة العامة</h1><p>إدارة ومراجعة طلبات تسجيل التجار</p></div></div>
-<div class="top-actions"><button id="logoutBtn" class="secondary" type="button" hidden>تسجيل الخروج</button></div>
+<div class="top-actions"><a id="supervisorRequestsLink" href="./supervisor-requests-admin.html" style="display:inline-block;padding:11px 13px;border-radius:10px;background:#f0edf4;color:#493b5d;text-decoration:none;font-size:13px;font-weight:700" hidden>طلبات المشرفين</a><button id="logoutBtn" class="secondary" type="button" hidden>تسجيل الخروج</button></div>
 </header>
 <main>
 <section id="login" class="card login-card">
@@ -111,10 +111,10 @@ async function verifyAdmin(user){
 }
 function showRecoveryForm(){el("loginForm").style.display="none";el("recoveryForm").style.display="block";el("login").style.display="block";el("dashboard").style.display="none";el("logoutBtn").hidden=true;showMessage(el("recoveryMessage"),"أدخل كلمة مرور جديدة لا تقل عن 8 أحرف.","");}
 function showDashboard(){
- el('login').style.display='none';el('dashboard').style.display='block';el('logoutBtn').hidden=false;
+ el('login').style.display='none';el('dashboard').style.display='block';el('logoutBtn').hidden=false;el('supervisorRequestsLink').hidden=false;
 }
 function showLogin(message=''){
- currentUser=null;el('dashboard').style.display='none';el('login').style.display='block';el('logoutBtn').hidden=true;
+ currentUser=null;el('dashboard').style.display='none';el('login').style.display='block';el('logoutBtn').hidden=true;el('supervisorRequestsLink').hidden=true;
  if(message)showMessage(el('loginMessage'),message,'error');
 }
 

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4B2E83">
 <title>تسجيل تاجر جديد | ولف ولاء</title>
+<script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -79,8 +80,8 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
 </section></main><footer>© 2026 ولف ولاء - جميع الحقوق محفوظة</footer>
 <script>
 (() => {
-  const SUPABASE_URL = 'https://afymnkgvypiwdncqfxkx.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb';
+  const SUPABASE_URL = window.WILF_SUPABASE_URL;
+  const SUPABASE_PUBLISHABLE_KEY = window.WILF_SUPABASE_PUBLISHABLE_KEY;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
   });

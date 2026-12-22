@@ -1,170 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة ولف ولاء</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#4b2e83">
+<title>إدارة طلبات التجار | ولف ولاء</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f6fa;color:#211b2d;font-family:Arial,sans-serif}
-header{background:#fff;padding:22px;border-bottom:1px solid #eee}
-header h2{color:#482b78;margin:0}
-main{max-width:1000px;margin:25px auto;padding:15px}
-.card{background:white;border:1px solid #e8e2ef;border-radius:16px;padding:20px;margin-bottom:16px}
-input,button{width:100%;padding:14px;border-radius:10px;font-size:16px;margin-top:10px}
-input{border:1px solid #ddd;background:#fff}
-button{border:0;background:#492c7b;color:white;cursor:pointer}
-button.secondary{background:#eee;color:#333}
-button.reject{background:#a63b48}
-button:disabled{opacity:.5}
-.muted{color:#817b89}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1;min-width:110px}
+:root{--purple:#4b2e83;--purple2:#6543a0;--ink:#211b2d;--muted:#817b89;--line:#e9e3ef;--bg:#f7f6fa}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:#fff;padding:19px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-size:24px}
+header h1{font-size:20px;color:var(--purple);margin:0}header p{font-size:12px;color:var(--muted);margin:5px 0 0}
+main{max-width:1120px;margin:28px auto;padding:0 18px 45px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px rgba(40,20,70,.025)}
+.login-card{max-width:460px;margin:55px auto;padding:30px}
+h2{font-size:19px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ded8e7;border-radius:10px;font:inherit;font-size:14px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px #f0eafa}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--purple);color:white;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.06)}button:disabled{opacity:.55;cursor:wait}
+button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b48}button.refresh{background:#fff;color:var(--purple);border:1px solid #d9cfe8}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1;min-width:125px}
 #dashboard{display:none}
-.status{color:#805d20;background:#fff5df;padding:6px 10px;border-radius:8px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}
+.stat span{display:block;color:var(--muted);font-size:13px}.stat b{display:block;color:var(--purple);font-size:26px;margin-top:7px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0}
+.toolbar select{width:auto;min-width:165px}.toolbar .spacer{flex:1}
+.request h3{margin:0 0 14px;color:var(--purple);font-size:18px}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.detail{font-size:13px;line-height:1.8;overflow-wrap:anywhere}.detail strong{color:#51475e}
+.pill{display:inline-block;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700;background:#fff3d9;color:#875b17}
+.pill.approved{background:#e8f6ed;color:#17643a}.pill.rejected{background:#ffeded;color:#a12626}
+.meta{color:var(--muted);font-size:12px;margin-top:14px}
+.review-note{margin-top:12px;background:#f8f6fb;padding:11px;border-radius:10px;font-size:13px;white-space:pre-wrap}
+.message{display:none;padding:12px 14px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.7;background:#fff4e4;color:#80551a}
+.message.error{display:block;background:#fff0f0;color:#a12626}.message.success{display:block;background:#eaf8ef;color:#17643a}
+.empty{text-align:center;color:var(--muted);padding:35px 12px}
+.muted{color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}
+@media(max-width:650px){header{padding:15px 18px}header h1{font-size:17px}.stats{grid-template-columns:1fr}.details{grid-template-columns:1fr}.login-card{margin:25px auto;padding:23px}.toolbar select{width:100%}.top-actions{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header>
-<h2>💜 ولف ولاء | الإدارة العامة</h2>
-<p class="muted">لوحة تحكم مالك المنصة</p>
+<div class="brand"><div class="logo">♥</div><div><h1>ولف ولاء | الإدارة العامة</h1><p>إدارة ومراجعة طلبات تسجيل التجار</p></div></div>
+<div class="top-actions"><button id="logoutBtn" class="secondary" type="button" hidden>تسجيل الخروج</button></div>
 </header>
-
 <main>
-<section id="login" class="card">
+<section id="login" class="card login-card">
 <h2>دخول المدير العام</h2>
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button onclick="login()">تسجيل الدخول</button>
-<p id="loginMessage" class="muted"></p>
+<form id="loginForm">
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="loginBtn" type="submit" style="width:100%;margin-top:18px">تسجيل الدخول</button>
+<div id="loginMessage" class="message" role="status" aria-live="polite"></div>
+</form>
 </section>
-
 <section id="dashboard">
 <div class="card">
-<h2>مرحباً بك في الإدارة العامة</h2>
-<div class="row">
-<div class="card">طلبات الانتظار: <b id="pendingCount">0</b></div>
-<div class="card">المقبولة: <b id="approvedCount">0</b></div>
-<div class="card">المرفوضة: <b id="rejectedCount">0</b></div>
-</div>
-<button onclick="loadRequests()">تحديث الطلبات ↻</button>
-<button class="secondary" onclick="logout()">تسجيل الخروج</button>
-</div>
-
 <h2>طلبات تسجيل التجار</h2>
-<div id="requests"></div>
+<p class="muted" style="font-size:13px;margin-top:-8px">تتم قراءة الطلبات وتحديث حالتها مباشرة من قاعدة بيانات Supabase. لا يتم تفعيل المتجر إلا بعد اعتماد المدير العام.</p>
+<div class="stats">
+<div class="stat"><span>طلبات الانتظار</span><b id="pendingCount">—</b></div>
+<div class="stat"><span>المقبولة</span><b id="approvedCount">—</b></div>
+<div class="stat"><span>المرفوضة</span><b id="rejectedCount">—</b></div>
+</div>
+<div class="toolbar">
+<select id="statusFilter" aria-label="تصفية حسب الحالة"><option value="all">كل الطلبات</option><option value="pending">قيد الانتظار</option><option value="approved">مقبولة</option><option value="rejected">مرفوضة</option></select>
+<input id="searchInput" type="search" placeholder="بحث باسم المتجر أو المالك أو البريد" style="flex:1;min-width:210px">
+<button id="refreshBtn" class="refresh" type="button">تحديث ↻</button>
+</div>
+<div id="loadMessage" class="message" role="status" aria-live="polite"></div>
+</div>
+<div id="requests" aria-live="polite"></div>
 </section>
 </main>
-
 <script>
-const db = window.supabase.createClient(
-'https://afymnkgvypiwdncqfxkx.supabase.co',
-'sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb'
-);
+(() => {
+'use strict';
+const SUPABASE_URL='https://afymnkgvypiwdncqfxkx.supabase.co';
+const SUPABASE_KEY='sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+const el=id=>document.getElementById(id);
+let currentUser=null, allRequests=[], busy=false;
 
-let currentUser = null;
+function showMessage(node,text,type=''){
+ node.textContent=text;node.className='message'+(type?' '+type:'');node.style.display='block';
+}
+function clearMessage(node){node.textContent='';node.className='message';node.style.display='none';}
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function statusLabel(status){return status==='approved'?'مقبول':status==='rejected'?'مرفوض':'قيد الانتظار';}
+function dateLabel(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ar-SA',{dateStyle:'medium',timeStyle:'short'});}
+function isAdminError(error){return error?.code==='42501'||/permission|not allowed|row-level|JWT/i.test(error?.message||'');}
 
-async function login(){
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
-const msg=document.getElementById('loginMessage');
-
-msg.textContent='جارٍ التحقق...';
-
-const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error){msg.textContent='تعذر تسجيل الدخول: '+error.message;return;}
-
-const {data:admin,error:adminError}=await db
-.from('platform_admins').select('role')
-.eq('user_id',data.user.id).maybeSingle();
-
-if(adminError || !admin || admin.role!=='super_admin'){
-await db.auth.signOut();
-msg.textContent='هذا الحساب غير مصرح له بدخول الإدارة.';
-return;
+async function verifyAdmin(user){
+ if(!user?.id)return false;
+ const {data,error}=await db.from('platform_admins').select('role').eq('user_id',user.id).maybeSingle();
+ if(error)throw error;
+ return data?.role==='super_admin';
+}
+function showDashboard(){
+ el('login').style.display='none';el('dashboard').style.display='block';el('logoutBtn').hidden=false;
+}
+function showLogin(message=''){
+ currentUser=null;el('dashboard').style.display='none';el('login').style.display='block';el('logoutBtn').hidden=true;
+ if(message)showMessage(el('loginMessage'),message,'error');
 }
 
-currentUser=data.user;
-document.getElementById('login').style.display='none';
-document.getElementById('dashboard').style.display='block';
-loadRequests();
+async function handleLogin(event){
+ event.preventDefault();clearMessage(el('loginMessage'));
+ const button=el('loginBtn');button.disabled=true;button.textContent='جارٍ التحقق...';
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:el('email').value.trim().toLowerCase(),password:el('password').value});
+  if(error)throw error;
+  if(!(await verifyAdmin(data.user))){await db.auth.signOut();showMessage(el('loginMessage'),'هذا الحساب غير مصرح له بدخول الإدارة العامة.','error');return;}
+  currentUser=data.user;showDashboard();await loadRequests();
+ }catch(error){showMessage(el('loginMessage'),isAdminError(error)?'تعذر التحقق من صلاحية المدير. راجع سياسات قاعدة البيانات.':'تعذر تسجيل الدخول: '+(error.message||'خطأ غير معروف'),'error');}
+ finally{button.disabled=false;button.textContent='تسجيل الدخول';}
+}
+
+async function restoreSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error||!data.session)return;
+ try{
+  const {data:userData,error:userError}=await db.auth.getUser();
+  if(userError||!userData.user||!(await verifyAdmin(userData.user))){await db.auth.signOut();return;}
+  currentUser=userData.user;showDashboard();await loadRequests();
+ }catch(_){await db.auth.signOut();}
 }
 
 async function loadRequests(){
-const box=document.getElementById('requests');
-box.innerHTML='<div class="card">جارٍ تحميل الطلبات...</div>';
-
-const {data,error}=await db
-.from('merchant_registration_requests')
-.select('*')
-.order('created_at',{ascending:false});
-
-if(error){
-box.innerHTML='<div class="card">تعذر تحميل الطلبات: '+error.message+'</div>';
-return;
+ if(!currentUser||busy)return;
+ busy=true;clearMessage(el('loadMessage'));el('requests').innerHTML='<div class="card empty">جارٍ تحميل الطلبات من قاعدة البيانات...</div>';
+ try{
+  const {data,error}=await db.from('merchant_registration_requests')
+   .select('id,user_id,owner_full_name,store_name,phone,email,activity_category_code,activity_subcategory_code,form_data,status,review_note,reviewed_at,created_at')
+   .order('created_at',{ascending:false}).limit(300);
+  if(error)throw error;
+  allRequests=data||[];
+  el('pendingCount').textContent=allRequests.filter(x=>x.status==='pending').length;
+  el('approvedCount').textContent=allRequests.filter(x=>x.status==='approved').length;
+  el('rejectedCount').textContent=allRequests.filter(x=>x.status==='rejected').length;
+  renderRequests();
+ }catch(error){
+  el('requests').innerHTML='';
+  showMessage(el('loadMessage'),isAdminError(error)?'ليس لديك صلاحية قراءة الطلبات. تأكد من تسجيل الدخول بسياسة المدير العام.':'تعذر تحميل الطلبات: '+(error.message||'خطأ غير معروف'),'error');
+ }finally{busy=false;}
 }
 
-const pending=data.filter(x=>x.status==='pending').length;
-const approved=data.filter(x=>x.status==='approved').length;
-const rejected=data.filter(x=>x.status==='rejected').length;
-
-document.getElementById('pendingCount').textContent=pending;
-document.getElementById('approvedCount').textContent=approved;
-document.getElementById('rejectedCount').textContent=rejected;
-
-if(!data.length){
-box.innerHTML='<div class="card">لا توجد طلبات تسجيل حتى الآن.</div>';
-return;
+function renderRequests(){
+ const status=el('statusFilter').value, term=el('searchInput').value.trim().toLocaleLowerCase('ar');
+ const rows=allRequests.filter(x=>(status==='all'||x.status===status)&&(!term||[x.store_name,x.owner_full_name,x.email,x.phone].some(v=>String(v||'').toLocaleLowerCase('ar').includes(term))));
+ if(!rows.length){el('requests').innerHTML='<div class="card empty">لا توجد طلبات مطابقة لهذا الاختيار.</div>';return;}
+ el('requests').innerHTML=rows.map(x=>{
+  const city=x.form_data&&typeof x.form_data==='object'?x.form_data.city:'';
+  const activity=[x.activity_category_code,x.activity_subcategory_code].filter(Boolean).join(' / ')||'غير محدد';
+  const actions=x.status==='pending'?'<div class="actions" style="margin-top:16px"><button type="button" data-review="approved" data-id="'+safe(x.id)+'">اعتماد الطلب</button><button type="button" class="reject" data-review="rejected" data-id="'+safe(x.id)+'">رفض الطلب</button></div>':'';
+  return '<article class="card request"><h3>'+safe(x.store_name)+'</h3><div class="details">'+
+   '<div class="detail"><strong>صاحب المتجر:</strong> '+safe(x.owner_full_name)+'</div>'+
+   '<div class="detail"><strong>رقم الجوال:</strong> '+safe(x.phone)+'</div>'+
+   '<div class="detail"><strong>البريد:</strong> '+safe(x.email)+'</div>'+
+   '<div class="detail"><strong>النشاط:</strong> '+safe(activity)+'</div>'+
+   (city?'<div class="detail"><strong>المدينة:</strong> '+safe(city)+'</div>':'')+
+   '<div class="detail"><strong>الحالة:</strong> <span class="pill '+safe(x.status)+'">'+statusLabel(x.status)+'</span></div>'+
+   '</div><div class="meta">تاريخ الطلب: '+dateLabel(x.created_at)+(x.reviewed_at?' · تاريخ المراجعة: '+dateLabel(x.reviewed_at):'')+'</div>'+
+   (x.review_note?'<div class="review-note"><strong>ملاحظة المراجعة:</strong> '+safe(x.review_note)+'</div>':'')+actions+'</article>';
+ }).join('');
 }
 
-box.innerHTML=data.map(x=>`
-<div class="card">
-<h3>${safe(x.store_name)}</h3>
-<p>صاحب المنشأة: ${safe(x.owner_full_name)}</p>
-<p>الجوال: ${safe(x.phone)}</p>
-<p>البريد: ${safe(x.email)}</p>
-<p>النشاط: ${safe(x.activity_category_code||'غير محدد')}</p>
-<p>الحالة: <span class="status">${safe(x.status)}</span></p>
-<p class="muted">${new Date(x.created_at).toLocaleString('ar-SA')}</p>
-${x.status==='pending'?`
-<div class="row">
-<button onclick="review('${x.id}','approved')">قبول الطلب</button>
-<button class="reject" onclick="review('${x.id}','rejected')">رفض الطلب</button>
-</div>`:''}
-</div>`).join('');
+async function reviewRequest(id,status){
+ if(busy||!currentUser)return;
+ const item=allRequests.find(x=>x.id===id);
+ if(!item||item.status!=='pending')return;
+ const verb=status==='approved'?'اعتماد':'رفض';
+ if(!window.confirm('هل تؤكد '+verb+' طلب متجر «'+item.store_name+'»؟'))return;
+ let note='';
+ if(status==='rejected'){
+  note=window.prompt('اكتب سبب الرفض (اختياري):','')||'';
+ }
+ busy=true;
+ const buttons=[...document.querySelectorAll('[data-id="'+CSS.escape(id)+'"]')];buttons.forEach(b=>b.disabled=true);
+ try{
+  const {data,error}=await db.from('merchant_registration_requests').update({
+   status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString(),review_note:note.trim()||null
+  }).eq('id',id).eq('status','pending').select('id,status,reviewed_at').maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error('لم يتم تحديث الطلب. ربما تمت مراجعته مسبقاً أو انتهت صلاحيتك.');
+  await loadRequests();
+  showMessage(el('loadMessage'),status==='approved'?'تم اعتماد الطلب وتفعيل المؤسسة وعضوية صاحب المتجر.':'تم رفض الطلب وتعليق المؤسسة وعضوية صاحب المتجر.','success');
+ }catch(error){
+  showMessage(el('loadMessage'),isAdminError(error)?'رفضت قاعدة البيانات العملية لعدم توفر صلاحية المدير العام.':'تعذر '+verb+' الطلب: '+(error.message||'خطأ غير معروف'),'error');
+  buttons.forEach(b=>b.disabled=false);
+ }finally{busy=false;}
 }
 
-async function review(id,status){
-if(!confirm(status==='approved'?'هل توافق على طلب التاجر؟':'هل تريد رفض الطلب؟'))return;
-
-const {error}=await db
-.from('merchant_registration_requests')
-.update({
-status:status,
-reviewed_by:currentUser.id,
-reviewed_at:new Date().toISOString()
-})
-.eq('id',id)
-.eq('status','pending');
-
-if(error){alert('تعذر تحديث الطلب: '+error.message);return;}
-alert('تم تحديث حالة الطلب.');
-loadRequests();
-}
-
-function safe(value){
-return String(value??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;',
-'"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-async function logout(){
-await db.auth.signOut();
-location.reload();
-}
+el('loginForm').addEventListener('submit',handleLogin);
+el('refreshBtn').addEventListener('click',loadRequests);
+el('statusFilter').addEventListener('change',renderRequests);
+el('searchInput').addEventListener('input',renderRequests);
+el('requests').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-review]');
+ if(button)reviewRequest(button.dataset.id,button.dataset.review);
+});
+el('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload();});
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){showLogin();}
+});
+restoreSession();
+})();
 </script>
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,466 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4B2E83">
 <title>تسجيل تاجر جديد | ولف ولاء</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-  Tahoma, Arial, sans-serif;
-  background: #f7f6fa;
-  color: #20152f;
-  min-height: 100vh;
-  padding: 20px;
-}
-
-header {
-  max-width: 1100px;
-  margin: auto;
-  padding: 15px 5px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #4B2E83;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: #4B2E83;
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
-}
-
-.home {
-  color: #5d36a8;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.container {
-  width: 100%;
-  max-width: 540px;
-  margin: 25px auto;
-  background: white;
-  padding: 35px 30px;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-  border: 1px solid #eeeaf3;
-}
-
-.heading {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.heading .icon {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 16px;
-  border-radius: 20px;
-  background: #f0eafa;
-  color: #4B2E83;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-}
-
-.heading h1 {
-  color: #32194f;
-  font-size: 26px;
-  margin-bottom: 10px;
-}
-
-.heading p {
-  color: #898393;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.form-group {
-  margin-bottom: 19px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 9px;
-}
-
-input, select {
-  width: 100%;
-  height: 52px;
-  border: 1px solid #e4dfeb;
-  border-radius: 12px;
-  padding: 0 14px;
-  background: white;
-  color: #241936;
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #7651bd;
-  box-shadow: 0 0 0 3px #f0eafa;
-}
-
-input::placeholder {
-  color: #aaa4b2;
-}
-
-.password-wrap {
-  position: relative;
-}
-
-.password-wrap input {
-  padding-left: 65px;
-}
-
-.toggle {
-  position: absolute;
-  left: 12px;
-  top: 16px;
-  background: none;
-  border: none;
-  color: #6845a9;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.hint {
-  color: #9992a2;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.terms {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin: 20px 0;
-  color: #77717f;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.terms input {
-  width: 17px;
-  height: 17px;
-  margin-top: 3px;
-  flex-shrink: 0;
-}
-
-.terms label {
-  margin: 0;
-  font-weight: 400;
-}
-
-.terms a {
-  color: #5d36a8;
-  text-decoration: none;
-}
-
-.submit {
-  width: 100%;
-  height: 55px;
-  border: none;
-  border-radius: 13px;
-  background: #5d36a8;
-  color: white;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.submit:hover {
-  background: #48277f;
-}
-
-.message {
-  display: none;
-  margin-top: 17px;
-  padding: 14px;
-  border-radius: 11px;
-  font-size: 13px;
-  line-height: 1.8;
-  background: #fff5e8;
-  color: #855817;
-}
-
-.login {
-  text-align: center;
-  margin-top: 24px;
-  font-size: 14px;
-  color: #88818f;
-}
-
-.login a {
-  color: #5d36a8;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #aaa5b0;
-  font-size: 12px;
-}
-
-@media(max-width: 480px) {
-  .container {
-    padding: 28px 20px;
-  }
-
-  .heading h1 {
-    font-size: 23px;
-  }
-
-  header {
-    padding: 10px 0;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f6fa;color:#20152f;min-height:100vh;padding:20px}
+header{max-width:1100px;margin:auto;padding:15px 5px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;color:#4B2E83;font-size:22px;font-weight:800}
+.logo{width:42px;height:42px;border-radius:13px;background:#4B2E83;color:white;display:grid;place-items:center;font-size:24px}
+.home{color:#5d36a8;text-decoration:none;font-size:14px;font-weight:700}
+.container{width:100%;max-width:540px;margin:25px auto;background:white;padding:35px 30px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.05);border:1px solid #eeeaf3}
+.heading{text-align:center;margin-bottom:28px}
+.heading .icon{width:65px;height:65px;margin:0 auto 16px;border-radius:20px;background:#f0eafa;color:#4B2E83;display:grid;place-items:center;font-size:30px}
+.heading h1{color:#32194f;font-size:26px;margin-bottom:10px}
+.heading p{color:#898393;font-size:14px;line-height:1.8}
+.form-group{margin-bottom:19px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}
+input,select{width:100%;height:52px;border:1px solid #e4dfeb;border-radius:12px;padding:0 14px;background:white;color:#241936;font-family:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#7651bd;box-shadow:0 0 0 3px #f0eafa}
+input::placeholder{color:#aaa4b2}
+.password-wrap{position:relative}
+.password-wrap input{padding-left:65px}
+.toggle{position:absolute;left:12px;top:16px;background:none;border:none;color:#6845a9;font-size:13px;cursor:pointer}
+.hint{color:#9992a2;font-size:12px;margin-top:7px}
+.terms{display:flex;align-items:flex-start;gap:9px;margin:20px 0;color:#77717f;font-size:13px;line-height:1.8}
+.terms input{width:17px;height:17px;margin-top:3px;flex-shrink:0}
+.terms label{margin:0;font-weight:400}
+.terms a,.login a{color:#5d36a8;text-decoration:none}
+.submit{width:100%;height:55px;border:none;border-radius:13px;background:#5d36a8;color:white;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.submit:disabled{opacity:.65;cursor:wait}
+.message{display:none;margin-top:17px;padding:14px;border-radius:11px;font-size:13px;line-height:1.8;background:#fff5e8;color:#855817}
+.message.success{background:#eaf8ef;color:#17643a}
+.message.error{background:#fff0f0;color:#a12626}
+.login{text-align:center;margin-top:24px;font-size:14px;color:#88818f}
+footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
+@media(max-width:480px){.container{padding:28px 20px}.heading h1{font-size:23px}header{padding:10px 0}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="brand">
-    <div class="logo">♥</div>
-    <span>ولف ولاء</span>
-  </div>
-
-  <a class="home" href="./index.html">
-    الرئيسية ←
-  </a>
-</header>
-
-<main>
-<section class="container">
-
-  <div class="heading">
-    <div class="icon">♥</div>
-    <h1>أنشئ حساب متجرك</h1>
-    <p>
-      انضم إلى ولف ولاء وابدأ برنامج مكافآت عملائك
-      واجعل كل زيارة سبباً للعودة.
-    </p>
-  </div>
-
-  <form id="registerForm">
-
-    <div class="form-group">
-      <label for="ownerName">اسم صاحب المتجر</label>
-      <input
-        id="ownerName"
-        name="ownerName"
-        type="text"
-        placeholder="الاسم الكامل"
-        autocomplete="name"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="storeName">اسم المتجر</label>
-      <input
-        id="storeName"
-        name="storeName"
-        type="text"
-        placeholder="أدخل اسم متجرك"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="phone">رقم الجوال</label>
-      <input
-        id="phone"
-        name="phone"
-        type="tel"
-        inputmode="tel"
-        placeholder="05xxxxxxxx"
-        pattern="05[0-9]{8}"
-        maxlength="10"
-        autocomplete="tel"
-        required
-      >
-      <p class="hint">أدخل رقم جوال سعودي مكوناً من 10 أرقام.</p>
-    </div>
-
-    <div class="form-group">
-      <label for="email">البريد الإلكتروني</label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        placeholder="name@example.com"
-        autocomplete="email"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="activity">نشاط المتجر</label>
-      <select id="activity" name="activity" required>
-        <option value="">اختر نشاط متجرك</option>
-        <option value="cafe">مقهى</option>
-        <option value="restaurant">مطعم</option>
-        <option value="carwash">مغسلة سيارات</option>
-        <option value="laundry">مغسلة ملابس</option>
-        <option value="salon">صالون تجميل</option>
-        <option value="barbershop">حلاق</option>
-        <option value="other">نشاط آخر</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="city">المدينة</label>
-      <input
-        id="city"
-        name="city"
-        type="text"
-        placeholder="مثال: الرياض"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="password">كلمة المرور</label>
-      <div class="password-wrap">
-        <input
-          id="password"
-          name="password"
-          type="password"
-          placeholder="أنشئ كلمة مرور"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
-        <button class="toggle" type="button" data-target="password">
-          إظهار
-        </button>
-      </div>
-      <p class="hint">يجب ألا تقل كلمة المرور عن 8 أحرف.</p>
-    </div>
-
-    <div class="form-group">
-      <label for="confirmPassword">تأكيد كلمة المرور</label>
-      <div class="password-wrap">
-        <input
-          id="confirmPassword"
-          name="confirmPassword"
-          type="password"
-          placeholder="أعد كتابة كلمة المرور"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
-        <button class="toggle" type="button" data-target="confirmPassword">
-          إظهار
-        </button>
-      </div>
-    </div>
-
-    <div class="terms">
-      <input id="agree" type="checkbox" required>
-      <label for="agree">
-        أوافق على الشروط والأحكام وسياسة الخصوصية الخاصة بمنصة
-        <a href="#" id="termsLink">ولف ولاء</a>.
-      </label>
-    </div>
-
-    <button class="submit" type="submit">
-      إنشاء حساب التاجر
-    </button>
-
-    <div class="message" id="message" role="status"></div>
-
-  </form>
-
-  <div class="login">
-    لديك حساب بالفعل؟
-    <a href="./merchant-login.html">تسجيل الدخول</a>
-  </div>
-
-</section>
-</main>
-
-<footer>
-  © 2026 ولف ولاء - جميع الحقوق محفوظة
-</footer>
-
+<header><div class="brand"><div class="logo">♥</div><span>ولف ولاء</span></div><a class="home" href="./index.html">الرئيسية ←</a></header>
+<main><section class="container">
+<div class="heading"><div class="icon">♥</div><h1>أنشئ حساب متجرك</h1><p>انضم إلى ولف ولاء وابدأ برنامج مكافآت عملائك واجعل كل زيارة سبباً للعودة.</p></div>
+<form id="registerForm">
+<div class="form-group"><label for="ownerName">اسم صاحب المتجر</label><input id="ownerName" name="ownerName" type="text" minlength="2" maxlength="160" placeholder="الاسم الكامل" autocomplete="name" required></div>
+<div class="form-group"><label for="storeName">اسم المتجر</label><input id="storeName" name="storeName" type="text" minlength="2" maxlength="160" placeholder="أدخل اسم متجرك" required></div>
+<div class="form-group"><label for="phone">رقم الجوال</label><input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" pattern="05[0-9]{8}" maxlength="10" autocomplete="tel" required><p class="hint">أدخل رقم جوال سعودي مكوناً من 10 أرقام.</p></div>
+<div class="form-group"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" required></div>
+<div class="form-group"><label for="activity">نشاط المتجر</label><select id="activity" name="activity" required>
+<option value="">اختر نشاط متجرك</option>
+<optgroup label="المقاهي والمطاعم">
+<option value="cafes_restaurants|cafe">مقهى</option><option value="cafes_restaurants|restaurant">مطعم</option><option value="cafes_restaurants|juices_drinks">عصائر ومشروبات</option><option value="cafes_restaurants|sweets_bakery">حلويات ومخبوزات</option>
+</optgroup><optgroup label="خدمات السيارات">
+<option value="car_services|car_wash">غسيل سيارات</option><option value="car_services|car_detailing">تلميع وعناية بالسيارات</option><option value="car_services|oil_change">تغيير زيوت</option><option value="car_services|auto_services">خدمات سيارات أخرى</option>
+</optgroup><optgroup label="مغاسل الملابس">
+<option value="laundry|laundry_wash_iron">غسيل وكي</option><option value="laundry|clothing_laundry">مغسلة ملابس</option><option value="laundry|carpet_cleaning">تنظيف سجاد ومفروشات</option>
+</optgroup><optgroup label="الحلاقة والعناية">
+<option value="barber_beauty|mens_barber">حلاق رجالي</option><option value="barber_beauty|kids_barber">حلاقة أطفال</option><option value="barber_beauty|skin_grooming">العناية بالبشرة</option>
+</optgroup><optgroup label="الصالونات والتجميل">
+<option value="beauty_salons|womens_salon">صالون نسائي</option><option value="beauty_salons|beauty_center">مركز تجميل</option><option value="beauty_salons|nail_care">العناية بالأظافر</option><option value="beauty_salons|hair_care">العناية بالشعر</option>
+</optgroup><optgroup label="المتاجر والتجزئة">
+<option value="retail|clothing_store">ملابس</option><option value="retail|perfumes">عطور</option><option value="retail|accessories">إكسسوارات</option><option value="retail|general_retail">متاجر متنوعة</option>
+</optgroup><optgroup label="الرياضة والترفيه">
+<option value="fitness_entertainment|gym">نادي رياضي</option><option value="fitness_entertainment|sports_center">مركز رياضي</option><option value="fitness_entertainment|entertainment">أنشطة ترفيهية</option>
+</optgroup><optgroup label="أنشطة أخرى">
+<option value="other_services|professional_services">خدمات مهنية</option><option value="other_services|home_services">خدمات منزلية</option><option value="other_services|other_activity">نشاط آخر</option>
+</optgroup></select></div>
+<div class="form-group"><label for="city">المدينة</label><input id="city" name="city" type="text" maxlength="100" placeholder="مثال: الرياض" required></div>
+<div class="form-group"><label for="password">كلمة المرور</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="أنشئ كلمة مرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="password">إظهار</button></div><p class="hint">يجب ألا تقل كلمة المرور عن 8 أحرف.</p></div>
+<div class="form-group"><label for="confirmPassword">تأكيد كلمة المرور</label><div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="confirmPassword">إظهار</button></div></div>
+<div class="terms"><input id="agree" type="checkbox" required><label for="agree">أوافق على الشروط والأحكام وسياسة الخصوصية الخاصة بمنصة ولف ولاء.</label></div>
+<button class="submit" id="submitBtn" type="submit">إنشاء حساب التاجر</button><div class="message" id="message" role="status" aria-live="polite"></div>
+</form>
+<div class="login">لديك حساب بالفعل؟ <a href="./merchant-login.html">تسجيل الدخول</a></div>
+</section></main><footer>© 2026 ولف ولاء - جميع الحقوق محفوظة</footer>
 <script>
-(function() {
-
-  const form = document.getElementById("registerForm");
-  const message = document.getElementById("message");
-  const password = document.getElementById("password");
-  const confirmPassword = document.getElementById("confirmPassword");
-
-  document.querySelectorAll(".toggle").forEach(function(button) {
-    button.addEventListener("click", function() {
-      const field = document.getElementById(button.dataset.target);
-
-      if (field.type === "password") {
-        field.type = "text";
-        button.textContent = "إخفاء";
+(() => {
+  const SUPABASE_URL = 'https://afymnkgvypiwdncqfxkx.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+  });
+  const form = document.getElementById('registerForm');
+  const message = document.getElementById('message');
+  const submitBtn = document.getElementById('submitBtn');
+  const showMessage = (text, type='') => {
+    message.textContent = text;
+    message.className = 'message' + (type ? ' ' + type : '');
+    message.style.display = 'block';
+  };
+  document.querySelectorAll('.toggle').forEach(button => button.addEventListener('click', () => {
+    const field = document.getElementById(button.dataset.target);
+    field.type = field.type === 'password' ? 'text' : 'password';
+    button.textContent = field.type === 'password' ? 'إظهار' : 'إخفاء';
+  }));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    if (password !== confirmPassword) return showMessage('كلمتا المرور غير متطابقتين. يرجى التأكد.', 'error');
+    const [category, subcategory] = document.getElementById('activity').value.split('|');
+    if (!category || !subcategory) return showMessage('يرجى اختيار نشاط المتجر.', 'error');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'جارٍ إنشاء الحساب...';
+    message.style.display = 'none';
+    const payload = {
+      account_type: 'merchant',
+      owner_full_name: document.getElementById('ownerName').value.trim(),
+      store_name: document.getElementById('storeName').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      activity_category_code: category,
+      activity_subcategory_code: subcategory,
+      city: document.getElementById('city').value.trim()
+    };
+    try {
+      const { data, error } = await db.auth.signUp({
+        email: document.getElementById('email').value.trim().toLowerCase(),
+        password,
+        options: {
+          data: payload,
+          emailRedirectTo: new URL('./merchant-login.html', window.location.href).href
+        }
+      });
+      if (error) throw error;
+      if (!data.user) throw new Error('لم يرجع نظام المصادقة بيانات الحساب. حاول مرة أخرى.');
+      if (data.session) {
+        showMessage('تم إنشاء الحساب وإرسال طلب تسجيل المتجر للمراجعة. لن تتمكن من دخول لوحة التاجر حتى تتم الموافقة على الطلب.', 'success');
       } else {
-        field.type = "password";
-        button.textContent = "إظهار";
+        showMessage('تم إنشاء الحساب مبدئياً. تحقق من بريدك الإلكتروني واضغط رابط تأكيد البريد، ثم انتظر موافقة إدارة ولف ولاء على طلب المتجر.', 'success');
       }
-    });
-  });
-
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    message.style.display = "block";
-
-    if (password.value !== confirmPassword.value) {
-      message.textContent = "كلمتا المرور غير متطابقتين. يرجى التأكد.";
-      message.style.background = "#fff0f0";
-      message.style.color = "#a12626";
-      return;
+      form.reset();
+    } catch (error) {
+      const msg = error?.message || 'حدث خطأ غير متوقع أثناء التسجيل.';
+      showMessage(msg.includes('rate limit') || msg.includes('email rate') ? 'تعذر إرسال رسالة التأكيد بسبب حد الإرسال الحالي في Supabase. انتظر قبل إعادة المحاولة، أو أكمل إعداد SMTP الرسمي.' : 'تعذر إنشاء الحساب: ' + msg, 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'إنشاء حساب التاجر';
     }
-
-    message.style.background = "#fff5e8";
-    message.style.color = "#855817";
-
-    message.textContent =
-      "اكتمل التحقق من الحقول. نموذج التسجيل جاهز، لكن إنشاء الحساب وحفظ البيانات يحتاجان إلى ربط قاعدة بيانات ومصادقة المنصة. لم يتم إنشاء حساب حتى الآن.";
   });
-
-  document.getElementById("termsLink").addEventListener("click", function(event) {
-    event.preventDefault();
-    message.style.display = "block";
-    message.textContent =
-      "سيتم عرض الشروط والأحكام عند ربط صفحة السياسات الخاصة بالمنصة.";
-  });
-
 })();
 </script>
-
 </body>
 </html>

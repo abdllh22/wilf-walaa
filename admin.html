@@ -189,6 +189,7 @@ async function reviewRequest(id,status){
   }).eq('id',id).eq('status','pending').select('id,status,reviewed_at').maybeSingle();
   if(error)throw error;
   if(!data)throw new Error('لم يتم تحديث الطلب. ربما تمت مراجعته مسبقاً أو انتهت صلاحيتك.');
+  busy=false;
   await loadRequests();
   showMessage(el('loadMessage'),status==='approved'?'تم اعتماد الطلب وتفعيل المؤسسة وعضوية صاحب المتجر.':'تم رفض الطلب وتعليق المؤسسة وعضوية صاحب المتجر.','success');
  }catch(error){

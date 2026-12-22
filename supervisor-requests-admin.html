@@ -44,7 +44,7 @@ h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repea
  async function load(){
   if(busy)return;busy=true;
   try{
-   const {data,error}=await db.from('supervisor_registration_requests').select('id,user_id,full_name,mobile,national_id,birth_date,status,review_note,created_at').order('created_at',{ascending:false}).limit(300);
+   const {data,error}=await db.from('supervisor_registration_requests').select('id,user_id,email,full_name,mobile,national_id,birth_date,status,review_note,created_at').order('created_at',{ascending:false}).limit(300);
    if(error)throw error;rows=data||[];
    $('pending').textContent=rows.filter(x=>x.status==='pending').length;
    $('approved').textContent=rows.filter(x=>x.status==='approved').length;
@@ -61,7 +61,7 @@ h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repea
    '<div class="item"><b>رقم الجوال:</b> '+esc(x.mobile)+'</div>'+
    '<div class="item"><b>رقم الهوية / الإقامة:</b> '+esc(x.national_id)+'</div>'+
    '<div class="item"><b>تاريخ الميلاد:</b> '+date(x.birth_date)+'</div>'+
-   '<div class="item"><b>البريد:</b> '+esc(x.user_id)+'</div>'+
+   '<div class="item"><b>البريد:</b> '+esc(x.email)+'</div>'+
    '<div class="item"><b>الحالة:</b> <span class="pill">قيد الانتظار</span></div></div>'+
    '<div class="meta">تاريخ تقديم الطلب: '+new Date(x.created_at).toLocaleString('ar-SA')+'</div>'+
    '<div class="actions"><button data-id="'+esc(x.id)+'" data-decision="approved">قبول المشرف</button><button class="reject" data-id="'+esc(x.id)+'" data-decision="rejected">رفض الطلب</button></div></article>').join('');

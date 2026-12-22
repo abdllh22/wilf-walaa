@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4b2e83">
 <title>إدارة طلبات التجار | ولف ولاء</title>
+<script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
 *{box-sizing:border-box}
@@ -88,8 +89,8 @@ button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b
 <script>
 (() => {
 'use strict';
-const SUPABASE_URL='https://afymnkgvypiwdncqfxkx.supabase.co';
-const SUPABASE_KEY='sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb';
+const SUPABASE_URL=window.WILF_SUPABASE_URL;
+const SUPABASE_KEY=window.WILF_SUPABASE_PUBLISHABLE_KEY;
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
 const el=id=>document.getElementById(id);
 let currentUser=null, allRequests=[], busy=false;

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2e83"><title>لوحة المشرف | ولف ولاء</title>
+<script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
 *{box-sizing:border-box}:root{--p:#4b2e83;--ink:#251d31;--muted:#81798d;--line:#e8e0f1;--bg:#f8f6fb;--green:#17633b;--red:#a12d36}
@@ -44,7 +45,7 @@ main{max-width:1160px;margin:27px auto;padding:0 18px 55px}.welcome{display:flex
 <div class="banner">صلاحيات المشرف محددة: متابعة المتاجر، تجهيز التقارير والتوصيات. القرارات النهائية للاشتراكات وإدارة الموظفين وتغيير الصلاحيات تبقى للمدير العام. متابعة موظف السوشال ميديا غير مفعّلة في هذه المرحلة.</div>
 </main>
 <script>
-(()=>{const db=window.supabase.createClient('https://afymnkgvypiwdncqfxkx.supabase.co','sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});
+(()=>{const db=window.supabase.createClient(window.WILF_SUPABASE_URL,window.WILF_SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});
 const $=id=>document.getElementById(id);let userId=null,loading=false;
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v?new Date(v).toLocaleDateString('ar-SA'):'—';

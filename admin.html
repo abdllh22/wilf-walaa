@@ -128,7 +128,15 @@ async function sendPasswordRecovery(){
   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://walaa-admin.vercel.app/admin.html'});
   if(error)throw error;
   showMessage(el('loginMessage'),'إذا كان البريد مسجلاً ومسموحاً له باستعادة الحساب، فسيصلك رابط الاستعادة. افحص الوارد والرسائل غير المرغوب فيها.','success');
- }catch(error){showMessage(el('loginMessage'),'تعذر إرسال رابط الاستعادة: '+(error.message||'تحقق من إعدادات البريد ونطاق إعادة التوجيه في Supabase.'),'error');}
+ }catch(error){
+  const details=String(error?.message||'');
+  const rateLimited=error?.code==='over_email_send_rate_limit'||/email rate limit|rate limit.*email|too many requests/i.test(details);
+  if(rateLimited){
+   showMessage(el('loginMessage'),'وصلنا الحد المسموح لإرسال رسائل الاستعادة من Supabase. انتظر حتى تنتهي مهلة الإرسال قبل المحاولة مرة أخرى، ولا تكرر الضغط؛ لم يتم إرسال رابط جديد الآن.','error');
+  }else{
+   showMessage(el('loginMessage'),'تعذر إرسال رابط الاستعادة: '+(details||'تحقق من إعدادات البريد ونطاق إعادة التوجيه في Supabase.'),'error');
+  }
+ }
  finally{button.disabled=false;button.textContent='نسيت كلمة المرور؟';}
 }
 async function handlePasswordRecovery(event){

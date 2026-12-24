@@ -91,7 +91,7 @@ button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b
 'use strict';
 const SUPABASE_URL=window.WILF_SUPABASE_URL;
 const SUPABASE_KEY=window.WILF_SUPABASE_PUBLISHABLE_KEY;
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce',detectSessionInUrl:false}});
 const el=id=>document.getElementById(id);
 let currentUser=null, allRequests=[], busy=false;
 
@@ -125,7 +125,7 @@ async function sendPasswordRecovery(){
  if(email!=='a.binashwan@gmail.com'){showMessage(el('loginMessage'),'أدخل بريد حساب المدير العام المسجل لاستلام رابط الاستعادة.','error');return;}
  const button=el('forgotPasswordBtn');button.disabled=true;button.textContent='جارٍ إرسال الرابط...';
  try{
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://walaa-admin.vercel.app/admin.html'});
   if(error)throw error;
   showMessage(el('loginMessage'),'إذا كان البريد مسجلاً ومسموحاً له باستعادة الحساب، فسيصلك رابط الاستعادة. افحص الوارد والرسائل غير المرغوب فيها.','success');
  }catch(error){showMessage(el('loginMessage'),'تعذر إرسال رابط الاستعادة: '+(error.message||'تحقق من إعدادات البريد ونطاق إعادة التوجيه في Supabase.'),'error');}
@@ -271,7 +271,34 @@ db.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'){showRecoveryForm();}
  if(event==='SIGNED_OUT'){showLogin();}
 });
-restoreSession();
+async function handleRecoveryRedirect(){
+ const url=new URL(window.location.href);
+ const code=url.searchParams.get('code');
+ const hashParams=new URLSearchParams(url.hash.replace(/^#/,''));
+ try{
+  if(code){
+   const {error}=await db.auth.exchangeCodeForSession(code);
+   if(error)throw error;
+   url.searchParams.delete('code');
+   window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
+   showRecoveryForm();
+   return;
+  }
+  const accessToken=hashParams.get('access_token');
+  const refreshToken=hashParams.get('refresh_token');
+  if(hashParams.get('type')==='recovery'&&accessToken&&refreshToken){
+   const {error}=await db.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
+   if(error)throw error;
+   window.history.replaceState({},document.title,url.pathname+url.search);
+   showRecoveryForm();
+   return;
+  }
+ }catch(error){
+  showMessage(el('loginMessage'),'تعذر فتح رابط الاستعادة: '+(error?.message||'الرابط غير صالح أو انتهت صلاحيته.')+' اطلب رابطاً جديداً بعد ضبط عنوان إعادة التوجيه.','error');
+ }
+ await restoreSession();
+}
+handleRecoveryRedirect();
 })();
 </script>
 </body>

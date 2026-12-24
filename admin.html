@@ -91,7 +91,7 @@ button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b
 'use strict';
 const SUPABASE_URL=window.WILF_SUPABASE_URL;
 const SUPABASE_KEY=window.WILF_SUPABASE_PUBLISHABLE_KEY;
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce',detectSessionInUrl:false}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
 const el=id=>document.getElementById(id);
 let currentUser=null, allRequests=[], busy=false;
 

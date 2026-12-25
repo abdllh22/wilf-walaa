@@ -1,312 +1,264 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4b2e83">
-<title>إدارة طلبات التجار | ولف ولاء</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7fc">
+<title>ولف ولاء | الإدارة العامة</title>
 <script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <style>
-*{box-sizing:border-box}
-:root{--purple:#4b2e83;--purple2:#6543a0;--ink:#211b2d;--muted:#817b89;--line:#e9e3ef;--bg:#f7f6fa}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
-header{background:#fff;padding:19px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-size:24px}
-header h1{font-size:20px;color:var(--purple);margin:0}header p{font-size:12px;color:var(--muted);margin:5px 0 0}
-main{max-width:1120px;margin:28px auto;padding:0 18px 45px}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px rgba(40,20,70,.025)}
-.login-card{max-width:460px;margin:55px auto;padding:30px}
-h2{font-size:19px;margin:0 0 18px}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 8px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ded8e7;border-radius:10px;font:inherit;font-size:14px;background:white;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px #f0eafa}
-button{border:0;border-radius:10px;padding:12px 16px;background:var(--purple);color:white;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.06)}button:disabled{opacity:.55;cursor:wait}
-button.secondary{background:#f0edf4;color:#493b5d}button.reject{background:#a63b48}button.refresh{background:#fff;color:var(--purple);border:1px solid #d9cfe8}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1;min-width:125px}
-#dashboard{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.stat{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}
-.stat span{display:block;color:var(--muted);font-size:13px}.stat b{display:block;color:var(--purple);font-size:26px;margin-top:7px}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0}
-.toolbar select{width:auto;min-width:165px}.toolbar .spacer{flex:1}
-.request h3{margin:0 0 14px;color:var(--purple);font-size:18px}
-.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
-.detail{font-size:13px;line-height:1.8;overflow-wrap:anywhere}.detail strong{color:#51475e}
-.pill{display:inline-block;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700;background:#fff3d9;color:#875b17}
-.pill.approved{background:#e8f6ed;color:#17643a}.pill.rejected{background:#ffeded;color:#a12626}
-.meta{color:var(--muted);font-size:12px;margin-top:14px}
-.review-note{margin-top:12px;background:#f8f6fb;padding:11px;border-radius:10px;font-size:13px;white-space:pre-wrap}
-.message{display:none;padding:12px 14px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.7;background:#fff4e4;color:#80551a}
-.message.error{display:block;background:#fff0f0;color:#a12626}.message.success{display:block;background:#eaf8ef;color:#17643a}
-.empty{text-align:center;color:var(--muted);padding:35px 12px}
-.muted{color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}
-@media(max-width:650px){header{padding:15px 18px}header h1{font-size:17px}.stats{grid-template-columns:1fr}.details{grid-template-columns:1fr}.login-card{margin:25px auto;padding:23px}.toolbar select{width:100%}.top-actions{flex-wrap:wrap}}
+:root{--bg:#f8f7fc;--white:#fff;--purple:#56318c;--purple2:#6d42a5;--pale:#f0eafa;--ink:#211d29;--muted:#898493;--line:#eeeaf3;--green:#16865b;--amber:#a66b13;--red:#b53b4a;--shadow:0 5px 22px rgba(58,34,90,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}
+header{max-width:850px;margin:auto;background:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-size:28px}.brand h1{font-size:17px;margin:0;color:var(--purple)}.brand p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.icon-btn{border:0;background:#f6f3fa;color:var(--purple);border-radius:12px;padding:10px 13px}
+main{max-width:850px;margin:auto;padding:16px}
+.login{max-width:440px;margin:42px auto;background:#fff;padding:24px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.login h2{margin:0 0 18px;font-size:20px;color:var(--purple)}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #e3ddec;border-radius:12px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--pale)}
+.primary{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:13px 17px;font-weight:700}
+.secondary{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--purple);padding:12px 15px;font-weight:700}
+.message{display:none;padding:12px;border-radius:11px;margin-top:12px;font-size:13px;line-height:1.8}.message.show{display:block}.message.error{background:#fff0f0;color:var(--red)}.message.success{background:#eaf8f0;color:var(--green)}
+#app{display:none}
+.hero{background:linear-gradient(120deg,#56318c,#704aa0);color:#fff;border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.hero small{color:#e8def4;font-size:12px}.hero h2{font-size:22px;margin:10px 0}.hero p{font-size:13px;line-height:1.8;color:#eee7f7;margin:0}
+.status{margin-top:15px;font-size:12px;color:#d9f8e7}.section-title{font-size:17px;margin:23px 2px 13px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);min-height:112px}
+.stat .num{font-size:27px;font-weight:700;color:var(--purple);margin:9px 0 3px}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}
+.menu-row{width:100%;border:0;background:#fff;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.menu-row:last-child{border-bottom:0}.menu-icon{width:43px;height:43px;flex:0 0 43px;border-radius:14px;background:var(--pale);color:var(--purple);display:grid;place-items:center;font-size:20px}
+.menu-copy{flex:1}.menu-copy b{display:block;font-size:14px}.menu-copy small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.chev{font-size:22px;color:var(--purple)}
+.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 16px}.page-head h2{font-size:20px;color:var(--purple);margin:0}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar>*{flex:1;min-width:130px}
+.record{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:11px 0;box-shadow:var(--shadow)}
+.record h3{margin:0 0 12px;font-size:16px;color:var(--purple)}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.detail{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.detail strong{color:#554b62}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;background:#fff3d9;color:var(--amber)}.pill.active,.pill.approved,.pill.reviewed{background:#e8f6ed;color:var(--green)}.pill.suspended,.pill.rejected,.pill.archived{background:#ffeded;color:var(--red)}
+.actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px;background:#fff;border:1px dashed #ded6e9;border-radius:15px}
+.note{font-size:12px;color:var(--muted);line-height:1.8}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;max-width:850px;margin:auto;background:rgba(255,255,255,.98);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);border-radius:18px 18px 0 0}
+.nav{border:0;background:transparent;color:#898493;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;font-size:10px;border-radius:12px}.nav .ico{font-size:20px}.nav.active{background:var(--pale);color:var(--purple);font-weight:700}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{min-height:125px}}
+@media(max-width:480px){main{padding:13px}.details{grid-template-columns:1fr}.hero{padding:19px}.page-head{align-items:flex-start}.page-head .secondary{padding:10px;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="logo">♥</div><div><h1>ولف ولاء | الإدارة العامة</h1><p>إدارة ومراجعة طلبات تسجيل التجار</p></div></div>
-<div class="top-actions"><a id="supervisorRequestsLink" href="./supervisor-requests-admin.html" style="display:inline-block;padding:11px 13px;border-radius:10px;background:#f0edf4;color:#493b5d;text-decoration:none;font-size:13px;font-weight:700" hidden>طلبات المشرفين</a><a id="supervisorReportsLink" href="./admin-supervisor-reports.html" style="display:inline-block;padding:11px 13px;border-radius:10px;background:#f0edf4;color:#493b5d;text-decoration:none;font-size:13px;font-weight:700" hidden>تقارير المشرف</a><button id="logoutBtn" class="secondary" type="button" hidden>تسجيل الخروج</button></div>
+ <div class="brand"><div class="logo">♡</div><div><h1>ولف ولاء</h1><p>الإدارة العامة</p></div></div>
+ <button id="logout" class="icon-btn" hidden>تسجيل الخروج</button>
 </header>
 <main>
-<section id="login" class="card login-card">
-<h2>دخول المدير العام</h2>
-<form id="loginForm">
-<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
-<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
-<button id="loginBtn" type="submit" style="width:100%;margin-top:18px">تسجيل الدخول</button>
-<button id="forgotPasswordBtn" class="secondary" type="button" style="width:100%;margin-top:10px">نسيت كلمة المرور؟</button>
-<div id="loginMessage" class="message" role="status" aria-live="polite"></div>
-</form>
-<form id="recoveryForm" style="display:none;margin-top:18px">
-<label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
-<label for="confirmPassword">تأكيد كلمة المرور الجديدة</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
-<button id="savePasswordBtn" type="submit" style="width:100%;margin-top:14px">حفظ كلمة المرور الجديدة</button>
-<div id="recoveryMessage" class="message" role="status" aria-live="polite"></div>
-</form>
+<section id="login" class="login">
+ <h2>دخول المدير العام</h2>
+ <form id="loginForm">
+  <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" value="a.binashwan@gmail.com" required>
+  <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
+  <button id="loginBtn" class="primary" style="width:100%;margin-top:16px">تسجيل الدخول</button>
+  <button id="forgot" type="button" class="secondary" style="width:100%;margin-top:9px">نسيت كلمة المرور؟</button>
+  <div id="loginMsg" class="message"></div>
+ </form>
+ <form id="recoveryForm" style="display:none">
+  <label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" type="password" minlength="8" required>
+  <label for="confirmPassword">تأكيد كلمة المرور</label><input id="confirmPassword" type="password" minlength="8" required>
+  <button class="primary" style="width:100%;margin-top:15px">حفظ كلمة المرور</button>
+  <div id="recoveryMsg" class="message"></div>
+ </form>
 </section>
-<section id="dashboard">
-<div class="card">
-<h2>طلبات تسجيل التجار</h2>
-<p class="muted" style="font-size:13px;margin-top:-8px">تتم قراءة الطلبات وتحديث حالتها مباشرة من قاعدة بيانات Supabase. لا يتم تفعيل المتجر إلا بعد اعتماد المدير العام.</p>
-<div class="stats">
-<div class="stat"><span>طلبات الانتظار</span><b id="pendingCount">—</b></div>
-<div class="stat"><span>المقبولة</span><b id="approvedCount">—</b></div>
-<div class="stat"><span>المرفوضة</span><b id="rejectedCount">—</b></div>
-</div>
-<div class="toolbar">
-<select id="statusFilter" aria-label="تصفية حسب الحالة"><option value="all">كل الطلبات</option><option value="pending">قيد الانتظار</option><option value="approved">مقبولة</option><option value="rejected">مرفوضة</option></select>
-<input id="searchInput" type="search" placeholder="بحث باسم المتجر أو المالك أو البريد" style="flex:1;min-width:210px">
-<button id="refreshBtn" class="refresh" type="button">تحديث ↻</button>
-</div>
-<div id="loadMessage" class="message" role="status" aria-live="polite"></div>
-</div>
-<div id="requests" aria-live="polite"></div>
+
+<section id="app">
+ <section class="page active" id="home">
+  <div class="hero"><small>مرحباً بك، المدير العام</small><h2>لوحة التحكم الرئيسية</h2><p>إدارة ومتابعة جميع عمليات منصة ولف ولاء من مكان واحد.</p><div class="status">● المنصة متصلة بقاعدة البيانات</div></div>
+  <h2 class="section-title">نظرة عامة على المنصة</h2>
+  <div class="stats">
+   <div class="stat"><span>إجمالي التجار</span><div class="num" id="merchantTotal">—</div><span>طلبات وحسابات التجار</span></div>
+   <div class="stat"><span>الموظفون والمشرفون</span><div class="num" id="staffTotal">—</div><span>فريق المنصة</span></div>
+   <div class="stat"><span>طلبات بانتظار الموافقة</span><div class="num" id="pendingTotal">—</div><span>تجار وموظفون</span></div>
+   <div class="stat"><span>التقارير الجديدة</span><div class="num" id="reportTotal">—</div><span>تقارير المشرفين</span></div>
+  </div>
+  <h2 class="section-title">إدارة المنصة</h2>
+  <div class="panel">
+   <button class="menu-row" data-page="merchants"><span class="menu-icon">▣</span><span class="menu-copy"><b>إدارة التجار</b><small>طلبات التسجيل واعتماد المتاجر ومتابعتها</small></span><span class="chev">‹</span></button>
+   <button class="menu-row" data-page="employees"><span class="menu-icon">♙</span><span class="menu-copy"><b>إدارة الموظفين</b><small>الموظفون والمشرفون والاعتمادات والصلاحيات</small></span><span class="chev">‹</span></button>
+   <button class="menu-row" data-page="reports"><span class="menu-icon">▤</span><span class="menu-copy"><b>التقارير والإحصائيات</b><small>تقارير المشرفين ومتابعة أداء المنصة</small></span><span class="chev">‹</span></button>
+   <button class="menu-row" data-page="settings"><span class="menu-icon">⚙</span><span class="menu-copy"><b>الإعدادات</b><small>معلومات الإدارة وإعدادات المنصة</small></span><span class="chev">‹</span></button>
+  </div>
+  <h2 class="section-title">آخر النشاطات</h2>
+  <div class="panel"><div id="activity" class="note">سيتم عرض أحدث الطلبات والتقارير هنا بعد تحميل البيانات.</div></div>
+ </section>
+
+ <section class="page" id="merchants">
+  <div class="page-head"><h2>إدارة التجار</h2><button class="secondary" data-refresh="merchants">تحديث ↻</button></div>
+  <p class="note">مراجعة طلبات تسجيل التجار واعتمادها أو رفضها.</p>
+  <div class="toolbar"><select id="merchantFilter"><option value="pending">قيد الانتظار</option><option value="all">كل الطلبات</option><option value="approved">مقبولة</option><option value="rejected">مرفوضة</option></select><input id="merchantSearch" placeholder="بحث باسم المتجر أو المالك"></div>
+  <div id="merchantList"></div>
+ </section>
+
+ <section class="page" id="employees">
+  <div class="page-head"><h2>إدارة الموظفين</h2><button class="secondary" data-refresh="employees">تحديث ↻</button></div>
+  <p class="note">قسم موحد للموظفين والمشرفين. تختلف الصلاحيات حسب الدور، وتظهر طلبات المشرفين هنا ضمن القسم نفسه.</p>
+  <h3 class="section-title">طلبات انضمام المشرفين</h3><div id="supervisorQueue"></div>
+  <h3 class="section-title">فريق المنصة</h3><div id="staffList"></div>
+ </section>
+
+ <section class="page" id="reports">
+  <div class="page-head"><h2>التقارير والإحصائيات</h2><button class="secondary" data-refresh="reports">تحديث ↻</button></div>
+  <p class="note">التقارير التي يرسلها المشرفون إلى الإدارة العامة.</p><div id="reportList"></div>
+ </section>
+
+ <section class="page" id="settings">
+  <div class="page-head"><h2>الإعدادات</h2></div>
+  <div class="panel"><h3>حساب المدير العام</h3><p id="adminEmail" class="note"></p><p class="note">صلاحية هذا الحساب تُقرأ من جدول platform_admins في قاعدة البيانات، ولا تعتمد على البريد وحده.</p><button id="settingsLogout" class="secondary">تسجيل الخروج</button></div>
+  <div class="panel"><h3>قاعدة البيانات</h3><p class="note">المشروع المتصل: Walaa Platform</p><p class="note">جميع أقسام الإدارة تعمل على قاعدة بيانات واحدة مستقلة عن مشروع لقطة عامة.</p></div>
+ </section>
 </section>
 </main>
+
+<nav id="bottomNav" class="bottom" hidden>
+ <button class="nav active" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+ <button class="nav" data-page="merchants"><span class="ico">▣</span>التجار</button>
+ <button class="nav" data-page="employees"><span class="ico">♙</span>الموظفون</button>
+ <button class="nav" data-page="reports"><span class="ico">▤</span>التقارير</button>
+ <button class="nav" data-page="settings"><span class="ico">⚙</span>الإعدادات</button>
+</nav>
+
 <script>
-(() => {
-'use strict';
-const SUPABASE_URL=window.WILF_SUPABASE_URL;
-const SUPABASE_KEY=window.WILF_SUPABASE_PUBLISHABLE_KEY;
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
-const el=id=>document.getElementById(id);
-let currentUser=null, allRequests=[], busy=false;
-
-function showMessage(node,text,type=''){
- node.textContent=text;node.className='message'+(type?' '+type:'');node.style.display='block';
-}
-function clearMessage(node){node.textContent='';node.className='message';node.style.display='none';}
-function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function statusLabel(status){return status==='approved'?'مقبول':status==='rejected'?'مرفوض':'قيد الانتظار';}
-function dateLabel(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ar-SA',{dateStyle:'medium',timeStyle:'short'});}
-function isAdminError(error){return error?.code==='42501'||/permission|not allowed|row-level|JWT/i.test(error?.message||'');}
-
-async function verifyAdmin(user){
- if(!user?.id)return false;
- const {data,error}=await db.from('platform_admins').select('role').eq('user_id',user.id).maybeSingle();
- if(error)throw error;
- return data?.role==='super_admin';
-}
-function showRecoveryForm(){el("loginForm").style.display="none";el("recoveryForm").style.display="block";el("login").style.display="block";el("dashboard").style.display="none";el("logoutBtn").hidden=true;showMessage(el("recoveryMessage"),"أدخل كلمة مرور جديدة لا تقل عن 8 أحرف.","");}
-function showDashboard(){
- el('login').style.display='none';el('dashboard').style.display='block';el('logoutBtn').hidden=false;el('supervisorRequestsLink').hidden=false;el('supervisorReportsLink').hidden=false;
-}
-function showLogin(message=''){
- currentUser=null;el('dashboard').style.display='none';el('login').style.display='block';el('logoutBtn').hidden=true;el('supervisorRequestsLink').hidden=true;el('supervisorReportsLink').hidden=true;
- if(message)showMessage(el('loginMessage'),message,'error');
-}
-
-async function sendPasswordRecovery(){
- clearMessage(el('loginMessage'));
- const email=el('email').value.trim().toLowerCase();
- if(email!=='a.binashwan@gmail.com'){showMessage(el('loginMessage'),'أدخل بريد حساب المدير العام المسجل لاستلام رابط الاستعادة.','error');return;}
- const button=el('forgotPasswordBtn');button.disabled=true;button.textContent='جارٍ إرسال الرابط...';
- try{
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://walaa-admin.vercel.app/admin.html'});
-  if(error)throw error;
-  showMessage(el('loginMessage'),'إذا كان البريد مسجلاً ومسموحاً له باستعادة الحساب، فسيصلك رابط الاستعادة. افحص الوارد والرسائل غير المرغوب فيها.','success');
- }catch(error){
-  const details=String(error?.message||'');
-  const rateLimited=error?.code==='over_email_send_rate_limit'||/email rate limit|rate limit.*email|too many requests/i.test(details);
-  if(rateLimited){
-   showMessage(el('loginMessage'),'وصلنا الحد المسموح لإرسال رسائل الاستعادة من Supabase. انتظر حتى تنتهي مهلة الإرسال قبل المحاولة مرة أخرى، ولا تكرر الضغط؛ لم يتم إرسال رابط جديد الآن.','error');
-  }else{
-   showMessage(el('loginMessage'),'تعذر إرسال رابط الاستعادة: '+(details||'تحقق من إعدادات البريد ونطاق إعادة التوجيه في Supabase.'),'error');
-  }
+(()=> {
+ 'use strict';
+ const db=window.supabase.createClient(window.WILF_SUPABASE_URL,window.WILF_SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-admin-auth-v1',flowType:'pkce'}});
+ const $=id=>document.getElementById(id);
+ let user=null,merchantRows=[],staffRows=[],supervisorRows=[],reportRows=[],busy=false;
+ const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?'—':d.toLocaleString('ar-SA',{dateStyle:'medium',timeStyle:'short'});};
+ const statusName=s=>({pending:'قيد الانتظار',approved:'مقبول',rejected:'مرفوض',active:'نشط',suspended:'موقوف',submitted:'جديد',reviewed:'تمت المراجعة',archived:'مؤرشف'}[s]||s||'—');
+ const roleName=r=>({employee:'موظف',supervisor:'مشرف',marketing_social_manager:'مسؤول التسويق'}[r]||r||'—');
+ function message(id,text,type='error'){const n=$(id);n.textContent=text;n.className='message show '+type;}
+ function clearMessage(id){const n=$(id);if(n){n.textContent='';n.className='message';}}
+ function adminError(e){return e?.code==='42501'||/permission|row-level|not authorized/i.test(e?.message||'');}
+ async function isAdmin(u){if(!u?.id)return false;const {data,error}=await db.from('platform_admins').select('role').eq('user_id',u.id).maybeSingle();if(error)throw error;return data?.role==='super_admin';}
+ function showApp(){ $('login').style.display='none';$('app').style.display='block';$('logout').hidden=false;$('bottomNav').hidden=false;$('adminEmail').textContent=user?.email||''; }
+ function showLogin(msg){$('app').style.display='none';$('bottomNav').hidden=true;$('login').style.display='block';$('logout').hidden=true;if(msg)message('loginMsg',msg);}
+ async function logout(){await db.auth.signOut();user=null;location.reload();}
+ function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='merchants')loadMerchants();if(page==='employees')loadEmployees();if(page==='reports')loadReports();}
+ async function loadOverview(){
+  const [m,s,p,r]=await Promise.all([
+   db.from('merchant_registration_requests').select('id,status',{count:'exact',head:false}).limit(1000),
+   db.from('platform_staff').select('user_id,status',{count:'exact',head:false}).limit(1000),
+   db.from('supervisor_registration_requests').select('id,status',{count:'exact',head:false}).eq('status','pending').limit(1000),
+   db.from('supervisor_reports').select('id,status',{count:'exact',head:false}).eq('status','submitted').limit(1000)
+  ]);
+  for(const x of [m,s,p,r])if(x.error)throw x.error;
+  merchantRows=m.data||[];staffRows=s.data||[];
+  $('merchantTotal').textContent=merchantRows.length;
+  $('staffTotal').textContent=staffRows.length;
+  $('pendingTotal').textContent=merchantRows.filter(x=>x.status==='pending').length+(p.data||[]).length;
+  $('reportTotal').textContent=(r.data||[]).length;
+  $('activity').textContent='تم تحميل إحصائيات المنصة من قاعدة البيانات بنجاح.';
  }
- finally{button.disabled=false;button.textContent='نسيت كلمة المرور؟';}
-}
-async function handlePasswordRecovery(event){
- event.preventDefault();clearMessage(el('recoveryMessage'));
- const password=el('newPassword').value,confirm=el('confirmPassword').value;
- if(password.length<8){showMessage(el('recoveryMessage'),'استخدم 8 أحرف على الأقل.','error');return;}
- if(password!==confirm){showMessage(el('recoveryMessage'),'كلمتا المرور غير متطابقتين.','error');return;}
- const button=el('savePasswordBtn');button.disabled=true;button.textContent='جارٍ الحفظ...';
- try{
-  const {data,error}=await db.auth.updateUser({password});
-  if(error)throw error;
-  showMessage(el('recoveryMessage'),'تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول.','success');
-  el('recoveryForm').style.display='none';el('loginForm').style.display='block';
-  el('email').value=data.user?.email||'a.binashwan@gmail.com';el('password').value='';
- }catch(error){showMessage(el('recoveryMessage'),'تعذر تحديث كلمة المرور: '+(error.message||'انتهت صلاحية رابط الاستعادة. اطلب رابطاً جديداً.'),'error');}
- finally{button.disabled=false;button.textContent='حفظ كلمة المرور الجديدة';}
-}
-async function handleLogin(event){
- event.preventDefault();clearMessage(el('loginMessage'));
- const button=el('loginBtn');button.disabled=true;button.textContent='جارٍ التحقق...';
- try{
-  const {data,error}=await db.auth.signInWithPassword({email:el('email').value.trim().toLowerCase(),password:el('password').value});
-  if(error)throw error;
-  if(!(await verifyAdmin(data.user))){await db.auth.signOut();showMessage(el('loginMessage'),'هذا الحساب غير مصرح له بدخول الإدارة العامة.','error');return;}
-  currentUser=data.user;showDashboard();await loadRequests();
- }catch(error){showMessage(el('loginMessage'),isAdminError(error)?'تعذر التحقق من صلاحية المدير. راجع سياسات قاعدة البيانات.':'تعذر تسجيل الدخول: '+(error.message||'خطأ غير معروف'),'error');}
- finally{button.disabled=false;button.textContent='تسجيل الدخول';}
-}
-
-async function restoreSession(){
- clearMessage(el('loginMessage'));
- try{
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  if(!data.session)return;
-  const {data:userData,error:userError}=await db.auth.getUser();
-  if(userError)throw userError;
-  if(!userData.user){
-   await db.auth.signOut();
-   showLogin('انتهت صلاحية الجلسة. سجّل الدخول مرة أخرى.');
-   return;
-  }
-  const allowed=await verifyAdmin(userData.user);
-  if(!allowed){
-   await db.auth.signOut();
-   showLogin('هذا الحساب غير مصرح له بدخول الإدارة العامة.');
-   return;
-  }
-  currentUser=userData.user;
-  showDashboard();
-  await loadRequests();
- }catch(error){
-  // لا نحذف الجلسة عند فشل الشبكة أو تعذر استعلام الصلاحية مؤقتاً.
-  currentUser=null;
-  el('dashboard').style.display='none';
-  el('login').style.display='block';
-  el('logoutBtn').hidden=true;
-  showMessage(el('loginMessage'),'تعذر التحقق من الجلسة حالياً، لكن لم نحذفها. تحقق من الاتصال ثم أعد تحميل الصفحة. التفاصيل: '+(error?.message||'خطأ غير معروف'),'error');
+ async function loadMerchants(){
+  if(!user)return;
+  $('merchantList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
+  const {data,error}=await db.from('merchant_registration_requests').select('id,user_id,owner_full_name,store_name,phone,email,activity_category_code,activity_subcategory_code,form_data,status,review_note,reviewed_at,created_at').order('created_at',{ascending:false}).limit(300);
+  if(error){$('merchantList').innerHTML='<div class="empty">تعذر تحميل الطلبات: '+esc(error.message)+'</div>';return;}
+  merchantRows=data||[];renderMerchants();
  }
-}
-
-async function loadRequests(){
- if(!currentUser||busy)return;
- busy=true;clearMessage(el('loadMessage'));el('requests').innerHTML='<div class="card empty">جارٍ تحميل الطلبات من قاعدة البيانات...</div>';
- try{
-  const {data,error}=await db.from('merchant_registration_requests')
-   .select('id,user_id,owner_full_name,store_name,phone,email,activity_category_code,activity_subcategory_code,form_data,status,review_note,reviewed_at,created_at')
-   .order('created_at',{ascending:false}).limit(300);
-  if(error)throw error;
-  allRequests=data||[];
-  el('pendingCount').textContent=allRequests.filter(x=>x.status==='pending').length;
-  el('approvedCount').textContent=allRequests.filter(x=>x.status==='approved').length;
-  el('rejectedCount').textContent=allRequests.filter(x=>x.status==='rejected').length;
-  renderRequests();
- }catch(error){
-  el('requests').innerHTML='';
-  showMessage(el('loadMessage'),isAdminError(error)?'ليس لديك صلاحية قراءة الطلبات. تأكد من تسجيل الدخول بسياسة المدير العام.':'تعذر تحميل الطلبات: '+(error.message||'خطأ غير معروف'),'error');
- }finally{busy=false;}
-}
-
-function renderRequests(){
- const status=el('statusFilter').value, term=el('searchInput').value.trim().toLocaleLowerCase('ar');
- const rows=allRequests.filter(x=>(status==='all'||x.status===status)&&(!term||[x.store_name,x.owner_full_name,x.email,x.phone].some(v=>String(v||'').toLocaleLowerCase('ar').includes(term))));
- if(!rows.length){el('requests').innerHTML='<div class="card empty">لا توجد طلبات مطابقة لهذا الاختيار.</div>';return;}
- el('requests').innerHTML=rows.map(x=>{
-  const city=x.form_data&&typeof x.form_data==='object'?x.form_data.city:'';
-  const activity=[x.activity_category_code,x.activity_subcategory_code].filter(Boolean).join(' / ')||'غير محدد';
-  const actions=x.status==='pending'?'<div class="actions" style="margin-top:16px"><button type="button" data-review="approved" data-id="'+safe(x.id)+'">اعتماد الطلب</button><button type="button" class="reject" data-review="rejected" data-id="'+safe(x.id)+'">رفض الطلب</button></div>':'';
-  return '<article class="card request"><h3>'+safe(x.store_name)+'</h3><div class="details">'+
-   '<div class="detail"><strong>صاحب المتجر:</strong> '+safe(x.owner_full_name)+'</div>'+
-   '<div class="detail"><strong>رقم الجوال:</strong> '+safe(x.phone)+'</div>'+
-   '<div class="detail"><strong>البريد:</strong> '+safe(x.email)+'</div>'+
-   '<div class="detail"><strong>النشاط:</strong> '+safe(activity)+'</div>'+
-   (city?'<div class="detail"><strong>المدينة:</strong> '+safe(city)+'</div>':'')+
-   '<div class="detail"><strong>الحالة:</strong> <span class="pill '+safe(x.status)+'">'+statusLabel(x.status)+'</span></div>'+
-   '</div><div class="meta">تاريخ الطلب: '+dateLabel(x.created_at)+(x.reviewed_at?' · تاريخ المراجعة: '+dateLabel(x.reviewed_at):'')+'</div>'+
-   (x.review_note?'<div class="review-note"><strong>ملاحظة المراجعة:</strong> '+safe(x.review_note)+'</div>':'')+actions+'</article>';
- }).join('');
-}
-
-async function reviewRequest(id,status){
- if(busy||!currentUser)return;
- const item=allRequests.find(x=>x.id===id);
- if(!item||item.status!=='pending')return;
- const verb=status==='approved'?'اعتماد':'رفض';
- if(!window.confirm('هل تؤكد '+verb+' طلب متجر «'+item.store_name+'»؟'))return;
- let note='';
- if(status==='rejected'){
-  note=window.prompt('اكتب سبب الرفض (اختياري):','')||'';
+ function renderMerchants(){
+  const f=$('merchantFilter').value,t=$('merchantSearch').value.trim().toLocaleLowerCase('ar');
+  const rows=merchantRows.filter(x=>(f==='all'||x.status===f)&&(!t||[x.store_name,x.owner_full_name,x.email,x.phone].some(v=>String(v||'').toLocaleLowerCase('ar').includes(t))));
+  if(!rows.length){$('merchantList').innerHTML='<div class="empty">لا توجد طلبات مطابقة.</div>';return;}
+  $('merchantList').innerHTML=rows.map(x=>{
+   const city=x.form_data&&typeof x.form_data==='object'?x.form_data.city:'';
+   const action=x.status==='pending'?'<div class="actions"><button class="primary" data-merchant="'+esc(x.id)+'" data-decision="approved">اعتماد</button><button class="secondary" data-merchant="'+esc(x.id)+'" data-decision="rejected">رفض</button></div>':'';
+   return '<article class="record"><h3>'+esc(x.store_name)+'</h3><div class="details"><div class="detail"><strong>صاحب المتجر:</strong> '+esc(x.owner_full_name)+'</div><div class="detail"><strong>الجوال:</strong> '+esc(x.phone)+'</div><div class="detail"><strong>البريد:</strong> '+esc(x.email)+'</div><div class="detail"><strong>النشاط:</strong> '+esc([x.activity_category_code,x.activity_subcategory_code].filter(Boolean).join(' / '))+'</div><div class="detail"><strong>الحالة:</strong> <span class="pill '+esc(x.status)+'">'+statusName(x.status)+'</span></div>'+(city?'<div class="detail"><strong>المدينة:</strong> '+esc(city)+'</div>':'')+'</div><p class="note">تاريخ الطلب: '+date(x.created_at)+'</p>'+action+'</article>';
+  }).join('');
  }
- busy=true;
- const buttons=[...document.querySelectorAll('[data-id="'+CSS.escape(id)+'"]')];buttons.forEach(b=>b.disabled=true);
- try{
-  const {data,error}=await db.from('merchant_registration_requests').update({
-   status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString(),review_note:note.trim()||null
-  }).eq('id',id).eq('status','pending').select('id,status,reviewed_at').maybeSingle();
-  if(error)throw error;
-  if(!data)throw new Error('لم يتم تحديث الطلب. ربما تمت مراجعته مسبقاً أو انتهت صلاحيتك.');
-  busy=false;
-  await loadRequests();
-  showMessage(el('loadMessage'),status==='approved'?'تم اعتماد الطلب وتفعيل المؤسسة وعضوية صاحب المتجر.':'تم رفض الطلب وتعليق المؤسسة وعضوية صاحب المتجر.','success');
- }catch(error){
-  showMessage(el('loadMessage'),isAdminError(error)?'رفضت قاعدة البيانات العملية لعدم توفر صلاحية المدير العام.':'تعذر '+verb+' الطلب: '+(error.message||'خطأ غير معروف'),'error');
-  buttons.forEach(b=>b.disabled=false);
- }finally{busy=false;}
-}
-
-el('loginForm').addEventListener('submit',handleLogin);
-el('forgotPasswordBtn').addEventListener('click',sendPasswordRecovery);
-el('recoveryForm').addEventListener('submit',handlePasswordRecovery);
-el('refreshBtn').addEventListener('click',loadRequests);
-el('statusFilter').addEventListener('change',renderRequests);
-el('searchInput').addEventListener('input',renderRequests);
-el('requests').addEventListener('click',event=>{
- const button=event.target.closest('button[data-review]');
- if(button)reviewRequest(button.dataset.id,button.dataset.review);
-});
-el('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload();});
-db.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'){showRecoveryForm();}
- if(event==='SIGNED_OUT'){showLogin();}
-});
-async function handleRecoveryRedirect(){
- const url=new URL(window.location.href);
- const code=url.searchParams.get('code');
- const hashParams=new URLSearchParams(url.hash.replace(/^#/,''));
- try{
-  if(code){
-   const {error}=await db.auth.exchangeCodeForSession(code);
-   if(error)throw error;
-   url.searchParams.delete('code');
-   window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
-   showRecoveryForm();
-   return;
-  }
-  const accessToken=hashParams.get('access_token');
-  const refreshToken=hashParams.get('refresh_token');
-  if(hashParams.get('type')==='recovery'&&accessToken&&refreshToken){
-   const {error}=await db.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
-   if(error)throw error;
-   window.history.replaceState({},document.title,url.pathname+url.search);
-   showRecoveryForm();
-   return;
-  }
- }catch(error){
-  showMessage(el('loginMessage'),'تعذر فتح رابط الاستعادة: '+(error?.message||'الرابط غير صالح أو انتهت صلاحيته.')+' اطلب رابطاً جديداً بعد ضبط عنوان إعادة التوجيه.','error');
+ async function reviewMerchant(id,decision){
+  const row=merchantRows.find(x=>x.id===id);if(!row||row.status!=='pending'||!confirm((decision==='approved'?'اعتماد':'رفض')+' طلب متجر '+row.store_name+'؟'))return;
+  let note=decision==='rejected'?(prompt('سبب الرفض (اختياري):','')||'').trim():null;
+  const {data,error}=await db.from('merchant_registration_requests').update({status:decision,reviewed_by:user.id,reviewed_at:new Date().toISOString(),review_note:note||null}).eq('id',id).eq('status','pending').select('id').maybeSingle();
+  if(error){alert('تعذر تحديث الطلب: '+error.message);return;}if(!data){alert('لم يتغير الطلب؛ ربما تمت مراجعته مسبقاً.');return;}
+  await loadMerchants();await loadOverview();
  }
- await restoreSession();
-}
-handleRecoveryRedirect();
+ async function loadEmployees(){
+  if(!user)return;
+  $('staffList').innerHTML='<div class="empty">جارٍ تحميل فريق المنصة...</div>';
+  $('supervisorQueue').innerHTML='<div class="empty">جارٍ تحميل طلبات المشرفين...</div>';
+  const [staff,requests]=await Promise.all([
+   db.from('platform_staff').select('user_id,role,status,created_by,approved_by,approved_at,created_at,updated_at').order('created_at',{ascending:false}).limit(300),
+   db.from('supervisor_registration_requests').select('id,user_id,email,full_name,mobile,national_id,birth_date,status,review_note,created_at').order('created_at',{ascending:false}).limit(300)
+  ]);
+  if(staff.error){$('staffList').innerHTML='<div class="empty">تعذر تحميل الموظفين: '+esc(staff.error.message)+'</div>';}else{staffRows=staff.data||[];renderStaff();}
+  if(requests.error){$('supervisorQueue').innerHTML='<div class="empty">تعذر تحميل طلبات المشرفين: '+esc(requests.error.message)+'</div>';}else{supervisorRows=requests.data||[];renderSupervisorQueue();}
+ }
+ function renderStaff(){
+  if(!staffRows.length){$('staffList').innerHTML='<div class="empty">لا يوجد موظفون أو مشرفون مسجلون حتى الآن.</div>';return;}
+  $('staffList').innerHTML=staffRows.map(x=>'<article class="record"><h3>'+roleName(x.role)+'</h3><div class="details"><div class="detail"><strong>معرّف الحساب:</strong> '+esc(x.user_id)+'</div><div class="detail"><strong>الدور:</strong> '+roleName(x.role)+'</div><div class="detail"><strong>الحالة:</strong> <span class="pill '+esc(x.status)+'">'+statusName(x.status)+'</span></div><div class="detail"><strong>تاريخ الإضافة:</strong> '+date(x.created_at)+'</div></div>'+(x.status==='active'?'<div class="actions"><button class="secondary" data-staff="'+esc(x.user_id)+'" data-status="suspended">إيقاف الحساب</button></div>':x.status==='suspended'?'<div class="actions"><button class="primary" data-staff="'+esc(x.user_id)+'" data-status="active">إعادة التفعيل</button></div>':'<div class="note">بانتظار الاعتماد.</div>')+'</article>').join('');
+ }
+ function renderSupervisorQueue(){
+  const pending=supervisorRows.filter(x=>x.status==='pending');
+  if(!pending.length){$('supervisorQueue').innerHTML='<div class="empty">لا توجد طلبات مشرفين بانتظار الموافقة.</div>';return;}
+  $('supervisorQueue').innerHTML=pending.map(x=>'<article class="record"><h3>'+esc(x.full_name)+'</h3><div class="details"><div class="detail"><strong>الجوال:</strong> '+esc(x.mobile)+'</div><div class="detail"><strong>البريد:</strong> '+esc(x.email)+'</div><div class="detail"><strong>رقم الهوية:</strong> '+esc(x.national_id)+'</div><div class="detail"><strong>تاريخ الميلاد:</strong> '+esc(x.birth_date)+'</div></div><p class="note">تاريخ الطلب: '+date(x.created_at)+'</p><div class="actions"><button class="primary" data-supervisor="'+esc(x.id)+'" data-decision="approved">اعتماد كمشرف</button><button class="secondary" data-supervisor="'+esc(x.id)+'" data-decision="rejected">رفض الطلب</button></div></article>').join('');
+ }
+ async function reviewSupervisor(id,decision){
+  const row=supervisorRows.find(x=>x.id===id);if(!row||row.status!=='pending'||!confirm((decision==='approved'?'اعتماد':'رفض')+' طلب '+row.full_name+'؟'))return;
+  const note=decision==='rejected'?(prompt('سبب الرفض (اختياري):','')||'').trim():null;
+  const {error}=await db.rpc('review_supervisor_registration',{p_request_id:id,p_decision:decision,p_review_note:note});
+  if(error){alert('تعذر تنفيذ الاعتماد: '+error.message);return;}
+  await loadEmployees();await loadOverview();
+ }
+ async function changeStaffStatus(id,status){
+  const row=staffRows.find(x=>x.user_id===id);if(!row)return;
+  if(!confirm(status==='active'?'إعادة تفعيل هذا الحساب؟':'إيقاف هذا الحساب؟'))return;
+  const patch={status,updated_at:new Date().toISOString()};
+  if(status==='active'){patch.approved_by=user.id;patch.approved_at=new Date().toISOString();}
+  const {error}=await db.from('platform_staff').update(patch).eq('user_id',id);
+  if(error){alert('تعذر تعديل الحساب: '+error.message);return;}
+  await loadEmployees();await loadOverview();
+ }
+ async function loadReports(){
+  $('reportList').innerHTML='<div class="empty">جارٍ تحميل التقارير...</div>';
+  const {data,error}=await db.from('supervisor_reports').select('id,supervisor_user_id,title,report_type,body,status,reviewed_by,reviewed_at,created_at').order('created_at',{ascending:false}).limit(300);
+  if(error){$('reportList').innerHTML='<div class="empty">تعذر تحميل التقارير: '+esc(error.message)+'</div>';return;}
+  reportRows=data||[];
+  if(!reportRows.length){$('reportList').innerHTML='<div class="empty">لا توجد تقارير حتى الآن.</div>';return;}
+  $('reportList').innerHTML=reportRows.map(x=>'<article class="record"><h3>'+esc(x.title)+'</h3><div class="details"><div class="detail"><strong>نوع التقرير:</strong> '+esc(x.report_type)+'</div><div class="detail"><strong>الحالة:</strong> <span class="pill '+esc(x.status)+'">'+statusName(x.status)+'</span></div><div class="detail"><strong>معرّف المشرف:</strong> '+esc(x.supervisor_user_id)+'</div><div class="detail"><strong>التاريخ:</strong> '+date(x.created_at)+'</div></div><p class="note">'+esc(x.body)+'</p>'+(x.status==='submitted'?'<div class="actions"><button class="primary" data-report="'+esc(x.id)+'">تحديد كمراجع</button></div>':'')+'</article>').join('');
+ }
+ async function reviewReport(id){
+  const {error}=await db.from('supervisor_reports').update({status:'reviewed',reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq('id',id).eq('status','submitted');
+  if(error){alert('تعذر تحديث التقرير: '+error.message);return;}await loadReports();await loadOverview();
+ }
+ async function loadAll(){try{await loadOverview();}catch(e){console.error(e);}}
+ async function login(event){
+  event.preventDefault();clearMessage('loginMsg');const b=$('loginBtn');b.disabled=true;b.textContent='جارٍ التحقق...';
+  try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});if(error)throw error;if(!(await isAdmin(data.user))){await db.auth.signOut();message('loginMsg','هذا الحساب غير مصرح له بدخول الإدارة العامة.');return;}user=data.user;showApp();await loadAll();}
+  catch(e){message('loginMsg',(adminError(e)?'تعذر التحقق من صلاحية المدير. ':'تعذر تسجيل الدخول: ')+(e.message||'خطأ غير معروف'));}
+  finally{b.disabled=false;b.textContent='تسجيل الدخول';}
+ }
+ async function restore(){
+  try{const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session)return;const {data:u,error:ue}=await db.auth.getUser();if(ue)throw ue;if(!(await isAdmin(u.user))){await db.auth.signOut();return;}user=u.user;showApp();await loadAll();}
+  catch(e){showLogin('تعذر التحقق من الجلسة: '+(e.message||'تحقق من الاتصال'));}
+ }
+ $('loginForm').addEventListener('submit',login);
+ $('forgot').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase();if(!email){message('loginMsg','أدخل بريد المدير العام أولاً.');return;}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;message('loginMsg','إذا كان البريد مسجلاً، فسيصلك رابط استعادة كلمة المرور.','success');}catch(e){message('loginMsg','تعذر إرسال رابط الاستعادة: '+e.message);}});
+ $('recoveryForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('newPassword').value,c=$('confirmPassword').value;if(p.length<8||p!==c){message('recoveryMsg','تأكد من تطابق كلمة المرور وأنها 8 أحرف على الأقل.');return;}const {error}=await db.auth.updateUser({password:p});if(error){message('recoveryMsg',error.message);return;}message('recoveryMsg','تم تحديث كلمة المرور. يمكنك تسجيل الدخول.','success');});
+ $('logout').addEventListener('click',logout);$('settingsLogout').addEventListener('click',logout);
+ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+ document.querySelectorAll('[data-refresh]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.refresh)));
+ $('merchantFilter').addEventListener('change',renderMerchants);$('merchantSearch').addEventListener('input',renderMerchants);
+ document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-merchant]');if(m)reviewMerchant(m.dataset.merchant,m.dataset.decision);
+  const s=e.target.closest('[data-supervisor]');if(s)reviewSupervisor(s.dataset.supervisor,s.dataset.decision);
+  const st=e.target.closest('[data-staff]');if(st)changeStaffStatus(st.dataset.staff,st.dataset.status);
+  const r=e.target.closest('[data-report]');if(r)reviewReport(r.dataset.report);
+ });
+ db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){$('loginForm').style.display='none';$('recoveryForm').style.display='block';}});
+ restore();
 })();
 </script>
 </body>

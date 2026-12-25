@@ -1,5 +1,5 @@
 /* Public browser configuration for Walaa Platform.
-   Keep only the Supabase project URL and publishable (anon) key here.
-   Never place service_role keys, database passwords, or private secrets in this file. */
-window.WILF_SUPABASE_URL = 'https://qwohhxmysmpmqxzdyznx.supabase.co';
-window.WILF_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_AZZs6iQIIpebKNHTTnCyRQ_ZNYudTKk';
+   This file contains only the project URL and publishable key.
+   Never place service_role keys, database passwords, or private secrets here. */
+window.WILF_SUPABASE_URL = 'https://afymnkgvypiwdncqfxkx.supabase.co';
+window.WILF_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gM05lTr8_H3zO108uyrbzg_UVAwv_wb';

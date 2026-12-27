@@ -28,21 +28,79 @@ button,input{font:inherit}button{cursor:pointer}
 .scanner-box{background:#17131d;border-radius:20px;min-height:260px;display:grid;place-items:center;overflow:hidden;color:white;position:relative}.scanner-box video{width:100%;height:300px;object-fit:cover;display:none}.scanner-frame{width:180px;height:180px;border:3px solid #fff;border-radius:22px;box-shadow:0 0 0 999px #0005;position:absolute}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wrap{padding:18px 13px}.page-head h1{font-size:23px}.stat{padding:14px}.stat strong{font-size:24px}}
 @media(min-width:761px){.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(720px,96%);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0}.wrap{padding-top:30px}}
+
+/* Walaa merchant dashboard structure */
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:0;direction:rtl}
+.side{position:sticky;top:76px;height:calc(100vh - 76px);overflow:auto;background:#fff;border-left:1px solid var(--line);padding:16px 13px}
+.trial{background:var(--pale);border:1px solid #e7dcf4;border-radius:14px;padding:12px;margin-bottom:15px;color:var(--deep);font-size:13px}
+.side details{border-bottom:1px solid var(--line);padding:8px 0}
+.side summary{cursor:pointer;font-weight:800;color:var(--deep);padding:9px 7px;list-style:none}
+.side summary:after{content:'⌄';float:left;color:var(--muted)}
+.side details[open] summary:after{content:'⌃'}
+.side button{width:100%;text-align:right;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px;font:inherit;font-size:13px}
+.side button:hover,.side button.selected{background:var(--pale);color:var(--purple)}
+.side-foot{margin-top:18px;padding:12px;border-top:1px solid var(--line)}
+.main-area{min-width:0}
+.home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;min-height:106px}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;color:var(--deep);margin-top:9px}
+.progress{height:9px;background:#f0ebf5;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--purple)}
+.stage-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stage{padding:13px 8px;background:#faf8fc;border:1px solid var(--line);border-radius:13px;text-align:center;font-size:13px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.coming{display:inline-flex;align-items:center;border-radius:20px;padding:5px 10px;background:#f3f0f6;color:#71677c;font-size:11px;font-weight:700}
+.period-row{display:flex;gap:7px;flex-wrap:wrap}.period-row button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:12px}.period-row button.active{background:var(--pale);border-color:#d9c7ec;color:var(--purple)}
+.mock-chart{height:145px;border:1px dashed #ddd4e8;border-radius:14px;display:grid;place-items:center;color:var(--muted);background:linear-gradient(180deg,#fff,#fbf9fd)}
+.auto-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.auto-item{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.auto-item input{accent-color:var(--purple)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:relative;top:auto;height:auto;border-left:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-foot{grid-column:1/-1}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.side{display:block}.section-grid,.auto-list{grid-template-columns:1fr}.stage-row{grid-template-columns:repeat(2,1fr)}}
 </style></head>
 <body>
 <div id="toast"></div>
 <header class="top"><div class="brand"><div class="heart">♥</div><div><strong>ولف ولاء</strong><small>Wolf Walaa</small></div></div><div class="top-actions"><button class="icon-btn" id="refreshBtn" aria-label="تحديث">↻</button><button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج">⇥</button></div></header>
+<div class="shell">
+<aside class="side" aria-label="قائمة التاجر">
+<div class="trial"><b>الفترة التجريبية</b><div class="muted" style="margin-top:5px">تفاصيل المدة والاشتراك ستظهر هنا عند ربط بيانات الاشتراك.</div><span class="coming">قريبًا</span></div>
+<details open><summary>البطاقة والتصميم</summary><button data-go="cardDesign">تصميم البطاقة وصفحة التسجيل</button><button data-go="extraCards">بطاقات إضافية</button><button data-go="shareLink">مشاركة الرابط</button></details>
+<details open><summary>الفروع والموظفون</summary><button data-go="branches">إدارة الفروع</button><button data-go="staff">الموظفون والصلاحيات</button></details>
+<details open><summary>الحساب والاشتراك</summary><button data-go="businessSettings">إعدادات النشاط</button><button data-go="billing">الاشتراك والفواتير</button></details>
+<div class="side-foot"><button data-go="profile">♙ ملفي الشخصي</button></div>
+</aside>
+<div class="main-area">
 <main class="wrap">
 <section id="home" class="panel active">
-<div class="page-head"><div><div class="eyebrow">لوحة المنشأة</div><h1 id="welcome">أهلاً بك</h1><div class="muted" id="orgLabel">نظرة عامة على برنامج الولاء</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="primary" id="openAddBranch">＋ إضافة فرع</button><select class="period" id="period"><option value="all">كل الفترات</option><option value="30">آخر 30 يوم</option><option value="7">آخر 7 أيام</option></select></div></div>
-<div class="stats">
-<div class="stat"><div class="label">إجمالي العملاء</div><strong id="customersCount">—</strong><small>عملاء برنامجك</small></div>
-<div class="stat"><div class="label">بطاقات الولاء</div><strong id="cardsCount">—</strong><small>بطاقات صادرة</small></div>
-<div class="stat"><div class="label">الأختام المضافة</div><strong id="stampsCount">—</strong><small>إجمالي عمليات الختم</small></div>
-<div class="stat"><div class="label">المكافآت المستبدلة</div><strong id="rewardsCount">—</strong><small>عمليات الاستبدال</small></div>
+<div class="page-head"><div><div class="eyebrow">مساحة إدارة منشأتك</div><h1 id="welcome">أهلاً بك</h1><div class="muted" id="orgLabel">ملخص أداء برنامج الولاء</div></div><button class="icon-btn" data-go="notifications" aria-label="التنبيهات">♧</button></div>
+<div class="card"><div class="card-title"><h2>الفترة الزمنية</h2><span class="coming">تصفية البيانات المتاحة</span></div><div class="period-row" id="periodFilters"><button data-period="1">24 ساعة</button><button data-period="7">7 أيام</button><button data-period="30" class="active">30 يوم</button><button data-period="90">3 أشهر</button><button data-period="365">سنة</button><button data-period="all">الكل</button><button data-period="custom">تاريخ مخصص</button></div><select class="period" id="period" style="display:none"><option value="all">كل الفترات</option><option value="30">آخر 30 يوم</option><option value="7">آخر 7 أيام</option><option value="1">آخر 24 ساعة</option><option value="90">آخر 3 أشهر</option><option value="365">آخر سنة</option></select><div id="customRange" class="muted" style="display:none;margin-top:10px">اختيار التاريخ المخصص — قريبًا</div></div>
+<div class="home-grid">
+<div class="metric"><small>عملاء جدد</small><strong id="customersCount">—</strong><span class="muted">من قاعدة البيانات</span></div>
+<div class="metric"><small>عملاء عائدون</small><strong>—</strong><span class="coming">قريبًا · يحتاج تحليل الزيارات</span></div>
+<div class="metric"><small>زيارات موثقة</small><strong id="stampsCount">—</strong><span class="muted">مجموع الأختام المسجلة</span></div>
+<div class="metric"><small>مكافآت مستبدلة</small><strong id="rewardsCount">—</strong><span class="muted">عمليات مكتملة من القاعدة</span></div>
 </div>
-<div class="grid"><div class="card"><div class="card-title"><h2>آخر العمليات</h2><button class="link" data-go="notifications">عرض الكل</button></div><div id="recentActivity" class="empty">جارٍ تحميل العمليات...</div></div><div class="card"><div class="card-title"><h2>فروع المنشأة</h2><button class="primary" id="openBranchesCard">إضافة / إدارة الفروع</button></div><div id="branchSummary" class="empty">جارٍ تحميل الفروع...</div></div><div class="card"><div class="card-title"><h2>رابط انضمام العملاء</h2></div><p class="muted">شارك رمز المتجر أو الرابط مع العملاء لإنشاء بطاقة ولاء دون تسجيل حساب.</p><div id="joinShare" style="font-weight:800;color:var(--purple);overflow-wrap:anywhere">جارٍ تحميل رمز المتجر...</div><a id="joinLink" class="link" href="join.html" style="display:inline-block;margin-top:12px">فتح صفحة انضمام العملاء</a></div>
-<div class="card"><div class="card-title"><h2>برنامج الولاء</h2><button class="link" data-go="settings">إعدادات البطاقة</button></div><div id="programInfo" class="empty">جارٍ تحميل البرنامج...</div></div></div>
+<div class="section-grid">
+<div class="card"><div class="card-title"><h2>هدف العملاء العائدين</h2><span class="coming">قريبًا</span></div><div class="progress"><span></span></div><p class="muted">سيظهر التقدم بعد اعتماد تعريف العميل العائد وربط تقارير الزيارات.</p></div>
+<div class="card"><div class="card-title"><h2>تسجيل عميل جديد</h2><span class="coming">رمز الانضمام الحالي</span></div><div id="joinShare" style="font-weight:800;color:var(--purple);overflow-wrap:anywhere">جارٍ تحميل رمز المتجر...</div><a id="joinLink" class="link" href="join.html" style="display:inline-block;margin-top:12px">فتح صفحة تسجيل العملاء</a><p class="muted">يمكن مشاركة رابط الانضمام الحالي مع العملاء.</p></div>
+</div>
+<div class="card"><div class="card-title"><h2>مراحل العميل</h2><span class="coming">مؤشرات تحليلية · قريبًا</span></div><div class="stage-row"><div class="stage">① انضم</div><div class="stage">② أخذ ختم</div><div class="stage">③ رجع</div><div class="stage">④ تكررت زياراته</div></div></div>
+<div class="section-grid">
+<div class="card"><div class="card-title"><h2>تذكير بالعودة</h2><span class="coming">قريبًا</span></div><p class="muted">اقتراحات لاستعادة العملاء بعد تفعيل أدوات التواصل.</p></div>
+<div class="card"><div class="card-title"><h2>إجراءات مقترحة</h2><span class="coming">قريبًا</span></div><p class="muted">ستظهر توصيات مبنية على بيانات نشاط منشأتك الفعلية.</p></div>
+</div>
+<div class="section-grid">
+<div class="card"><div class="card-title"><h2>آخر العملاء المسجلين</h2><button class="link" data-tab="customers">عرض العملاء</button></div><div class="muted">افتح قسم العملاء للاطلاع على القائمة المسجلة فعلياً.</div></div>
+<div class="card"><div class="card-title"><h2>آخر النشاط</h2><button class="link" data-tab="notifications">عرض السجل</button></div><div id="recentActivity" class="empty">جارٍ تحميل العمليات...</div></div>
+</div>
+<div class="card"><div class="card-title"><h2>ملخص العملاء والبطاقات</h2><span class="coming">مؤشرات إضافية قريبًا</span></div><div class="home-grid"><div class="metric"><small>إجمالي البطاقات</small><strong id="cardsCount">—</strong></div><div class="metric"><small>نشط</small><strong>—</strong><span class="coming">قريبًا</span></div><div class="metric"><small>إجمالي الأختام</small><strong id="stampsCountSummary">—</strong></div><div class="metric"><small>باقي ختم</small><strong>—</strong><span class="coming">قريبًا</span></div><div class="metric"><small>مكافأة جاهزة</small><strong>—</strong><span class="coming">قريبًا</span></div><div class="metric"><small>في خطر / مفقودون</small><strong>—</strong><span class="coming">قريبًا</span></div></div></div>
+<div class="section-grid">
+<div class="card"><div class="card-title"><h2>العائدون مقابل الجدد</h2><span class="coming">آخر 3 أشهر · قريبًا</span></div><div class="mock-chart">لا توجد بيانات تحليلية جاهزة للعرض حالياً</div></div>
+<div class="card"><div class="card-title"><h2>أوقات الزيارات</h2><span class="coming">قريبًا</span></div><div class="mock-chart">سيظهر الرسم بعد تجهيز تجميع الزيارات</div></div>
+</div>
+<div class="section-grid">
+<div class="card"><div class="card-title"><h2>معاينة بطاقة الولاء</h2><span class="coming">قريبًا</span></div><div class="period-row"><button disabled>محفظة Apple</button><button disabled>محفظة Google</button></div><p class="muted">ستتوفر المعاينة بعد اكتمال قوالب البطاقات للمحافظ.</p></div>
+<div class="card"><div class="card-title"><h2>أثر المكافآت</h2><span class="coming">قريبًا</span></div><div class="home-grid"><div><small>وصلوا</small><strong>—</strong></div><div><small>استبدلوا</small><strong>—</strong></div><div><small>نسبة الاستبدال</small><strong>—</strong></div><div><small>الوسيط حتى المكافأة</small><strong>—</strong></div></div></div>
+</div>
+<div class="card"><div class="card-title"><h2>إضافة البطاقة إلى المحافظ</h2><span class="coming">قريبًا</span></div><p class="muted">سنعرض عدد البطاقات المضافة إلى Apple Wallet وGoogle Wallet بعد اكتمال تسجيل أحداث الإضافة وربط Google Wallet.</p></div>
+<div class="card"><div class="card-title"><h2>برنامج الولاء</h2><button class="link" data-go="settings">إعدادات البطاقة</button></div><div id="programInfo" class="empty">جارٍ تحميل البرنامج...</div></div>
+<div class="card"><div class="card-title"><h2>فروع المنشأة</h2><button class="primary" id="openBranchesCard">إضافة / إدارة الفروع</button></div><div id="branchSummary" class="empty">جارٍ تحميل الفروع...</div><button class="primary" id="openAddBranch">＋ إضافة فرع</button></div>
 </section>
 <section id="customers" class="panel">
 <div class="page-head"><div><div class="eyebrow">إدارة العملاء</div><h1>عملاؤك</h1><div class="muted">قائمة العملاء وبطاقات الولاء المرتبطة بهم</div></div><button class="secondary" id="exportBtn">تصدير CSV</button></div>
@@ -53,19 +111,22 @@ button,input{font:inherit}button{cursor:pointer}
 <div class="card"><div class="form-row"><label>الفرع الذي ينفذ العملية</label><select id="branchSelect" class="search"><option value="">اختر الفرع</option></select></div><div class="scanner-box"><video id="camera" playsinline></video><div class="scanner-frame" id="scanFrame" hidden></div><div id="scanHint">اضغط تشغيل الكاميرا لبدء المسح</div></div><div style="display:flex;gap:10px;margin-top:14px"><button class="primary" id="startCamera">تشغيل الكاميرا</button><button class="secondary" id="stopCamera">إيقاف</button></div><p class="muted" id="scanStatus" style="line-height:1.8;margin-top:12px">اختر الفرع ثم امسح بطاقة العميل. لن تظهر رسالة نجاح إلا بعد تأكيد قاعدة البيانات.</p><div class="form-row" style="margin-top:16px"><label>أو أدخل رمز البطاقة يدوياً</label><input id="manualToken" class="search" placeholder="رمز بطاقة الولاء"></div><button class="primary" id="manualStamp">إضافة ختم</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3 style="color:var(--deep);font-size:16px">استبدال مكافأة</h3><div class="form-row"><label>المكافأة</label><select id="rewardSelect" class="search"><option value="">اختر المكافأة</option></select></div><button class="secondary" id="redeemBtn">استبدال المكافأة للرمز المدخل</button></div>
 </section>
 <section id="branches" class="panel"><div class="page-head"><div><div class="eyebrow">إدارة المنشأة</div><h1>فروع المتجر</h1><div class="muted">أضف الفروع لاستخدامها عند ختم البطاقات واستبدال المكافآت</div></div></div><div class="card"><div class="form-row"><label>اسم الفرع</label><input id="branchName" placeholder="مثال: الفرع الرئيسي"></div><div class="form-row"><label>العنوان</label><input id="branchAddress" placeholder="المدينة والحي والشارع"></div><div class="form-row"><label>رقم التواصل</label><input id="branchPhone" type="tel" placeholder="05xxxxxxxx"></div><button class="primary" id="addBranch">إضافة الفرع</button></div><div class="card"><div class="card-title"><h2>الفروع المسجلة</h2></div><div id="branchesList" class="empty">جارٍ تحميل الفروع...</div></div></section>
-<section id="notifications" class="panel">
-<div class="page-head"><div><div class="eyebrow">سجل النشاط</div><h1>الإشعارات والعمليات</h1><div class="muted">آخر حركات الأختام واستبدال المكافآت</div></div></div>
-<div class="card"><div id="activityList" class="empty">جارٍ تحميل سجل العمليات...</div></div>
-</section>
-<section id="automatic" class="panel">
-<div class="page-head"><div><div class="eyebrow">التواصل مع العملاء</div><h1>التلقائي</h1><div class="muted">أدوات التواصل الآلي وحملات استرجاع العملاء</div></div></div>
-<div class="card"><h2 style="font-size:17px;color:var(--deep)">حملات استرجاع العملاء</h2><p class="muted" style="line-height:1.9">هذه الواجهة مخصصة لإعداد رسائل الترحيب وتذكير العملاء المنقطعين والعروض. لم يتم تفعيل إرسال الرسائل تلقائياً بعد؛ لن نعرضها على أنها تعمل قبل ربط مزود الإشعارات وقواعد الموافقة.</p><span class="badge">جاهز لربط خدمة الإشعارات</span></div>
-</section>
+<section id="notifications" class="panel"><div class="page-head"><div><div class="eyebrow">التواصل مع العملاء</div><h1>الإشعارات</h1><div class="muted">إنشاء رسالة للعملاء ومراجعة سجل الإرسال</div></div></div><div class="card"><div class="period-row"><button class="active">رسالة جديدة</button><button disabled>السجل · قريبًا</button></div><div class="form-row" style="margin-top:18px"><label>المستلمون</label><div class="period-row"><button disabled>الكل</button><button disabled>حسب عدد الزيارات</button><button disabled>الغائبون</button><button disabled>الأوفياء</button><button disabled>الجدد</button><button disabled>مكافأة جاهزة</button></div><span class="coming">اختيار الشرائح قريبًا</span></div><div class="form-row"><label>نص الرسالة · 160 حرفاً</label><textarea class="search" maxlength="160" rows="4" placeholder="اكتب رسالتك للعملاء..." disabled></textarea><div class="muted">القوالب والإرسال والجدولة غير مفعلة حالياً.</div></div><div class="period-row"><button disabled>قوالب الرسائل · قريبًا</button><button disabled>إرسال الآن · قريبًا</button><button disabled>جدولة · قريبًا</button></div><p class="muted">لم يتم ربط مزود إرسال رسائل أو سجل حملات. لن يتم إرسال أي رسالة من هذه الشاشة حالياً.</p></div><div class="card"><h2>سجل العمليات الحالي</h2><div id="activityList" class="empty">جارٍ تحميل سجل العمليات...</div></div></section>
+<section id="automatic" class="panel"><div class="page-head"><div><div class="eyebrow">التواصل الذكي</div><h1>التلقائية</h1><div class="muted">قواعد مقترحة للتواصل مع العملاء</div></div></div><div class="card"><div class="auto-list"><div class="auto-item"><div><b>العميل قريب من الفرع</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="العميل قريب من الفرع"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>غاب عن المحل · بعد 30 يوم</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="غاب عن المحل · بعد 30 يوم"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>عيد الميلاد</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="عيد الميلاد"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>ختم جديد</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="ختم جديد"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>المكافأة جاهزة</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="المكافأة جاهزة"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>استلام المكافأة</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="استلام المكافأة"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>باقي ختم واحد · بعد 7 أيام</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="باقي ختم واحد · بعد 7 أيام"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>مكافأة لم تُستلم · بعد 7 أيام</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="مكافأة لم تُستلم · بعد 7 أيام"><span class="coming">قريبًا</span></label></div><div class="auto-item"><div><b>قرب انتهاء البطاقة</b><div class="muted">إعداد الرسالة والتشغيل قريبًا</div></div><label><input type="checkbox" disabled aria-label="قرب انتهاء البطاقة"><span class="coming">قريبًا</span></label></div></div><div class="form-row" style="margin-top:18px"><label>أوقات الإرسال</label><span class="coming">قريبًا</span><p class="muted">يلزم إعداد جدول مهام ومزود إرسال وإدارة موافقات العملاء قبل تفعيل أي قاعدة تلقائية.</p></div></div></section>
 <section id="settings" class="panel">
 <div class="page-head"><div><div class="eyebrow">هوية بطاقتك</div><h1>إعدادات برنامج الولاء</h1><div class="muted">تعديل اسم البرنامج وعدد الأختام والمكافأة</div></div></div>
 <div class="card"><div class="form-row"><label>اسم البرنامج</label><input id="programName" maxlength="100"></div><div class="form-row"><label>عدد الأختام المطلوبة للمكافأة</label><input id="stampsRequired" type="number" min="1" max="1000"></div><div class="form-row"><label>وصف المكافأة</label><input id="rewardDescription" maxlength="250"></div><button class="primary" id="saveProgram">حفظ الإعدادات</button></div>
 </section>
+
+<section id="staff" class="panel"><div class="page-head"><div><div class="eyebrow">الفروع والموظفون</div><h1>الموظفون والصلاحيات</h1></div></div><div class="card"><span class="coming">قريبًا</span><p class="muted">لا توجد حالياً واجهة إدارة موظفي التاجر مربوطة بجدول وصلاحيات مخصصة. لن نعرض إدارة شكلية أو نغيّر الصلاحيات الحالية.</p></div></section>
+<section id="cardDesign" class="panel"><div class="page-head"><div><div class="eyebrow">البطاقة والتصميم</div><h1>تصميم البطاقة وصفحة التسجيل</h1></div></div><div class="card"><span class="coming">قريبًا</span><p class="muted">إعدادات تخصيص تصميم البطاقة غير متاحة حالياً في الجداول الحالية.</p></div></section>
+<section id="extraCards" class="panel"><div class="page-head"><h1>بطاقات إضافية</h1></div><div class="card"><span class="coming">قريبًا</span></div></section>
+<section id="shareLink" class="panel"><div class="page-head"><h1>مشاركة الرابط</h1></div><div class="card"><div id="shareLinkValue">رابط الانضمام الحالي يظهر في الرئيسية بعد تحميل بيانات المنشأة.</div><a class="link" id="shareLinkAnchor" href="join.html">فتح صفحة التسجيل</a></div></section>
+<section id="businessSettings" class="panel"><div class="page-head"><h1>إعدادات النشاط</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">لا توجد حالياً شاشة إعدادات نشاط مخصصة للتاجر.</p></div></section>
+<section id="billing" class="panel"><div class="page-head"><h1>الاشتراك والفواتير</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">بيانات الاشتراك والفواتير غير متاحة ضمن مخطط المنشأة الحالي.</p></div></section>
+<section id="profile" class="panel"><div class="page-head"><h1>ملفي الشخصي</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">سيتم ربط بيانات الملف الشخصي عند توفير حقول الملف المخصصة.</p></div></section>
 </main>
+</div></div>
 <nav class="bottom" aria-label="التنقل الرئيسي">
 <button class="nav active" data-tab="home"><span class="ico">⌂</span><span>الرئيسية</span></button>
 <button class="nav" data-tab="customers"><span class="ico">♙</span><span>العملاء</span></button>
@@ -85,6 +146,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const date=s=>s?new Date(s).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}):'—';
 function go(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));if(tab==='customers')loadCustomers();if(tab==='notifications')loadActivity();if(tab==='scan'){stopCamera();loadBranches();loadRewards();}if(tab==='branches')loadBranches();}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+document.querySelectorAll('[data-tab]').forEach(b=>{if(b.closest('.card'))b.addEventListener('click',()=>go(b.dataset.tab));});
+document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));$('period').value=b.dataset.period;if(b.dataset.period==='custom')$('customRange').style.display='block';else $('customRange').style.display='none';}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);if(b.dataset.go==='settings'){};}));
 function openBranches(){go('branches');loadBranches();setTimeout(()=>$('branchName').focus(),80);}
 $('openAddBranch').addEventListener('click',openBranches);
@@ -96,7 +159,7 @@ const {data:o,error:oe}=await sb.from('organizations').select('id,name,status,jo
 if(oe||!o){toast('المنشأة غير مفعلة حالياً');await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}org=o;
 const {data:req}=await sb.from('merchant_registration_requests').select('status').eq('user_id',session.user.id).maybeSingle();
 if(req&&req.status!=='approved'){await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}
-$('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';$('joinShare').textContent=o.join_code||'لم يتم إنشاء رمز انضمام للمتجر';$('joinLink').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');return true;}
+$('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';$('joinShare').textContent=o.join_code||'لم يتم إنشاء رمز انضمام للمتجر';$('joinLink').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');if($('shareLinkValue'))$('shareLinkValue').textContent=ORIGIN+'/join.html?code='+(o.join_code||'');if($('shareLinkAnchor'))$('shareLinkAnchor').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');return true;}
 async function loadOverview(){
 const id=org.id;
 const [c,lc,tx,rd,pr,br]=await Promise.all([
@@ -108,7 +171,7 @@ sb.from('loyalty_programs').select('id,name,stamps_required,reward_description,s
 sb.from('branches').select('id,name,status').eq('organization_id',id).eq('status','active').limit(1).maybeSingle()
 ]);
 if(c.error||lc.error||tx.error||rd.error){toast('تعذر تحميل بعض بيانات اللوحة. تحقق من صلاحيات قاعدة البيانات.');}
-$('customersCount').textContent=c.count??'—';$('cardsCount').textContent=lc.count??'—';$('stampsCount').textContent=tx.data?tx.data.filter(x=>x.transaction_type==='earn').reduce((a,x)=>a+Math.max(0,x.stamps_change),0):'—';$('rewardsCount').textContent=rd.count??'—';
+$('customersCount').textContent=c.count??'—';$('cardsCount').textContent=lc.count??'—';$('stampsCount').textContent=tx.data?tx.data.filter(x=>x.transaction_type==='earn').reduce((a,x)=>a+Math.max(0,x.stamps_change),0):'—';$('rewardsCount').textContent=rd.count??'—';if($('stampsCountSummary'))$('stampsCountSummary').textContent=$('stampsCount').textContent;
 if(pr.error){toast('تعذر قراءة برنامج الولاء: '+pr.error.message);}
 program=pr.data||null;
 $('programInfo').innerHTML=program?'<div style="font-weight:800;color:var(--deep);font-size:18px">'+esc(program.name)+'</div><p class="muted" style="margin:8px 0">المكافأة: '+esc(program.reward_description||'لم تحدد')+'</p><p class="muted">الأختام المطلوبة: '+program.stamps_required+'</p><span class="badge">برنامج نشط</span>':'<div class="empty"><b>لا يوجد برنامج ولاء محفوظ</b>أدخل إعدادات البرنامج واحفظها لإنشاء البرنامج والمكافأة.</div>';

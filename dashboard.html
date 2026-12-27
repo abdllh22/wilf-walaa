@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><title>لوحة التاجر | ولف ولاء</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--purple:#54258c;--deep:#291044;--pale:#f4effa;--bg:#faf9fc;--ink:#211b2b;--muted:#8b8494;--line:#eee9f4;--white:#fff;--green:#169b62;--shadow:0 8px 28px rgba(42,16,68,.06)}
@@ -277,7 +278,43 @@ $('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();locati
 async function submitStamp(token){const branchId=$('branchSelect').value;if(!branchId){toast('اختر الفرع قبل إضافة الختم');return false;}if(!token){toast('رمز البطاقة غير صالح');return false;}const {data,error}=await sb.rpc('stamp_by_token',{p_card_token:token,p_branch_id:branchId,p_idempotency_key:crypto.randomUUID()});if(error){$('scanStatus').textContent=error.message;toast(error.message);return false;}const result=Array.isArray(data)?data[0]:data;if(!result){const m='لم يرجع النظام نتيجة للعملية';$('scanStatus').textContent=m;toast(m);return false;}$('scanStatus').textContent='تمت إضافة الختم بنجاح. الرصيد الحالي: '+result.stamp_balance+' من '+result.stamps_required+(result.reward_ready?' — المكافأة جاهزة!':'');toast('تمت إضافة الختم بنجاح');await loadOverview();return true;}
 $('manualStamp').addEventListener('click',()=>submitStamp($('manualToken').value.trim()));
 $('redeemBtn').addEventListener('click',async()=>{const token=$('manualToken').value.trim(),branchId=$('branchSelect').value,rewardId=$('rewardSelect').value;if(!token||!branchId||!rewardId){toast('أدخل رمز البطاقة واختر الفرع والمكافأة');return;}const {data,error}=await sb.rpc('redeem_reward',{p_card_token:token,p_branch_id:branchId,p_reward_id:rewardId,p_idempotency_key:crypto.randomUUID()});if(error){$('scanStatus').textContent=error.message;toast(error.message);return;}const result=Array.isArray(data)?data[0]:data;if(!result){toast('لم يرجع النظام نتيجة للاستبدال');return;}if(result.redeemed){$('scanStatus').textContent='تم استبدال المكافأة بنجاح. الرصيد المتبقي: '+result.stamp_balance;toast('تم استبدال المكافأة بنجاح');await loadOverview();}else{const m='لم تُنفذ عملية جديدة؛ مفتاح العملية مستخدم مسبقاً. الرصيد: '+result.stamp_balance;$('scanStatus').textContent=m;toast(m);}});
-async function startCamera(){if(!$('branchSelect').value){toast('اختر الفرع أولاً');return;}if(!('BarcodeDetector'in window)){toast('متصفحك لا يدعم قراءة QR مباشرة.');return;}try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('camera').srcObject=cameraStream;$('camera').style.display='block';$('scanFrame').hidden=false;$('scanHint').style.display='none';await $('camera').play();const detector=new BarcodeDetector({formats:['qr_code']});scannerTimer=setInterval(async()=>{try{const codes=await detector.detect($('camera'));if(codes.length&&!scanBusy){let token=codes[0].rawValue.trim();try{const u=new URL(token);token=u.searchParams.get('token')||u.searchParams.get('card_token')||token;}catch(e){}if(token!==lastScanned){scanBusy=true;lastScanned=token;const ok=await submitStamp(token);stopCamera();scanBusy=false;if(!ok)lastScanned='';}}}catch(e){}},700);}catch(e){toast('تعذر تشغيل الكاميرا. تحقق من إذن الكاميرا.');}}
+async function startCamera(){
+if(!$('branchSelect').value){toast('اختر الفرع أولاً');return;}
+if(!navigator.mediaDevices?.getUserMedia){toast('الكاميرا غير متاحة في هذا المتصفح. استخدم الإدخال اليدوي لرمز البطاقة.');$('scanStatus').textContent='تعذر الوصول إلى الكاميرا؛ يمكنك إدخال رمز البطاقة يدوياً.';return;}
+if(typeof window.jsQR!=='function'){toast('تعذر تحميل قارئ QR. استخدم الإدخال اليدوي مؤقتاً.');$('scanStatus').textContent='مكتبة قراءة QR غير متاحة. تحقق من اتصال الإنترنت أو استخدم الإدخال اليدوي.';return;}
+try{
+cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+$('camera').srcObject=cameraStream;$('camera').style.display='block';$('scanFrame').hidden=false;$('scanHint').style.display='none';
+await $('camera').play();
+const video=$('camera'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+if(!ctx)throw new Error('تعذر تهيئة قارئ الكاميرا.');
+$('scanStatus').textContent='وجّه الكاميرا إلى رمز QR وثبّت البطاقة داخل الإطار.';
+scannerTimer=setInterval(async()=>{
+if(scanBusy||!video.videoWidth||!video.videoHeight)return;
+try{
+canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ctx.drawImage(video,0,0,canvas.width,canvas.height);
+const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
+const code=window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'attemptBoth'});
+if(code?.data){
+let token=String(code.data).trim();
+try{const u=new URL(token);token=u.searchParams.get('token')||u.searchParams.get('card_token')||token;}catch(e){}
+if(token&&token!==lastScanned){
+scanBusy=true;lastScanned=token;
+$('scanStatus').textContent='تمت قراءة الرمز، جارٍ التحقق من البطاقة...';
+const ok=await submitStamp(token);
+stopCamera();scanBusy=false;
+if(!ok){lastScanned='';$('scanStatus').textContent='لم تكتمل العملية. يمكنك المحاولة مجدداً أو إدخال الرمز يدوياً.';}
+}
+}
+}catch(e){console.warn('QR scan frame error',e);}
+},350);
+}catch(e){
+stopCamera();
+const message=e?.name==='NotAllowedError'?'تم رفض إذن الكاميرا. اسمح لـ Safari بالوصول إلى الكاميرا أو استخدم الإدخال اليدوي.':e?.name==='NotFoundError'?'لم يتم العثور على كاميرا في الجهاز. استخدم الإدخال اليدوي.':'تعذر تشغيل الكاميرا: '+(e?.message||'تحقق من إذن الكاميرا.');
+$('scanStatus').textContent=message;toast(message);
+}
+}
 function stopCamera(){if(scannerTimer)clearInterval(scannerTimer);scannerTimer=null;if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$('camera').srcObject=null;$('camera').style.display='none';$('scanFrame').hidden=true;$('scanHint').style.display='block';}
 $('startCamera').addEventListener('click',startCamera);$('stopCamera').addEventListener('click',stopCamera);
 (async()=>{if(await requireAuth())await loadOverview();})();

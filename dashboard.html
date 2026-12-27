@@ -377,4 +377,5 @@ function stopCamera(){if(scannerTimer)clearInterval(scannerTimer);scannerTimer=n
 $('startCamera').addEventListener('click',startCamera);$('stopCamera').addEventListener('click',stopCamera);
 (async()=>{if(await requireAuth()){await Promise.all([loadOverview(),loadSubscription()]);}})();
 })();
-</script></body></html>
+</script><script src="./language.js" defer></script>
+</body></html>

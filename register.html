@@ -40,17 +40,26 @@ input::placeholder{color:#aaa4b2}
 .login{text-align:center;margin-top:24px;font-size:14px;color:#88818f}
 footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
 @media(max-width:480px){.container{padding:28px 20px}.heading h1{font-size:23px}header{padding:10px 0}}
+.google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border:1px solid #d9d2e3;border-radius:13px;background:#fff;color:#20152f;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.google:disabled{opacity:.65;cursor:wait}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0;color:#77717f;font-size:14px}.or:before,.or:after{content:"";flex:1;height:1px;background:#e4dfeb}
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f2eef8;border-radius:14px;padding:4px;margin-bottom:26px;text-align:center;font-weight:700}
+.tabs a,.tabs span{padding:12px;border-radius:11px;color:#625a6b;text-decoration:none}.tabs span{background:#fff;color:#32194f;box-shadow:0 2px 8px rgba(41,16,68,.1)}
+.after{text-align:center;color:#625a6b;font-size:14px;line-height:1.9;margin-top:14px}
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">♥</div><span>ولف ولاء</span></div><a class="home" href="./index.html">الرئيسية ←</a></header>
 <main><section class="container">
-<div class="heading"><div class="icon">♥</div><h1>أنشئ حساب متجرك</h1><p>انضم إلى ولف ولاء وابدأ برنامج مكافآت عملائك واجعل كل زيارة سبباً للعودة.</p></div>
+<nav class="tabs" aria-label="الحساب"><span aria-current="page">حساب جديد</span><a href="./merchant-login.html">تسجيل الدخول</a></nav>
+<div class="heading"><h1 id="title">أول شهر علينا</h1><p id="lead">سجّل محلك وجهّز بطاقة الولاء لزبائنك.</p></div>
+<div id="googleBox" hidden><button class="google" id="googleBtn" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800a10.1 10.1 0 0 1-4.400 6.600v5.500h7.1c4.200-3.800 6.600-9.500 6.600-16.100z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.400l-7.100-5.5c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.500-3.900-12.300-9H4.400v5.700A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.700 28.200a13.200 13.200 0 0 1 0-8.400v-5.700H4.400a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.8c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300A22 22 0 0 0 4.400 14.100l7.300 5.7c1.800-5.200 6.600-9 12.300-9z"/></svg>المتابعة بحساب Google</button><div class="or">أو بالبريد الإلكتروني</div></div>
 <form id="registerForm">
 <div class="form-group"><label for="ownerName">اسم صاحب المتجر</label><input id="ownerName" name="ownerName" type="text" minlength="2" maxlength="160" placeholder="الاسم الكامل" autocomplete="name" required></div>
 <div class="form-group"><label for="storeName">اسم المتجر</label><input id="storeName" name="storeName" type="text" minlength="2" maxlength="160" placeholder="أدخل اسم متجرك" required></div>
 <div class="form-group"><label for="phone">رقم الجوال</label><input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" pattern="05[0-9]{8}" maxlength="10" autocomplete="tel" required><p class="hint">أدخل رقم جوال سعودي مكوناً من 10 أرقام.</p></div>
-<div class="form-group"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" required></div>
+<div class="form-group" id="emailGroup"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" required></div>
 <div class="form-group"><label for="activity">نشاط المتجر</label><select id="activity" name="activity" required>
 <option value="">اختر نشاط متجرك</option>
 <optgroup label="المقاهي والمطاعم">
@@ -71,10 +80,10 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
 <option value="other_services|professional_services">خدمات مهنية</option><option value="other_services|home_services">خدمات منزلية</option><option value="other_services|other_activity">نشاط آخر</option>
 </optgroup></select></div>
 <div class="form-group"><label for="city">المدينة</label><input id="city" name="city" type="text" maxlength="100" placeholder="مثال: الرياض" required></div>
-<div class="form-group"><label for="password">كلمة المرور</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="أنشئ كلمة مرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="password">إظهار</button></div><p class="hint">يجب ألا تقل كلمة المرور عن 8 أحرف.</p></div>
-<div class="form-group"><label for="confirmPassword">تأكيد كلمة المرور</label><div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="confirmPassword">إظهار</button></div></div>
+<div class="form-group" id="passwordGroup"><label for="password">كلمة المرور</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="أنشئ كلمة مرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="password">إظهار</button></div><p class="hint">يجب ألا تقل كلمة المرور عن 8 أحرف.</p></div>
+<div class="form-group" id="confirmGroup"><label for="confirmPassword">تأكيد كلمة المرور</label><div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="confirmPassword">إظهار</button></div></div>
 <div class="terms"><input id="agree" type="checkbox" required><label for="agree">أوافق على الشروط والأحكام وسياسة الخصوصية الخاصة بمنصة ولف ولاء.</label></div>
-<button class="submit" id="submitBtn" type="submit">إنشاء حساب التاجر</button><div class="message" id="message" role="status" aria-live="polite"></div>
+<button class="submit" id="submitBtn" type="submit">إنشاء حساب التاجر</button><p class="after">أول شهر مجاناً، وبعده 79 ريال شهرياً شامل الضريبة.</p><div class="message" id="message" role="status" aria-live="polite"></div>
 </form>
 <div class="login">لديك حساب بالفعل؟ <a href="./merchant-login.html">تسجيل الدخول</a></div>
 </section></main><footer>© 2026 ولف ولاء - جميع الحقوق محفوظة</footer>
@@ -83,7 +92,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
   const SUPABASE_URL = window.WILF_SUPABASE_URL;
   const SUPABASE_PUBLISHABLE_KEY = window.WILF_SUPABASE_PUBLISHABLE_KEY;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, storageKey: 'wilf-walaa-auth' }
   });
   const form = document.getElementById('registerForm');
   const message = document.getElementById('message');
@@ -93,6 +102,32 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
     message.className = 'message' + (type ? ' ' + type : '');
     message.style.display = 'block';
   };
+  // Google merchants arrive signed in but without store details: this page collects them.
+  let googleUser = null;
+  const googleBtn = document.getElementById('googleBtn');
+  if (window.WILF_GOOGLE_LOGIN) {
+    document.getElementById('googleBox').hidden = false;
+    googleBtn.addEventListener('click', async () => {
+      googleBtn.disabled = true;
+      const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: new URL('./register.html', window.location.href).href } });
+      if (error) { googleBtn.disabled = false; showMessage('تعذر فتح حساب Google: ' + error.message, 'error'); }
+    });
+    db.auth.getSession().then(async ({ data }) => {
+      const user = data.session?.user;
+      if (!user || !(user.app_metadata?.providers || []).includes('google')) return;
+      const { data: request, error } = await db.from('merchant_registration_requests').select('status').eq('user_id', user.id).limit(1).maybeSingle();
+      if (error) return showMessage('تعذر التحقق من حسابك: ' + error.message, 'error');
+      if (request) return window.location.replace('./merchant-login.html');
+      googleUser = user;
+      document.getElementById('googleBox').hidden = true;
+      ['email', 'password', 'confirm'].forEach(k => { document.getElementById(k + 'Group').hidden = true; });
+      ['email', 'password', 'confirmPassword'].forEach(k => { document.getElementById(k).disabled = true; });
+      document.getElementById('title').textContent = 'باقي بيانات محلك';
+      document.getElementById('lead').textContent = 'دخلت بحساب ' + user.email + '. كمّل البيانات عشان نراجع طلبك.';
+      document.getElementById('ownerName').value = user.user_metadata?.full_name || '';
+      submitBtn.textContent = 'إرسال الطلب';
+    });
+  }
   document.querySelectorAll('.toggle').forEach(button => button.addEventListener('click', () => {
     const field = document.getElementById(button.dataset.target);
     field.type = field.type === 'password' ? 'text' : 'password';
@@ -103,7 +138,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
     if (!form.reportValidity()) return;
     const password = document.getElementById('password').value;
     const confirmPassword = document.getElementById('confirmPassword').value;
-    if (password !== confirmPassword) return showMessage('كلمتا المرور غير متطابقتين. يرجى التأكد.', 'error');
+    if (!googleUser && password !== confirmPassword) return showMessage('كلمتا المرور غير متطابقتين. يرجى التأكد.', 'error');
     const [category, subcategory] = document.getElementById('activity').value.split('|');
     if (!category || !subcategory) return showMessage('يرجى اختيار نشاط المتجر.', 'error');
     submitBtn.disabled = true;
@@ -119,6 +154,18 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
       city: document.getElementById('city').value.trim()
     };
     try {
+      if (googleUser) {
+        const { error } = await db.rpc('complete_merchant_signup', {
+          p_owner_full_name: payload.owner_full_name, p_store_name: payload.store_name, p_phone: payload.phone,
+          p_category_code: category, p_subcategory_code: subcategory, p_city: payload.city
+        });
+        if (error) throw error;
+        await db.auth.signOut();
+        form.hidden = true;
+        showMessage('وصلنا طلب متجرك. بعد موافقة الإدارة تقدر تدخل بحساب Google نفسه.', 'success');
+        form.after(message);
+        return;
+      }
       const { data, error } = await db.auth.signUp({
         email: document.getElementById('email').value.trim().toLowerCase(),
         password,
@@ -140,7 +187,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
       showMessage(msg.includes('rate limit') || msg.includes('email rate') ? 'تعذر إرسال رسالة التأكيد بسبب حد الإرسال الحالي في Supabase. انتظر قبل إعادة المحاولة، أو أكمل إعداد SMTP الرسمي.' : 'تعذر إنشاء الحساب: ' + msg, 'error');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'إنشاء حساب التاجر';
+      submitBtn.textContent = googleUser ? 'إرسال الطلب' : 'إنشاء حساب التاجر';
     }
   });
 })();

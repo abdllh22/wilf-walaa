@@ -83,4 +83,5 @@ footer{text-align:center;color:#aaa5b0;font-size:12px;padding:20px}@media(max-wi
   db.auth.getSession().then(async({data})=>{const u=data.session?.user;if(!u||!(u.app_metadata?.providers||[]).includes('google'))return;try{await enter(u.id,true);}catch(error){show('تعذر تسجيل الدخول: '+(error?.message||'حدث خطأ غير متوقع.'),'error');}});
  }
 })();
-</script></body></html>
+</script><script src="./language.js" defer></script>
+</body></html>

@@ -41,7 +41,7 @@ button,input{font:inherit}button{cursor:pointer}
 <div class="stat"><div class="label">الأختام المضافة</div><strong id="stampsCount">—</strong><small>إجمالي عمليات الختم</small></div>
 <div class="stat"><div class="label">المكافآت المستبدلة</div><strong id="rewardsCount">—</strong><small>عمليات الاستبدال</small></div>
 </div>
-<div class="grid"><div class="card"><div class="card-title"><h2>آخر العمليات</h2><button class="link" data-go="notifications">عرض الكل</button></div><div id="recentActivity" class="empty">جارٍ تحميل العمليات...</div></div><div class="card"><div class="card-title"><h2>فروع المنشأة</h2><button class="link" data-go="branches">إدارة الفروع</button></div><div id="branchSummary" class="empty">جارٍ تحميل الفروع...</div></div>
+<div class="grid"><div class="card"><div class="card-title"><h2>آخر العمليات</h2><button class="link" data-go="notifications">عرض الكل</button></div><div id="recentActivity" class="empty">جارٍ تحميل العمليات...</div></div><div class="card"><div class="card-title"><h2>فروع المنشأة</h2><button class="link" data-go="branches">إدارة الفروع</button></div><div id="branchSummary" class="empty">جارٍ تحميل الفروع...</div></div><div class="card"><div class="card-title"><h2>رابط انضمام العملاء</h2></div><p class="muted">شارك رمز المتجر أو الرابط مع العملاء لإنشاء بطاقة ولاء دون تسجيل حساب.</p><div id="joinShare" style="font-weight:800;color:var(--purple);overflow-wrap:anywhere">جارٍ تحميل رمز المتجر...</div><a id="joinLink" class="link" href="join.html" style="display:inline-block;margin-top:12px">فتح صفحة انضمام العملاء</a></div>
 <div class="card"><div class="card-title"><h2>برنامج الولاء</h2><button class="link" data-go="settings">إعدادات البطاقة</button></div><div id="programInfo" class="empty">جارٍ تحميل البرنامج...</div></div></div>
 </section>
 <section id="customers" class="panel">
@@ -89,11 +89,11 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 async function requireAuth(){const {data,error}=await sb.auth.getSession();if(error||!data.session){location.replace(ORIGIN+'/merchant-login.html');return false;}session=data.session;
 const {data:mem,error:me}=await sb.from('organization_members').select('organization_id,role,status').eq('user_id',session.user.id).eq('status','active').in('role',['owner','admin','manager']).limit(1).maybeSingle();
 if(me||!mem){toast('لا توجد عضوية إدارية نشطة لهذا الحساب');await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}
-const {data:o,error:oe}=await sb.from('organizations').select('id,name,status').eq('id',mem.organization_id).eq('status','active').maybeSingle();
+const {data:o,error:oe}=await sb.from('organizations').select('id,name,status,join_code').eq('id',mem.organization_id).eq('status','active').maybeSingle();
 if(oe||!o){toast('المنشأة غير مفعلة حالياً');await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}org=o;
 const {data:req}=await sb.from('merchant_registration_requests').select('status').eq('user_id',session.user.id).maybeSingle();
 if(req&&req.status!=='approved'){await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}
-$('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';return true;}
+$('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';$('joinShare').textContent=o.join_code||'لم يتم إنشاء رمز انضمام للمتجر';$('joinLink').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');return true;}
 async function loadOverview(){
 const id=org.id;
 const [c,lc,tx,rd,pr,br]=await Promise.all([

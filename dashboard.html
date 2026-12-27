@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#ffffff"><title>لوحة التاجر | ولف ولاء</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./card.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--purple:#54258c;--deep:#291044;--pale:#f4effa;--bg:#faf9fc;--ink:#211b2b;--muted:#8b8494;--line:#eee9f4;--white:#fff;--green:#169b62;--shadow:0 8px 28px rgba(42,16,68,.06)}
@@ -54,14 +56,28 @@ button,input{font:inherit}button{cursor:pointer}
 .auto-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.auto-item{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.auto-item input{accent-color:var(--purple)}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:relative;top:auto;height:auto;border-left:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-foot{grid-column:1/-1}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.side{display:block}.section-grid,.auto-list{grid-template-columns:1fr}.stage-row{grid-template-columns:repeat(2,1fr)}}
+
+.brand small{white-space:nowrap}.brand strong{line-height:1.25}.subline{display:block;line-height:1.35;font-size:12px!important;font-weight:500!important;color:var(--muted)!important}
+.check{display:flex!important;align-items:center;gap:9px;font-weight:500!important;font-size:14px!important;min-height:36px}.check input{width:19px!important;height:19px;accent-color:var(--purple);flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.btn-row a{text-decoration:none;display:inline-block}.person{border-top:1px solid var(--line);padding:14px 0}.person summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.person .muted{margin-top:2px}.person[open] summary{margin-bottom:14px}.off{background:#f6eded!important;color:#a12626!important}
+.linkbox{direction:ltr;text-align:left;background:var(--pale);border-radius:12px;padding:12px;font-size:13px;overflow-wrap:anywhere}
+#menuBtn{display:none}input[type=color]{height:48px;padding:4px!important}
+@media(max-width:900px){#menuBtn{display:block}.side,.side.open{display:none;position:fixed;inset:76px 0 0 0;z-index:40;height:auto;overflow:auto;padding:16px 16px 110px}.side.open{display:block}}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+/* Bottom bar: gold icons, purple labels */
+.nav,.nav.active,.nav.scan{color:var(--purple);font-size:13px;font-weight:500}.nav.active{font-weight:800}
+.nav .ico{width:28px;height:28px;color:#b4842a}.nav .ico svg{display:block;width:100%;height:100%}
+.scan .ico{width:62px;height:62px;margin-top:-42px;margin-bottom:4px;padding:15px;background:var(--deep);color:#e8c56a;border:3px solid #cf9f3f;box-shadow:0 0 0 5px #fff,0 8px 20px rgba(41,16,68,.28)}
 </style></head>
 <body>
 <div id="toast"></div>
-<header class="top"><div class="brand"><div class="heart">♥</div><div><strong>ولف ولاء</strong><small>Wolf Walaa</small></div></div><div class="top-actions"><button class="icon-btn" id="refreshBtn" aria-label="تحديث">↻</button><button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج">⇥</button></div></header>
+<header class="top"><div class="brand"><div class="heart">♥</div><div><strong>ولف ولاء</strong><small class="subline" id="subLine"></small></div></div><div class="top-actions"><button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button><button class="icon-btn" id="refreshBtn" aria-label="تحديث">↻</button><button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج">⇥</button></div></header>
 <div class="shell">
 <aside class="side" aria-label="قائمة التاجر">
-<div class="trial"><b>الفترة التجريبية</b><div class="muted" style="margin-top:5px">تفاصيل المدة والاشتراك ستظهر هنا عند ربط بيانات الاشتراك.</div><span class="coming">قريبًا</span></div>
-<details open><summary>البطاقة والتصميم</summary><button data-go="cardDesign">تصميم البطاقة وصفحة التسجيل</button><button data-go="extraCards">بطاقات إضافية</button><button data-go="shareLink">مشاركة الرابط</button></details>
+<div class="trial"><b id="sideSubTitle">الاشتراك</b><div class="muted" style="margin-top:5px" id="sideSub">جارٍ التحميل...</div></div>
+<details open><summary>البطاقة والتصميم</summary><button data-go="settings">برنامج الأختام والمكافأة</button><button data-go="cardDesign">تصميم البطاقة</button><button data-go="shareLink">مشاركة الرابط</button></details>
 <details open><summary>الفروع والموظفون</summary><button data-go="branches">إدارة الفروع</button><button data-go="staff">الموظفون والصلاحيات</button></details>
 <details open><summary>الحساب والاشتراك</summary><button data-go="businessSettings">إعدادات النشاط</button><button data-go="billing">الاشتراك والفواتير</button></details>
 <div class="side-foot"><button data-go="profile">♙ ملفي الشخصي</button></div>
@@ -119,30 +135,45 @@ button,input{font:inherit}button{cursor:pointer}
 <div class="card"><div class="form-row"><label>اسم البرنامج</label><input id="programName" maxlength="100"></div><div class="form-row"><label>عدد الأختام المطلوبة للمكافأة</label><input id="stampsRequired" type="number" min="1" max="1000"></div><div class="form-row"><label>وصف المكافأة</label><input id="rewardDescription" maxlength="250"></div><button class="primary" id="saveProgram">حفظ الإعدادات</button></div>
 </section>
 
-<section id="staff" class="panel"><div class="page-head"><div><div class="eyebrow">الفروع والموظفون</div><h1>الموظفون والصلاحيات</h1></div></div><div class="card"><span class="coming">قريبًا</span><p class="muted">لا توجد حالياً واجهة إدارة موظفي التاجر مربوطة بجدول وصلاحيات مخصصة. لن نعرض إدارة شكلية أو نغيّر الصلاحيات الحالية.</p></div></section>
-<section id="cardDesign" class="panel"><div class="page-head"><div><div class="eyebrow">البطاقة والتصميم</div><h1>تصميم البطاقة وصفحة التسجيل</h1><div class="muted">احفظ إعدادات تصميم بطاقة منشأتك</div></div></div>
-<div class="card"><div class="form-row"><label for="designDisplayName">اسم البطاقة الظاهر</label><input id="designDisplayName" maxlength="120" placeholder="اسم يظهر على البطاقة"></div>
-<div class="form-row"><label for="designBackgroundType">نوع الخلفية</label><select id="designBackgroundType" class="search"><option value="illustration">رسمة</option><option value="photo">صورة</option><option value="color">لون موحد</option></select></div>
-<div class="form-row"><label for="designBackgroundColor">لون الخلفية (HEX)</label><input id="designBackgroundColor" type="text" maxlength="20" placeholder="#54258c"></div>
-<div class="form-row"><label for="designStampColor">لون الأختام (HEX)</label><input id="designStampColor" type="text" maxlength="20" placeholder="#54258c"></div>
-<div class="form-row"><label for="designLogoPath">مسار الشعار</label><input id="designLogoPath" type="text" maxlength="500" placeholder="مسار ملف الشعار في التخزين"></div>
-<div class="form-row"><label for="designBackgroundPath">مسار الخلفية</label><input id="designBackgroundPath" type="text" maxlength="500" placeholder="مسار ملف الخلفية في التخزين"></div>
-<div class="form-row"><label><input id="designShowShadow" type="checkbox" checked> إظهار ظل البطاقة</label></div>
-<button class="primary" id="saveCardDesign">حفظ تصميم البطاقة</button><p class="muted" id="cardDesignStatus">جارٍ تجهيز بيانات التصميم...</p></div></section>
-<section id="extraCards" class="panel"><div class="page-head"><h1>بطاقات إضافية</h1></div><div class="card"><span class="coming">قريبًا</span></div></section>
-<section id="shareLink" class="panel"><div class="page-head"><h1>مشاركة الرابط</h1></div><div class="card"><div id="shareLinkValue">رابط الانضمام الحالي يظهر في الرئيسية بعد تحميل بيانات المنشأة.</div><a class="link" id="shareLinkAnchor" href="join.html">فتح صفحة التسجيل</a></div></section>
-<section id="businessSettings" class="panel"><div class="page-head"><h1>إعدادات النشاط</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">لا توجد حالياً شاشة إعدادات نشاط مخصصة للتاجر.</p></div></section>
-<section id="billing" class="panel"><div class="page-head"><div><div class="eyebrow">الحساب والاشتراك</div><h1>الاشتراك والفواتير</h1><div class="muted">بيانات الاشتراك المسجلة لمنشأتك</div></div></div>
-<div class="card"><div id="subscriptionStatus" class="empty">جارٍ تحميل الاشتراك...</div><div class="section-grid" id="subscriptionDetails" style="display:none"><div class="metric"><small>الباقة</small><strong id="subPlan">—</strong></div><div class="metric"><small>الحالة</small><strong id="subState">—</strong></div><div class="metric"><small>تاريخ البداية</small><strong id="subStart">—</strong></div><div class="metric"><small>تاريخ النهاية</small><strong id="subEnd">—</strong></div></div><p class="muted" id="subscriptionPermissionNote">تعديل الاشتراك محصور بصلاحيات إدارة المنصة. هذه الصفحة تعرض السجل الفعلي ولا تغيّر بيانات الاشتراك.</p></div></section>
-<section id="profile" class="panel"><div class="page-head"><h1>ملفي الشخصي</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">سيتم ربط بيانات الملف الشخصي عند توفير حقول الملف المخصصة.</p></div></section>
+<section id="staff" class="panel"><div class="page-head"><div><div class="eyebrow">الفروع والموظفون</div><h1>الموظفون والصلاحيات</h1><div class="muted">كل موظف يدخل بجواله ويشوف شغله بس</div></div></div>
+<div class="card"><h2 style="margin-top:0;font-size:17px">إضافة موظف</h2><form id="staffForm">
+<div class="two"><div class="form-row"><label for="staffName">اسم الموظف</label><input id="staffName" minlength="2" maxlength="80" required></div>
+<div class="form-row"><label for="staffPhone">جوال الموظف (يدخل فيه)</label><input id="staffPhone" type="tel" inputmode="numeric" pattern="05[0-9]{8}" maxlength="10" placeholder="05xxxxxxxx" required></div>
+<div class="form-row"><label for="staffPassword">كلمة مرور للموظف</label><input id="staffPassword" type="text" minlength="8" maxlength="72" autocomplete="off" placeholder="8 أحرف أو أكثر" required></div>
+<div class="form-row"><label for="staffBranch">الفرع</label><select id="staffBranch" class="search" style="margin:0"></select></div></div>
+<label class="check"><input type="checkbox" checked disabled> يختم البطاقات</label>
+<label class="check"><input type="checkbox" id="staffRedeem"> يصرف المكافآت</label>
+<label class="check"><input type="checkbox" id="staffCustomers"> يشوف قائمة العملاء</label>
+<button class="primary" id="addStaff" style="margin-top:12px">إضافة الموظف</button></form></div>
+<div class="card"><div class="card-title"><h2>صفحة دخول الموظفين</h2></div><div class="linkbox" id="staffLink"></div><div class="btn-row"><button class="secondary" data-copy="staffLink">نسخ الرابط</button></div><p class="muted">أرسل للموظف الرابط، ويدخل بجواله وكلمة المرور.</p></div>
+<div class="card"><div class="card-title"><h2>موظفينك</h2></div><div id="staffList" class="empty">جارٍ التحميل...</div></div></section>
+<section id="cardDesign" class="panel"><div class="page-head"><div><div class="eyebrow">البطاقة والتصميم</div><h1>تصميم البطاقة</h1><div class="muted">نفس الشكل يطلع لزبونك</div></div></div>
+<div class="section-grid"><div class="card"><div class="form-row"><label for="designDisplayName">الاسم على البطاقة</label><input id="designDisplayName" maxlength="120"></div>
+<div class="two"><div class="form-row"><label for="designBackgroundColor">لون البطاقة</label><input id="designBackgroundColor" type="color"></div><div class="form-row"><label for="designStampColor">لون الأختام</label><input id="designStampColor" type="color"></div></div>
+<div class="form-row"><label for="designLogo">شعار محلك (صورة أقل من 1 ميجا)</label><input id="designLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<label class="check"><input id="designShowShadow" type="checkbox" checked> ظل تحت البطاقة</label>
+<div class="btn-row"><button class="primary" id="saveCardDesign">حفظ التصميم</button><button class="secondary" id="removeLogo" type="button">إزالة الشعار</button></div><p class="muted" id="cardDesignStatus"></p></div>
+<div class="card"><div class="card-title"><h2>شكل البطاقة</h2></div><div id="cardPreview"></div></div></div></section>
+<section id="shareLink" class="panel"><div class="page-head"><div><div class="eyebrow">البطاقة والتصميم</div><h1>مشاركة الرابط</h1><div class="muted">ينضم منه زبائنك</div></div></div>
+<div class="card" id="noProgram" hidden><b>جهّز برنامجك أول</b><p class="muted">الرابط ما يشتغل لين تحدد عدد الأختام والمكافأة.</p><button class="primary" data-go="settings">تجهيز البرنامج</button></div>
+<div class="card"><div class="linkbox" id="shareLinkValue"></div><div class="btn-row"><button class="primary" data-copy="shareLinkValue">نسخ الرابط</button><a class="secondary" id="shareWhatsapp" target="_blank" rel="noopener">إرسال واتساب</a><a class="secondary" id="shareLinkAnchor" target="_blank" rel="noopener">فتح الصفحة</a></div></div>
+<div class="card" style="text-align:center"><div class="card-title"><h2>رمز المسح للكاشير</h2></div><div id="shareQr" style="display:inline-block;padding:14px;border:1px solid var(--line);border-radius:16px"></div><div class="btn-row" style="justify-content:center"><button class="secondary" id="downloadQr">تنزيل الرمز للطباعة</button></div></div></section>
+<section id="businessSettings" class="panel"><div class="page-head"><div><div class="eyebrow">الحساب والاشتراك</div><h1>إعدادات النشاط</h1><div class="muted">بيانات متجرك</div></div></div>
+<div class="card"><div class="form-row"><label for="bizName">اسم المتجر</label><input id="bizName" maxlength="160"></div><div class="form-row"><label for="bizPhone">جوال المتجر</label><input id="bizPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="05xxxxxxxx"></div><button class="primary" id="saveBusiness">حفظ</button></div></section>
+<section id="billing" class="panel"><div class="page-head"><div><div class="eyebrow">الحساب والاشتراك</div><h1>الاشتراك</h1><div class="muted">متى بدأ ومتى ينتهي</div></div></div>
+<div class="card"><div id="subscriptionStatus" class="muted">جارٍ تحميل الاشتراك...</div><div class="section-grid" id="subscriptionDetails" style="display:none;margin-top:12px"><div class="metric"><small>الباقة</small><strong id="subPlan">—</strong></div><div class="metric"><small>الحالة</small><strong id="subState">—</strong></div><div class="metric"><small>تاريخ البداية</small><strong id="subStart">—</strong></div><div class="metric"><small>تاريخ النهاية</small><strong id="subEnd">—</strong></div></div></div>
+<div class="card"><div class="card-title"><h2>الأسعار بعد الشهر المجاني</h2></div><p><b>79 ريال شهرياً</b>، أو <b>790 ريال سنوياً</b> وشهرين مجاناً.</p><p>كل فرع إضافي 25 ريال شهرياً أو 250 ريال سنوياً.</p><p class="muted">الأسعار شاملة الضريبة. للتجديد تواصل مع إدارة ولف ولاء.</p></div></section>
+<section id="profile" class="panel"><div class="page-head"><div><div class="eyebrow">الحساب والاشتراك</div><h1>ملفي الشخصي</h1><div class="muted">بيانات حسابك</div></div></div>
+<div class="card"><div class="muted">الاسم</div><b id="profileName">—</b><div class="muted" style="margin-top:12px">البريد</div><b id="profileEmail">—</b><div class="muted" style="margin-top:12px">الجوال</div><b id="profilePhone">—</b></div>
+<div class="card"><div class="card-title"><h2>تغيير كلمة المرور</h2></div><form id="passwordForm"><div class="form-row"><label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="form-row"><label for="newPassword2">أعد كتابتها</label><input id="newPassword2" type="password" minlength="8" autocomplete="new-password" required></div><button class="primary">حفظ كلمة المرور</button></form></div></section>
 </main>
 </div></div>
 <nav class="bottom" aria-label="التنقل الرئيسي">
-<button class="nav active" data-tab="home"><span class="ico">⌂</span><span>الرئيسية</span></button>
-<button class="nav" data-tab="customers"><span class="ico">♙</span><span>العملاء</span></button>
-<button class="nav scan" data-tab="scan"><span class="ico">▦</span><span>مسح</span></button>
-<button class="nav" data-tab="notifications"><span class="ico">♧</span><span>الإشعارات</span></button>
-<button class="nav" data-tab="automatic"><span class="ico">⟳</span><span>التلقائي</span></button>
+<button class="nav active" data-tab="home"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M9.8 20v-5.5h4.4V20"/></svg></span><span>الرئيسية</span></button>
+<button class="nav" data-tab="customers"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.3-3.6 2.8-5.6 6.2-5.6s5.9 2 6.2 5.6M15.8 4.8a3.5 3.5 0 0 1 0 6.4M18 14.9c2 .8 3.1 2.5 3.3 5.1"/></svg></span><span>العملاء</span></button>
+<button class="nav scan" data-tab="scan"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 14h2.5v2.5M20 14v.01M14 20v.01M17.5 20H20v-2.5"/></svg></span><span>المسح</span></button>
+<button class="nav" data-tab="notifications"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1-3.7 15.1L4 20l1-4A8 8 0 0 1 12 4z"/></svg></span><span>الإشعارات</span></button>
+<button class="nav" data-tab="automatic"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10zM10 19.5a2.2 2.2 0 0 0 4 0"/></svg></span><span>التلقائية</span></button>
 </nav>
 <script>
 (()=> {
@@ -154,7 +185,7 @@ const $=id=>document.getElementById(id);
 const toast=(m)=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>s?new Date(s).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}):'—';
-function go(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));if(tab==='customers')loadCustomers();if(tab==='notifications')loadActivity();if(tab==='scan'){stopCamera();loadBranches();loadRewards();}if(tab==='branches')loadBranches();if(tab==='cardDesign')loadCardDesign();if(tab==='billing')loadSubscription();}
+function go(tab){$('menuBtn').setAttribute('aria-expanded','false');document.querySelector('.side').classList.remove('open');window.scrollTo(0,0);document.querySelectorAll('.side [data-go]').forEach(b=>b.classList.toggle('selected',b.dataset.go===tab));if(tab==='staff')loadStaff();if(tab==='shareLink')loadShare();if(tab==='businessSettings')loadBusiness();if(tab==='profile')loadProfile();document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));if(tab==='customers')loadCustomers();if(tab==='notifications')loadActivity();if(tab==='scan'){stopCamera();loadBranches();loadRewards();}if(tab==='branches')loadBranches();if(tab==='cardDesign')loadCardDesign();if(tab==='billing')loadSubscription();}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 document.querySelectorAll('[data-tab]').forEach(b=>{if(b.closest('.card'))b.addEventListener('click',()=>go(b.dataset.tab));});
 document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));$('period').value=b.dataset.period;if(b.dataset.period==='custom')$('customRange').style.display='block';else $('customRange').style.display='none';}));
@@ -165,47 +196,73 @@ $('openBranchesCard').addEventListener('click',openBranches);
 async function requireAuth(){const {data,error}=await sb.auth.getSession();if(error||!data.session){location.replace(ORIGIN+'/merchant-login.html');return false;}session=data.session;
 const {data:mem,error:me}=await sb.from('organization_members').select('organization_id,role,status').eq('user_id',session.user.id).eq('status','active').in('role',['owner','admin','manager']).limit(1).maybeSingle();
 if(me||!mem){toast('لا توجد عضوية إدارية نشطة لهذا الحساب');await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}
-const {data:o,error:oe}=await sb.from('organizations').select('id,name,status,join_code').eq('id',mem.organization_id).eq('status','active').maybeSingle();
+const {data:o,error:oe}=await sb.from('organizations').select('id,name,status,join_code,contact_phone').eq('id',mem.organization_id).eq('status','active').maybeSingle();
 if(oe||!o){toast('المنشأة غير مفعلة حالياً');await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}org=o;
 const {data:req}=await sb.from('merchant_registration_requests').select('status').eq('user_id',session.user.id).maybeSingle();
 if(req&&req.status!=='approved'){await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}
-$('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';$('joinShare').textContent=o.join_code||'لم يتم إنشاء رمز انضمام للمتجر';$('joinLink').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');if($('shareLinkValue'))$('shareLinkValue').textContent=ORIGIN+'/join.html?code='+(o.join_code||'');if($('shareLinkAnchor'))$('shareLinkAnchor').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');return true;}
+$('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';$('joinShare').textContent=o.join_code||'لم يتم إنشاء رمز انضمام للمتجر';$('joinLink').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');return true;}
+const day=d=>{if(!d)return '—';const [y,m,x]=String(d).slice(0,10).split('-');return Number(x)+'/'+Number(m)+'/'+y;};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date());
+let design={},pendingLogo=null,previewUrl='';
+const logoUrl=path=>path&&path.startsWith(org.id+'/')?sb.storage.from('card-logos').getPublicUrl(path).data.publicUrl:'';
+function drawPreview(){WalaaCard.render($('cardPreview'),{store_name:$('designDisplayName').value.trim()||org.name,background_color:$('designBackgroundColor').value,stamp_color:$('designStampColor').value,show_shadow:$('designShowShadow').checked,logo_url:previewUrl,reward_description:program?.reward_description,stamps_required:program?.stamps_required,stamp_balance:Math.min(3,program?.stamps_required||6)});}
 async function loadCardDesign(){
-$('cardDesignStatus').textContent='جارٍ تحميل التصميم المحفوظ...';
-const {data,error}=await sb.from('card_designs').select('organization_id,display_name,background_type,background_color,stamp_color,show_shadow,logo_path,background_path,updated_at').eq('organization_id',org.id).maybeSingle();
-if(error){$('cardDesignStatus').textContent=error.message;toast(error.message);return;}
-const d=data||{};
-$('designDisplayName').value=d.display_name||'';
-$('designBackgroundType').value=d.background_type||'illustration';
-$('designBackgroundColor').value=d.background_color||'';
-$('designStampColor').value=d.stamp_color||'';
-$('designShowShadow').checked=d.show_shadow!==false;
-$('designLogoPath').value=d.logo_path||'';
-$('designBackgroundPath').value=d.background_path||'';
-$('cardDesignStatus').textContent=data?'تم تحميل التصميم المحفوظ. آخر تحديث: '+date(d.updated_at):'لا يوجد تصميم محفوظ لهذه المنشأة بعد. يمكنك إدخال الإعدادات وحفظها.';
+const {data,error}=await sb.from('card_designs').select('display_name,background_color,stamp_color,show_shadow,logo_path,updated_at').eq('organization_id',org.id).maybeSingle();
+if(error){$('cardDesignStatus').textContent='تعذر تحميل التصميم: '+error.message;return;}
+design=data||{};pendingLogo=null;$('designLogo').value='';const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:f;
+$('designDisplayName').value=design.display_name||org.name;$('designBackgroundColor').value=hex(design.background_color,'#291044');$('designStampColor').value=hex(design.stamp_color,'#ffffff');$('designShowShadow').checked=design.show_shadow!==false;
+previewUrl=logoUrl(design.logo_path);$('cardDesignStatus').textContent=data?'آخر حفظ: '+day(design.updated_at):'ما حفظت تصميم للحين.';drawPreview();
 }
+['designDisplayName','designBackgroundColor','designStampColor','designShowShadow'].forEach(k=>$(k).addEventListener('input',drawPreview));
+$('designLogo').addEventListener('change',()=>{const f=$('designLogo').files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>1048576){toast('اختر صورة PNG أو JPG أقل من 1 ميجا');$('designLogo').value='';return;}pendingLogo=f;previewUrl=URL.createObjectURL(f);drawPreview();});
+$('removeLogo').addEventListener('click',()=>{pendingLogo='remove';previewUrl='';$('designLogo').value='';drawPreview();toast('اضغط حفظ التصميم لتأكيد الإزالة');});
 $('saveCardDesign').addEventListener('click',async()=>{
 const btn=$('saveCardDesign');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
 try{
-const payload={organization_id:org.id,display_name:$('designDisplayName').value.trim()||null,background_type:$('designBackgroundType').value,background_color:$('designBackgroundColor').value.trim()||null,stamp_color:$('designStampColor').value.trim()||null,show_shadow:$('designShowShadow').checked,logo_path:$('designLogoPath').value.trim()||null,background_path:$('designBackgroundPath').value.trim()||null,updated_at:new Date().toISOString()};
-const {data,error}=await sb.from('card_designs').upsert(payload,{onConflict:'organization_id'}).select('organization_id,display_name,background_type,background_color,stamp_color,show_shadow,logo_path,background_path,updated_at').single();
-if(error)throw error;if(!data?.organization_id)throw new Error('لم يؤكد Supabase حفظ تصميم البطاقة.');
-await loadCardDesign();toast('تم حفظ تصميم البطاقة بنجاح');
-}catch(e){$('cardDesignStatus').textContent=e?.message||String(e);toast(e?.message||String(e));}
-finally{btn.disabled=false;btn.textContent='حفظ تصميم البطاقة';}
+let logo=design.logo_path||null;const old=logo;
+if(pendingLogo==='remove')logo=null;
+else if(pendingLogo){logo=org.id+'/'+crypto.randomUUID()+'.'+pendingLogo.type.split('/')[1];const up=await sb.storage.from('card-logos').upload(logo,pendingLogo,{contentType:pendingLogo.type});if(up.error)throw up.error;}
+const {data,error}=await sb.from('card_designs').upsert({organization_id:org.id,display_name:$('designDisplayName').value.trim()||null,background_type:'color',background_color:$('designBackgroundColor').value,stamp_color:$('designStampColor').value,show_shadow:$('designShowShadow').checked,logo_path:logo,updated_at:new Date().toISOString()},{onConflict:'organization_id'}).select('organization_id').single();
+if(error)throw error;if(!data)throw new Error('ما تأكد الحفظ');
+if(old&&old!==logo&&old.startsWith(org.id+'/'))await sb.storage.from('card-logos').remove([old]);
+await loadCardDesign();toast('انحفظ التصميم');
+}catch(e){toast('ما انحفظ: '+(e?.message||e));}
+finally{btn.disabled=false;btn.textContent='حفظ التصميم';}
 });
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);toast('انتسخ الرابط');}catch(e){toast('ما قدرنا ننسخ. اضغط على الرابط مطولاً وانسخه');}}));
+function loadShare(){const url=ORIGIN+'/join.html?code='+encodeURIComponent(org.join_code||'');$('noProgram').hidden=!!program;$('shareLinkValue').textContent=url;$('shareLinkAnchor').href=url;$('shareWhatsapp').href='https://wa.me/?text='+encodeURIComponent('انضم لبطاقة ولاء '+org.name+': '+url);const q=$('shareQr');q.innerHTML='';new QRCode(q,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});}
+$('downloadQr').addEventListener('click',()=>{const box=document.createElement('div');new QRCode(box,{text:$('shareLinkValue').textContent,width:1000,height:1000,correctLevel:QRCode.CorrectLevel.M});const src=box.querySelector('canvas');if(!src){toast('تعذر تجهيز الصورة');return;}const c=document.createElement('canvas');c.width=c.height=1120;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1120,1120);x.drawImage(src,60,60);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='walaa-qr.png';a.click();});
+function loadBusiness(){$('bizName').value=org.name||'';$('bizPhone').value=org.contact_phone||'';}
+$('saveBusiness').addEventListener('click',async()=>{const name=$('bizName').value.trim(),phone=$('bizPhone').value.trim(),btn=$('saveBusiness');btn.disabled=true;const {error}=await sb.rpc('update_business_settings',{p_org:org.id,p_name:name,p_phone:phone});btn.disabled=false;if(error){toast(error.message);return;}org.name=name;org.contact_phone=phone;$('welcome').textContent='أهلاً بك في '+name;toast('انحفظت بيانات المتجر');});
+async function loadProfile(){$('profileEmail').textContent=session.user.email||'—';const {data}=await sb.from('merchant_registration_requests').select('owner_full_name,phone').eq('user_id',session.user.id).limit(1).maybeSingle();$('profileName').textContent=data?.owner_full_name||'—';$('profilePhone').textContent=data?.phone||'—';}
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('newPassword').value;if(p!==$('newPassword2').value){toast('كلمتا المرور غير متطابقتين');return;}const {error}=await sb.auth.updateUser({password:p});if(error){toast('ما تغيرت: '+error.message);return;}e.target.reset();toast('تغيرت كلمة المرور');});
+let staffRows=[];
+const branchOptions=(id)=>'<option value="">كل الفروع</option>'+branches.filter(b=>b.status==='active'||b.id===id).map(b=>'<option value="'+b.id+'"'+(b.id===id?' selected':'')+'>'+esc(b.name)+'</option>').join('');
+async function staffCall(body){const {data,error}=await sb.functions.invoke('staff-accounts',{body});if(error){let m='';try{m=(await error.context.json()).error;}catch(e){}throw new Error(m||'تعذر الاتصال، حاول مرة ثانية');}return data;}
+async function loadStaff(){
+$('staffLink').textContent=ORIGIN+'/staff.html';$('staffBranch').innerHTML=branchOptions('');
+const {data,error}=await sb.from('organization_members').select('id,display_name,phone,status,can_redeem,can_view_customers,branch_id').eq('organization_id',org.id).eq('role','cashier').order('created_at',{ascending:true});
+if(error){$('staffList').textContent='تعذر تحميل الموظفين: '+error.message;return;}
+staffRows=data||[];$('staffList').className=staffRows.length?'':'empty';
+$('staffList').innerHTML=staffRows.length?staffRows.map(m=>{const on=m.status==='active',can=['يختم',m.can_redeem&&'يصرف المكافآت',m.can_view_customers&&'يشوف العملاء'].filter(Boolean).join('، ');
+return '<details class="person" data-id="'+m.id+'"><summary><span><b>'+esc(m.display_name)+'</b><div class="muted">'+esc(m.phone)+' · '+can+'</div></span><span class="badge'+(on?'':' off')+'">'+(on?'شغّال':'موقوف')+'</span></summary><label class="check"><input type="checkbox" data-f="redeem"'+(m.can_redeem?' checked':'')+'> يصرف المكافآت</label><label class="check"><input type="checkbox" data-f="customers"'+(m.can_view_customers?' checked':'')+'> يشوف قائمة العملاء</label><label class="check"><input type="checkbox" data-f="active"'+(on?' checked':'')+'> حسابه شغّال</label><div class="form-row"><label>الفرع<select data-f="branch" class="search" style="margin:7px 0 0">'+branchOptions(m.branch_id)+'</select></label></div><button class="primary" data-act="save">حفظ الصلاحيات</button><div class="form-row" style="margin-top:18px"><label>كلمة مرور جديدة<input data-f="password" type="text" autocomplete="off" minlength="8" placeholder="8 أحرف أو أكثر" style="margin-top:7px"></label></div><button class="secondary" data-act="reset">تغيير كلمة المرور</button></details>';}).join(''):'ما عندك موظفين للحين. أضف أول موظف.';
+}
+$('staffForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('addStaff');btn.disabled=true;btn.textContent='جارٍ الإضافة...';try{await staffCall({action:'create',organization_id:org.id,name:$('staffName').value.trim(),phone:$('staffPhone').value.trim(),password:$('staffPassword').value,branch_id:$('staffBranch').value||null,can_redeem:$('staffRedeem').checked,can_view_customers:$('staffCustomers').checked});e.target.reset();await loadStaff();toast('انضاف الموظف. أرسل له الرابط وكلمة المرور');}catch(x){toast(x.message);}finally{btn.disabled=false;btn.textContent='إضافة الموظف';}});
+$('staffList').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const box=b.closest('.person'),f=k=>box.querySelector('[data-f="'+k+'"]');b.disabled=true;try{
+if(b.dataset.act==='save'){const {error}=await sb.rpc('set_staff_access',{p_member_id:box.dataset.id,p_can_redeem:f('redeem').checked,p_can_view_customers:f('customers').checked,p_branch_id:f('branch').value||null,p_active:f('active').checked});if(error)throw error;await loadStaff();toast('انحفظت الصلاحيات');}
+else{const p=f('password').value;if(p.length<8){toast('كلمة المرور لازم تكون 8 أحرف أو أكثر');return;}await staffCall({action:'reset_password',member_id:box.dataset.id,password:p});f('password').value='';toast('تغيرت كلمة المرور');}
+}catch(x){toast(x.message);}finally{b.disabled=false;}});
+$('menuBtn').addEventListener('click',()=>{const o=document.querySelector('.side').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o);window.scrollTo(0,0);});
 async function loadSubscription(){
-$('subscriptionStatus').textContent='جارٍ قراءة الاشتراك من قاعدة البيانات...';$('subscriptionDetails').style.display='none';
-const {data,error}=await sb.from('org_subscriptions').select('id,organization_id,plan_type,status,starts_at,ends_at,created_at').eq('organization_id',org.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
-if(error){$('subscriptionStatus').textContent=error.message;toast(error.message);return;}
-if(!data){$('subscriptionStatus').innerHTML='<b>لا يوجد سجل اشتراك لهذه المنشأة</b><div class="muted">لم يتم إنشاء اشتراك في جدول org_subscriptions.</div>';return;}
-const plans={trial:'تجريبية',monthly:'شهرية',yearly:'سنوية'},states={active:'نشط',expired:'منتهي',cancelled:'ملغي'};
-$('subPlan').textContent=plans[data.plan_type]||data.plan_type;
-$('subState').textContent=states[data.status]||data.status;
-$('subStart').textContent=date(data.starts_at);
-$('subEnd').textContent=data.ends_at?date(data.ends_at):'بدون تاريخ نهاية';
-$('subscriptionStatus').textContent='تم تحميل بيانات الاشتراك الفعلية.';
-$('subscriptionDetails').style.display='grid';
+const {data,error}=await sb.from('org_subscriptions').select('plan_type,status,starts_at,ends_at').eq('organization_id',org.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+if(error||!data){const m=error?'تعذر تحميل الاشتراك: '+error.message:'ما فيه اشتراك مسجل. تواصل مع الإدارة.';$('subscriptionStatus').textContent=m;$('sideSub').textContent=m;$('subLine').textContent='';$('subscriptionDetails').style.display='none';return;}
+const plans={trial:'الشهر المجاني',monthly:'شهري',yearly:'سنوي'},states={active:'نشط',expired:'منتهي',cancelled:'ملغي'};
+const left=data.ends_at?Math.round((Date.parse(data.ends_at)-Date.parse(today()))/864e5):null,over=left!==null&&left<0;
+const note=data.status==='cancelled'?'الاشتراك ملغي':over||data.status==='expired'?'انتهى الاشتراك':left===null?'بدون تاريخ نهاية':left===0?'ينتهي اليوم':'باقي '+(left===1?'يوم واحد':left===2?'يومين':left<=10?left+' أيام':left+' يوم');
+$('subLine').innerHTML='دخلت: '+day(data.starts_at)+'<br>ينتهي: '+(data.ends_at?day(data.ends_at):'—');
+$('sideSubTitle').textContent=plans[data.plan_type]||data.plan_type;$('sideSub').textContent='من '+day(data.starts_at)+' إلى '+(data.ends_at?day(data.ends_at):'—')+' · '+note;
+$('subPlan').textContent=plans[data.plan_type]||data.plan_type;$('subState').textContent=over&&data.status==='active'?'منتهي':states[data.status]||data.status;$('subStart').textContent=day(data.starts_at);$('subEnd').textContent=data.ends_at?day(data.ends_at):'—';
+$('subscriptionStatus').textContent=note;$('subscriptionDetails').style.display='grid';
 }
 async function loadOverview(){
 const id=org.id;
@@ -229,8 +286,9 @@ activityRows=tx.data||[];renderActivity($('recentActivity'),activityRows.slice(0
 }
 function renderActivity(target,rows){if(!rows.length){target.innerHTML='<div class="empty"><b>لا توجد عمليات حتى الآن</b>ستظهر هنا عمليات الأختام والاستبدال عند بدء استخدام البرنامج.</div>';return;}
 target.innerHTML=rows.map(x=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:13px">'+(x.transaction_type==='earn'?'إضافة ختم':x.transaction_type==='redeem'?'استبدال مكافأة':'تعديل رصيد')+'</b><div class="muted">'+date(x.created_at)+'</div></div><strong style="color:var(--purple)">'+(x.stamps_change>0?'+':'')+x.stamps_change+'</strong></div>').join('');}
-async function loadBranches(){const {data,error}=await sb.from('branches').select('id,name,address,phone,status,created_at').eq('organization_id',org.id).order('created_at',{ascending:true});if(error){$('branchesList').innerHTML='<div class="empty"><b>تعذر تحميل الفروع</b>'+esc(error.message)+'</div>';$('branchSummary').innerHTML='<div class="empty">'+esc(error.message)+'</div>';return;}branches=data||[];$('branchSelect').innerHTML='<option value="">اختر الفرع</option>'+branches.filter(b=>b.status==='active').map(b=>'<option value="'+b.id+'">'+esc(b.name)+'</option>').join('');$('branchesList').innerHTML=branches.length?branches.map(b=>'<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>'+esc(b.name)+'</b><div class="muted">'+esc(b.address||'لا يوجد عنوان')+' · '+esc(b.phone||'لا يوجد رقم')+'</div></div>').join(''):'<div class="empty">لا توجد فروع بعد. أضف الفرع الأول.</div>';$('branchSummary').innerHTML=branches.length?'<b>'+branches.length+' فروع</b><div class="muted">'+branches.filter(b=>b.status==='active').length+' فروع نشطة</div>':'<div class="empty">لا توجد فروع مسجلة</div>';}
+async function loadBranches(){const {data,error}=await sb.from('branches').select('id,name,address,phone,status,created_at').eq('organization_id',org.id).order('created_at',{ascending:true});if(error){$('branchesList').innerHTML='<div class="empty"><b>تعذر تحميل الفروع</b>'+esc(error.message)+'</div>';$('branchSummary').innerHTML='<div class="empty">'+esc(error.message)+'</div>';return;}branches=data||[];$('branchSelect').innerHTML='<option value="">اختر الفرع</option>'+branches.filter(b=>b.status==='active').map(b=>'<option value="'+b.id+'">'+esc(b.name)+'</option>').join('');$('branchesList').innerHTML=branches.length?branches.map(b=>'<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>'+esc(b.name)+'</b><div class="muted">'+esc(b.address||'لا يوجد عنوان')+' · '+esc(b.phone||'لا يوجد رقم')+'</div><button class="secondary" style="margin-top:8px;padding:7px 12px" data-branch="'+b.id+'" data-to="'+(b.status==='active'?'inactive':'active')+'">'+(b.status==='active'?'إيقاف الفرع':'تشغيل الفرع')+'</button></div>').join(''):'<div class="empty">لا توجد فروع بعد. أضف الفرع الأول.</div>';$('branchSummary').innerHTML=branches.length?'<b>'+branches.length+' فروع</b><div class="muted">'+branches.filter(b=>b.status==='active').length+' فروع نشطة</div>':'<div class="empty">لا توجد فروع مسجلة</div>';}
 async function loadRewards(){const {data,error}=await sb.from('rewards').select('id,name,description,stamps_cost').eq('organization_id',org.id).eq('status','active').order('stamps_cost');if(error){$('rewardSelect').innerHTML='<option value="">'+esc(error.message)+'</option>';return;}rewards=data||[];$('rewardSelect').innerHTML='<option value="">اختر المكافأة</option>'+rewards.map(r=>'<option value="'+r.id+'">'+esc(r.name)+' — '+r.stamps_cost+' أختام</option>').join('');}
+$('branchesList').addEventListener('click',async e=>{const b=e.target.closest('[data-branch]');if(!b)return;b.disabled=true;const {data,error}=await sb.from('branches').update({status:b.dataset.to}).eq('id',b.dataset.branch).eq('organization_id',org.id).select('id');if(error||!data?.length){b.disabled=false;toast('ما تغير الفرع: '+(error?.message||'غير مسموح'));return;}await loadBranches();toast(b.dataset.to==='active'?'اشتغل الفرع':'توقف الفرع');});
 $('addBranch').addEventListener('click',async()=>{const name=$('branchName').value.trim();if(!name){toast('أدخل اسم الفرع');return;}const btn=$('addBranch');btn.disabled=true;btn.textContent='جارٍ الإضافة...';try{const {data,error}=await sb.from('branches').insert({organization_id:org.id,name,address:$('branchAddress').value.trim()||null,phone:$('branchPhone').value.trim()||null,status:'active'}).select('id,name').single();if(error)throw error;if(!data?.id)throw new Error('لم يؤكد Supabase إنشاء الفرع.');toast('تمت إضافة الفرع بنجاح');$('branchName').value='';$('branchAddress').value='';$('branchPhone').value='';await loadBranches();}catch(error){toast(error?.message||String(error));}finally{btn.disabled=false;btn.textContent='إضافة الفرع';}});
 async function loadCustomers(){const {data,error}=await sb.from('customers').select('id,full_name,phone,created_at,loyalty_cards(stamp_balance,total_stamps)').eq('organization_id',org.id).order('created_at',{ascending:false}).limit(500);if(error){$('customersBody').innerHTML='<tr><td colspan="5">تعذر تحميل العملاء. '+esc(error.message)+'</td></tr>';return;}customerRows=data||[];renderCustomers();}
 function renderCustomers(){const q=$('customerSearch').value.trim().toLowerCase();const rows=customerRows.filter(x=>(x.full_name||'').toLowerCase().includes(q)||(x.phone||'').includes(q));$('customersBody').innerHTML=rows.length?rows.map(x=>{const cards=x.loyalty_cards||[];const stamps=cards.reduce((a,c)=>a+(c.stamp_balance||0),0);const total=cards.reduce((a,c)=>a+(c.total_stamps||0),0);return '<tr><td><b>'+esc(x.full_name)+'</b></td><td>'+esc(x.phone)+'</td><td>'+stamps+'</td><td>'+total+'</td><td>'+date(x.created_at)+'</td></tr>';}).join(''):'<tr><td colspan="5" class="empty">لا يوجد عملاء مطابقون للبحث.</td></tr>';}
@@ -317,6 +375,6 @@ $('scanStatus').textContent=message;toast(message);
 }
 function stopCamera(){if(scannerTimer)clearInterval(scannerTimer);scannerTimer=null;if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$('camera').srcObject=null;$('camera').style.display='none';$('scanFrame').hidden=true;$('scanHint').style.display='block';}
 $('startCamera').addEventListener('click',startCamera);$('stopCamera').addEventListener('click',stopCamera);
-(async()=>{if(await requireAuth())await loadOverview();})();
+(async()=>{if(await requireAuth()){await Promise.all([loadOverview(),loadSubscription()]);}})();
 })();
 </script></body></html>

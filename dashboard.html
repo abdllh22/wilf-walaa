@@ -119,11 +119,20 @@ button,input{font:inherit}button{cursor:pointer}
 </section>
 
 <section id="staff" class="panel"><div class="page-head"><div><div class="eyebrow">الفروع والموظفون</div><h1>الموظفون والصلاحيات</h1></div></div><div class="card"><span class="coming">قريبًا</span><p class="muted">لا توجد حالياً واجهة إدارة موظفي التاجر مربوطة بجدول وصلاحيات مخصصة. لن نعرض إدارة شكلية أو نغيّر الصلاحيات الحالية.</p></div></section>
-<section id="cardDesign" class="panel"><div class="page-head"><div><div class="eyebrow">البطاقة والتصميم</div><h1>تصميم البطاقة وصفحة التسجيل</h1></div></div><div class="card"><span class="coming">قريبًا</span><p class="muted">إعدادات تخصيص تصميم البطاقة غير متاحة حالياً في الجداول الحالية.</p></div></section>
+<section id="cardDesign" class="panel"><div class="page-head"><div><div class="eyebrow">البطاقة والتصميم</div><h1>تصميم البطاقة وصفحة التسجيل</h1><div class="muted">احفظ إعدادات تصميم بطاقة منشأتك</div></div></div>
+<div class="card"><div class="form-row"><label for="designDisplayName">اسم البطاقة الظاهر</label><input id="designDisplayName" maxlength="120" placeholder="اسم يظهر على البطاقة"></div>
+<div class="form-row"><label for="designBackgroundType">نوع الخلفية</label><select id="designBackgroundType" class="search"><option value="illustration">رسمة</option><option value="photo">صورة</option><option value="color">لون موحد</option></select></div>
+<div class="form-row"><label for="designBackgroundColor">لون الخلفية (HEX)</label><input id="designBackgroundColor" type="text" maxlength="20" placeholder="#54258c"></div>
+<div class="form-row"><label for="designStampColor">لون الأختام (HEX)</label><input id="designStampColor" type="text" maxlength="20" placeholder="#54258c"></div>
+<div class="form-row"><label for="designLogoPath">مسار الشعار</label><input id="designLogoPath" type="text" maxlength="500" placeholder="مسار ملف الشعار في التخزين"></div>
+<div class="form-row"><label for="designBackgroundPath">مسار الخلفية</label><input id="designBackgroundPath" type="text" maxlength="500" placeholder="مسار ملف الخلفية في التخزين"></div>
+<div class="form-row"><label><input id="designShowShadow" type="checkbox" checked> إظهار ظل البطاقة</label></div>
+<button class="primary" id="saveCardDesign">حفظ تصميم البطاقة</button><p class="muted" id="cardDesignStatus">جارٍ تجهيز بيانات التصميم...</p></div></section>
 <section id="extraCards" class="panel"><div class="page-head"><h1>بطاقات إضافية</h1></div><div class="card"><span class="coming">قريبًا</span></div></section>
 <section id="shareLink" class="panel"><div class="page-head"><h1>مشاركة الرابط</h1></div><div class="card"><div id="shareLinkValue">رابط الانضمام الحالي يظهر في الرئيسية بعد تحميل بيانات المنشأة.</div><a class="link" id="shareLinkAnchor" href="join.html">فتح صفحة التسجيل</a></div></section>
 <section id="businessSettings" class="panel"><div class="page-head"><h1>إعدادات النشاط</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">لا توجد حالياً شاشة إعدادات نشاط مخصصة للتاجر.</p></div></section>
-<section id="billing" class="panel"><div class="page-head"><h1>الاشتراك والفواتير</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">بيانات الاشتراك والفواتير غير متاحة ضمن مخطط المنشأة الحالي.</p></div></section>
+<section id="billing" class="panel"><div class="page-head"><div><div class="eyebrow">الحساب والاشتراك</div><h1>الاشتراك والفواتير</h1><div class="muted">بيانات الاشتراك المسجلة لمنشأتك</div></div></div>
+<div class="card"><div id="subscriptionStatus" class="empty">جارٍ تحميل الاشتراك...</div><div class="section-grid" id="subscriptionDetails" style="display:none"><div class="metric"><small>الباقة</small><strong id="subPlan">—</strong></div><div class="metric"><small>الحالة</small><strong id="subState">—</strong></div><div class="metric"><small>تاريخ البداية</small><strong id="subStart">—</strong></div><div class="metric"><small>تاريخ النهاية</small><strong id="subEnd">—</strong></div></div><p class="muted" id="subscriptionPermissionNote">تعديل الاشتراك محصور بصلاحيات إدارة المنصة. هذه الصفحة تعرض السجل الفعلي ولا تغيّر بيانات الاشتراك.</p></div></section>
 <section id="profile" class="panel"><div class="page-head"><h1>ملفي الشخصي</h1></div><div class="card"><span class="coming">قريبًا</span><p class="muted">سيتم ربط بيانات الملف الشخصي عند توفير حقول الملف المخصصة.</p></div></section>
 </main>
 </div></div>
@@ -144,7 +153,7 @@ const $=id=>document.getElementById(id);
 const toast=(m)=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>s?new Date(s).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}):'—';
-function go(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));if(tab==='customers')loadCustomers();if(tab==='notifications')loadActivity();if(tab==='scan'){stopCamera();loadBranches();loadRewards();}if(tab==='branches')loadBranches();}
+function go(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));if(tab==='customers')loadCustomers();if(tab==='notifications')loadActivity();if(tab==='scan'){stopCamera();loadBranches();loadRewards();}if(tab==='branches')loadBranches();if(tab==='cardDesign')loadCardDesign();if(tab==='billing')loadSubscription();}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 document.querySelectorAll('[data-tab]').forEach(b=>{if(b.closest('.card'))b.addEventListener('click',()=>go(b.dataset.tab));});
 document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));$('period').value=b.dataset.period;if(b.dataset.period==='custom')$('customRange').style.display='block';else $('customRange').style.display='none';}));
@@ -160,6 +169,43 @@ if(oe||!o){toast('المنشأة غير مفعلة حالياً');await sb.auth.
 const {data:req}=await sb.from('merchant_registration_requests').select('status').eq('user_id',session.user.id).maybeSingle();
 if(req&&req.status!=='approved'){await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');return false;}
 $('welcome').textContent='أهلاً بك في '+o.name;$('orgLabel').textContent='لوحة إدارة برنامج الولاء';$('joinShare').textContent=o.join_code||'لم يتم إنشاء رمز انضمام للمتجر';$('joinLink').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');if($('shareLinkValue'))$('shareLinkValue').textContent=ORIGIN+'/join.html?code='+(o.join_code||'');if($('shareLinkAnchor'))$('shareLinkAnchor').href=ORIGIN+'/join.html?code='+encodeURIComponent(o.join_code||'');return true;}
+async function loadCardDesign(){
+$('cardDesignStatus').textContent='جارٍ تحميل التصميم المحفوظ...';
+const {data,error}=await sb.from('card_designs').select('organization_id,display_name,background_type,background_color,stamp_color,show_shadow,logo_path,background_path,updated_at').eq('organization_id',org.id).maybeSingle();
+if(error){$('cardDesignStatus').textContent=error.message;toast(error.message);return;}
+const d=data||{};
+$('designDisplayName').value=d.display_name||'';
+$('designBackgroundType').value=d.background_type||'illustration';
+$('designBackgroundColor').value=d.background_color||'';
+$('designStampColor').value=d.stamp_color||'';
+$('designShowShadow').checked=d.show_shadow!==false;
+$('designLogoPath').value=d.logo_path||'';
+$('designBackgroundPath').value=d.background_path||'';
+$('cardDesignStatus').textContent=data?'تم تحميل التصميم المحفوظ. آخر تحديث: '+date(d.updated_at):'لا يوجد تصميم محفوظ لهذه المنشأة بعد. يمكنك إدخال الإعدادات وحفظها.';
+}
+$('saveCardDesign').addEventListener('click',async()=>{
+const btn=$('saveCardDesign');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+try{
+const payload={organization_id:org.id,display_name:$('designDisplayName').value.trim()||null,background_type:$('designBackgroundType').value,background_color:$('designBackgroundColor').value.trim()||null,stamp_color:$('designStampColor').value.trim()||null,show_shadow:$('designShowShadow').checked,logo_path:$('designLogoPath').value.trim()||null,background_path:$('designBackgroundPath').value.trim()||null,updated_at:new Date().toISOString()};
+const {data,error}=await sb.from('card_designs').upsert(payload,{onConflict:'organization_id'}).select('organization_id,display_name,background_type,background_color,stamp_color,show_shadow,logo_path,background_path,updated_at').single();
+if(error)throw error;if(!data?.organization_id)throw new Error('لم يؤكد Supabase حفظ تصميم البطاقة.');
+await loadCardDesign();toast('تم حفظ تصميم البطاقة بنجاح');
+}catch(e){$('cardDesignStatus').textContent=e?.message||String(e);toast(e?.message||String(e));}
+finally{btn.disabled=false;btn.textContent='حفظ تصميم البطاقة';}
+});
+async function loadSubscription(){
+$('subscriptionStatus').textContent='جارٍ قراءة الاشتراك من قاعدة البيانات...';$('subscriptionDetails').style.display='none';
+const {data,error}=await sb.from('org_subscriptions').select('id,organization_id,plan_type,status,starts_at,ends_at,created_at').eq('organization_id',org.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+if(error){$('subscriptionStatus').textContent=error.message;toast(error.message);return;}
+if(!data){$('subscriptionStatus').innerHTML='<b>لا يوجد سجل اشتراك لهذه المنشأة</b><div class="muted">لم يتم إنشاء اشتراك في جدول org_subscriptions.</div>';return;}
+const plans={trial:'تجريبية',monthly:'شهرية',yearly:'سنوية'},states={active:'نشط',expired:'منتهي',cancelled:'ملغي'};
+$('subPlan').textContent=plans[data.plan_type]||data.plan_type;
+$('subState').textContent=states[data.status]||data.status;
+$('subStart').textContent=date(data.starts_at);
+$('subEnd').textContent=data.ends_at?date(data.ends_at):'بدون تاريخ نهاية';
+$('subscriptionStatus').textContent='تم تحميل بيانات الاشتراك الفعلية.';
+$('subscriptionDetails').style.display='grid';
+}
 async function loadOverview(){
 const id=org.id;
 const [c,lc,tx,rd,pr,br]=await Promise.all([

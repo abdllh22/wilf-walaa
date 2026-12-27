@@ -127,36 +127,42 @@ function renderCustomers(){const q=$('customerSearch').value.trim().toLowerCase(
 async function loadActivity(){const {data,error}=await sb.from('stamp_transactions').select('id,transaction_type,stamps_change,created_at,notes').eq('organization_id',org.id).order('created_at',{ascending:false}).limit(100);if(error){$('activityList').textContent='تعذر تحميل سجل العمليات.';return;}activityRows=data||[];renderActivity($('activityList'),activityRows);}
 $('customerSearch').addEventListener('input',renderCustomers);
 $('exportBtn').addEventListener('click',()=>{const rows=[['الاسم','الجوال','الأختام الحالية','إجمالي الأختام','تاريخ الانضمام'],...customerRows.map(x=>{const c=x.loyalty_cards||[];return [x.full_name,x.phone,c.reduce((a,z)=>a+(z.stamp_balance||0),0),c.reduce((a,z)=>a+(z.total_stamps||0),0),date(x.created_at)];})];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='walaa-customers.csv';a.click();URL.revokeObjectURL(a.href);});
-$('saveProgram').addEventListener('click',async()=>{
+async function saveLoyaltyProgram(){
 const name=$('programName').value.trim(),description=$('rewardDescription').value.trim(),stamps=Number($('stampsRequired').value);
 if(!name||!description){toast('أدخل اسم البرنامج ووصف المكافأة');return;}
 if(!Number.isInteger(stamps)||stamps<1||stamps>1000){toast('أدخل عدد أختام بين 1 و1000');return;}
+if(!org?.id){toast('تعذر تحديد المنشأة. أعد تسجيل الدخول.');return;}
 const btn=$('saveProgram');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
 try{
-let savedProgram=null;
-if(program){
-const {data,error}=await sb.from('loyalty_programs').update({name,stamps_required:stamps,reward_description:description,status:'active',updated_at:new Date().toISOString()}).eq('id',program.id).eq('organization_id',org.id).select('id,organization_id,name,stamps_required,reward_description,status').single();
-if(error)throw error;savedProgram=data;
+let savedProgram;
+if(program?.id){
+const result=await sb.from('loyalty_programs').update({name,stamps_required:stamps,reward_description:description,status:'active',updated_at:new Date().toISOString()}).eq('id',program.id).eq('organization_id',org.id).select('id,organization_id,name,stamps_required,reward_description,status').single();
+if(result.error)throw result.error;
+savedProgram=result.data;
 }else{
-const {data,error}=await sb.from('loyalty_programs').insert({organization_id:org.id,name,stamps_required:stamps,reward_description:description,status:'active'}).select('id,organization_id,name,stamps_required,reward_description,status').single();
-if(error)throw error;savedProgram=data;
+const result=await sb.from('loyalty_programs').insert({organization_id:org.id,name,stamps_required:stamps,reward_description:description,status:'active'}).select('id,organization_id,name,stamps_required,reward_description,status').single();
+if(result.error)throw result.error;
+savedProgram=result.data;
 }
-const {data:existingReward,error:rewardReadError}=await sb.from('rewards').select('id').eq('organization_id',org.id).eq('program_id',savedProgram.id).order('created_at',{ascending:true}).limit(1).maybeSingle();
-if(rewardReadError)throw rewardReadError;
+if(!savedProgram?.id)throw new Error('لم يرجع Supabase سجل برنامج الولاء بعد الحفظ.');
+const readReward=await sb.from('rewards').select('id').eq('organization_id',org.id).eq('program_id',savedProgram.id).order('created_at',{ascending:true}).limit(1).maybeSingle();
+if(readReward.error)throw readReward.error;
 let rewardResult;
-if(existingReward){
-rewardResult=await sb.from('rewards').update({name:description,description,stamps_cost:stamps,status:'active'}).eq('id',existingReward.id).eq('organization_id',org.id).select('id,program_id,name,description,stamps_cost,status').single();
+if(readReward.data?.id){
+rewardResult=await sb.from('rewards').update({name:description,description,stamps_cost:stamps,status:'active'}).eq('id',readReward.data.id).eq('organization_id',org.id).select('id,program_id,name,description,stamps_cost,status').single();
 }else{
 rewardResult=await sb.from('rewards').insert({organization_id:org.id,program_id:savedProgram.id,name:description,description,stamps_cost:stamps,status:'active'}).select('id,program_id,name,description,stamps_cost,status').single();
 }
 if(rewardResult.error)throw rewardResult.error;
-if(!savedProgram?.id||!rewardResult.data?.id)throw new Error('لم يؤكد Supabase حفظ البرنامج والمكافأة.');
+if(!rewardResult.data?.id)throw new Error('لم يرجع Supabase سجل المكافأة بعد الحفظ.');
 program=savedProgram;
 toast('تم حفظ برنامج الولاء والمكافأة بنجاح');
 await loadOverview();
-}catch(error){toast(error?.message||String(error));}
+}catch(error){const message=error?.message||String(error);toast(message);$('programInfo').innerHTML='<div class="empty"><b>تعذر حفظ الإعدادات</b>'+esc(message)+'</div>';}
 finally{btn.disabled=false;btn.textContent='حفظ الإعدادات';}
-});
+}
+$('saveProgram').addEventListener('click',saveLoyaltyProgram);
+
 $('refreshBtn').addEventListener('click',()=>loadOverview());
 $('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.replace(ORIGIN+'/merchant-login.html');});
 async function submitStamp(token){const branchId=$('branchSelect').value;if(!branchId){toast('اختر الفرع قبل إضافة الختم');return false;}if(!token){toast('رمز البطاقة غير صالح');return false;}const {data,error}=await sb.rpc('stamp_by_token',{p_card_token:token,p_branch_id:branchId,p_idempotency_key:crypto.randomUUID()});if(error){$('scanStatus').textContent=error.message;toast(error.message);return false;}const result=Array.isArray(data)?data[0]:data;if(!result){const m='لم يرجع النظام نتيجة للعملية';$('scanStatus').textContent=m;toast(m);return false;}$('scanStatus').textContent='تمت إضافة الختم بنجاح. الرصيد الحالي: '+result.stamp_balance+' من '+result.stamps_required+(result.reward_ready?' — المكافأة جاهزة!':'');toast('تمت إضافة الختم بنجاح');await loadOverview();return true;}

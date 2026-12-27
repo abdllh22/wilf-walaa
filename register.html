@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4B2E83">
+<meta name="theme-color" content="#4e3a6b">
 <title>تسجيل تاجر جديد | ولف ولاء</title>
 <script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
@@ -12,28 +12,28 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:#f7f6fa;color:#20152f;min-height:100vh;padding:20px}
 header{max-width:1100px;margin:auto;padding:15px 5px;display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;color:#4B2E83;font-size:22px;font-weight:800}
-.logo{width:42px;height:42px;border-radius:13px;background:#4B2E83;color:white;display:grid;place-items:center;font-size:24px}
-.home{color:#5d36a8;text-decoration:none;font-size:14px;font-weight:700}
+.brand{display:flex;align-items:center;gap:10px;color:#4e3a6b;font-size:22px;font-weight:800}
+.logo{width:42px;height:42px;border-radius:13px;background:#4e3a6b;color:white;display:grid;place-items:center;font-size:24px}
+.home{color:#4e3a6b;text-decoration:none;font-size:14px;font-weight:700}
 .container{width:100%;max-width:540px;margin:25px auto;background:white;padding:35px 30px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.05);border:1px solid #eeeaf3}
 .heading{text-align:center;margin-bottom:28px}
-.heading .icon{width:65px;height:65px;margin:0 auto 16px;border-radius:20px;background:#f0eafa;color:#4B2E83;display:grid;place-items:center;font-size:30px}
-.heading h1{color:#32194f;font-family:"Noto Kufi Arabic",Tajawal,sans-serif;font-size:21px;margin-bottom:10px}
+.heading .icon{width:65px;height:65px;margin:0 auto 16px;border-radius:20px;background:#f1eef5;color:#4e3a6b;display:grid;place-items:center;font-size:30px}
+.heading h1{color:#271d36;font-family:"Noto Kufi Arabic",Tajawal,sans-serif;font-size:21px;margin-bottom:10px}
 .heading p{color:#898393;font-size:14px;line-height:1.8}
 .form-group{margin-bottom:19px}
 label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}
 input,select{width:100%;height:52px;border:1px solid #e4dfeb;border-radius:12px;padding:0 14px;background:white;color:#241936;font-family:inherit;font-size:14px;outline:none}
-input:focus,select:focus{border-color:#7651bd;box-shadow:0 0 0 3px #f0eafa}
+input:focus,select:focus{border-color:#7d69a0;box-shadow:0 0 0 3px #f1eef5}
 input::placeholder{color:#aaa4b2}
 .password-wrap{position:relative}
 .password-wrap input{padding-left:65px}
-.toggle{position:absolute;left:12px;top:16px;background:none;border:none;color:#6845a9;font-size:13px;cursor:pointer}
+.toggle{position:absolute;left:12px;top:16px;background:none;border:none;color:#5b467a;font-size:13px;cursor:pointer}
 .hint{color:#9992a2;font-size:12px;margin-top:7px}
 .terms{display:flex;align-items:flex-start;gap:9px;margin:20px 0;color:#77717f;font-size:13px;line-height:1.8}
 .terms input{width:17px;height:17px;margin-top:3px;flex-shrink:0}
 .terms label{margin:0;font-weight:400}
-.terms a,.login a{color:#5d36a8;text-decoration:none}
-.submit{width:100%;height:55px;border:none;border-radius:13px;background:#5d36a8;color:white;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.terms a,.login a{color:#4e3a6b;text-decoration:none}
+.submit{width:100%;height:55px;border:none;border-radius:13px;background:#4e3a6b;color:white;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .submit:disabled{opacity:.65;cursor:wait}
 .message{display:none;margin-top:17px;padding:14px;border-radius:11px;font-size:13px;line-height:1.8;background:#fff5e8;color:#855817}
 .message.success{background:#eaf8ef;color:#17643a}
@@ -45,8 +45,8 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
 .google:disabled{opacity:.65;cursor:wait}
 .or{display:flex;align-items:center;gap:12px;margin:20px 0;color:#77717f;font-size:14px}.or:before,.or:after{content:"";flex:1;height:1px;background:#e4dfeb}
 [hidden]{display:none!important}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f2eef8;border-radius:14px;padding:4px;margin-bottom:26px;text-align:center;font-weight:700}
-.tabs a,.tabs span{padding:12px;border-radius:11px;color:#625a6b;text-decoration:none}.tabs span{background:#fff;color:#32194f;box-shadow:0 2px 8px rgba(41,16,68,.1)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1eef5;border-radius:14px;padding:4px;margin-bottom:26px;text-align:center;font-weight:700}
+.tabs a,.tabs span{padding:12px;border-radius:11px;color:#625a6b;text-decoration:none}.tabs span{background:#fff;color:#271d36;box-shadow:0 2px 8px rgba(39,29,54,.1)}
 .after{text-align:center;color:#625a6b;font-size:14px;line-height:1.9;margin-top:14px}
 </style>
 </head>

@@ -31,7 +31,7 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
 .stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);min-height:112px}
 .stat .num{font-size:27px;font-weight:700;color:var(--purple);margin:9px 0 3px}.stat span{font-size:12px;color:var(--muted)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}
-.menu-row{width:100%;border:0;background:#fff;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.menu-row{width:100%;border:0;background:#fff;display:flex;align-items:center;gap:12px;text-align:start;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink)}
 .menu-row:last-child{border-bottom:0}.menu-icon{width:43px;height:43px;flex:0 0 43px;border-radius:14px;background:var(--pale);color:var(--purple);display:grid;place-items:center;font-size:20px}
 .menu-copy{flex:1}.menu-copy b{display:block;font-size:14px}.menu-copy small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.chev{font-size:22px;color:var(--purple)}
 .page{display:none}.page.active{display:block}.page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 16px}.page-head h2{font-size:20px;color:var(--purple);margin:0}
@@ -135,7 +135,7 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
  const $=id=>document.getElementById(id);
  let user=null,merchantRows=[],staffRows=[],supervisorRows=[],reportRows=[],busy=false;
  const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const date=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?'—':d.toLocaleString('ar-SA',{dateStyle:'medium',timeStyle:'short'});};
+ const date=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?'—':d.toLocaleString((document.documentElement.lang==='en'?'en-GB':'ar-SA'),{dateStyle:'medium',timeStyle:'short'});};
  const statusName=s=>({pending:'قيد الانتظار',approved:'مقبول',rejected:'مرفوض',active:'نشط',suspended:'موقوف',submitted:'جديد',reviewed:'تمت المراجعة',archived:'مؤرشف'}[s]||s||'—');
  const roleName=r=>({employee:'موظف',supervisor:'مشرف',marketing_social_manager:'مسؤول التسويق'}[r]||r||'—');
  function message(id,text,type='error'){const n=$(id);n.textContent=text;n.className='message show '+type;}

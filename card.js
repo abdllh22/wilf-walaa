@@ -9,7 +9,7 @@ window.WalaaCard = (() => {
   function render(target, d) {
     const bg = color(d.background_color, '#291044'), stamp = color(d.stamp_color, '#ffffff'), ink = textOn(bg);
     const need = Math.max(1, d.stamps_required || 6), shown = Math.min(need, 20), have = Math.min(d.stamp_balance || 0, shown);
-    const card = el('div', `background:${bg};color:${ink};border-radius:22px;padding:20px;max-width:340px;margin:auto;text-align:right;${d.show_shadow === false ? '' : 'box-shadow:0 16px 34px rgba(20,4,40,.24)'}`);
+    const card = el('div', `background:${bg};color:${ink};border-radius:22px;padding:20px;max-width:340px;margin:auto;text-align:start;${d.show_shadow === false ? '' : 'box-shadow:0 16px 34px rgba(20,4,40,.24)'}`);
     const head = el('div', 'display:flex;align-items:center;gap:12px;margin-bottom:18px;min-height:44px');
     if (d.logo_url) { const img = el('img', 'width:44px;height:44px;border-radius:12px;object-fit:cover;background:#fff'); img.src = d.logo_url; img.alt = ''; head.append(img); }
     head.append(el('strong', 'font-size:18px;overflow-wrap:anywhere', d.store_name || 'متجرك'));

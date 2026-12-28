@@ -30,7 +30,7 @@ body{margin:0}
 .bar{border-bottom:1px solid var(--line);position:relative}
 .bar .in{padding-block:14px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--deep);white-space:nowrap;margin-inline-end:auto}
-.heart{width:38px;height:38px;border-radius:12px;background:var(--purple);display:grid;place-items:center}
+.heart{flex:none;width:38px;height:38px;border-radius:12px;background:var(--purple);display:grid;place-items:center}
 .links{display:flex;gap:26px;margin-inline-end:auto}.links a{text-decoration:none}
 .menu{display:none}.menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--deep)}
 .menu summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
@@ -86,7 +86,7 @@ body{margin:0}
 </style>
 </head>
 <body>
-<div class="page" dir="rtl">
+<div class="page">
 <header class="bar"><div class="in">
 <div class="brand"><span class="heart"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="26" height="26" style="color:#fff"><path d="M12 20.500S3.5 15.3 3.5 9.200A4.7 4.7 0 0 1 12 6.500a4.7 4.7 0 0 1 8.5 2.700c0 6.1-8.5 11.3-8.5 11.300z"/></svg></span>ولف ولاء</div>
 <nav class="links" aria-label="أقسام الصفحة"><a href="#features">المزايا</a><a href="#how">كيف يعمل</a><a href="#price">السعر</a><a href="#faq">الأسئلة</a><a href="merchant-login.html">دخول التاجر</a></nav>

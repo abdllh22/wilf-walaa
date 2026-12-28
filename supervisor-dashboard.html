@@ -12,7 +12,7 @@ main{max-width:1160px;margin:27px auto;padding:0 18px 55px}.welcome{display:flex
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #28144605}.stat span{font-size:13px;color:var(--muted)}.stat b{display:block;color:var(--p);font-size:25px;margin-top:8px}
 .section{margin-top:17px}.section h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.8}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tabs button{background:#eee8f6;color:#503477}.tabs button.active{background:var(--p);color:#fff}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #eee9f4;font-size:13px}th{color:var(--muted);font-weight:700;background:#fbfaff}td{color:var(--ink)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:start;padding:12px 10px;border-bottom:1px solid #eee9f4;font-size:13px}th{color:var(--muted);font-weight:700;background:#fbfaff}td{color:var(--ink)}
 .pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;background:#f1ebf9;color:#503477}.pill.active{background:#eaf7ef;color:var(--green)}.pill.late{background:#fff0f0;color:var(--red)}
 .empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}input,select,textarea{width:100%;border:1px solid #ded6e9;border-radius:10px;padding:12px;font:inherit;font-size:13px;background:white;color:var(--ink)}textarea{min-height:130px;resize:vertical}
@@ -48,7 +48,7 @@ main{max-width:1160px;margin:27px auto;padding:0 18px 55px}.welcome{display:flex
 (()=>{const db=window.supabase.createClient(window.WILF_SUPABASE_URL,window.WILF_SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});
 const $=id=>document.getElementById(id);let userId=null,loading=false;
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const date=v=>v?new Date(v).toLocaleDateString('ar-SA'):'—';
+const date=v=>v?new Date(v).toLocaleDateString((document.documentElement.lang==='en'?'en-GB':'ar-SA')):'—';
 function message(t,type){$('reportMessage').textContent=t;$('reportMessage').className='message '+type;}
 async function init(){
  const {data:{session},error}=await db.auth.getSession();if(error||!session){location.replace('./supervisor-login.html');return;}
@@ -82,4 +82,4 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 $('reportForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('reportForm').reportValidity())return;const btn=$('submitReport');btn.disabled=true;btn.textContent='جارٍ إرسال التقرير...';try{const {error}=await db.from('supervisor_reports').insert({supervisor_user_id:userId,title:$('reportTitle').value.trim(),report_type:$('reportType').value,body:$('reportBody').value.trim(),status:'submitted'});if(error)throw error;message('تم إرسال التقرير إلى سجل تقارير المشرف، وأصبح متاحًا للمراجعة الإدارية.','success');$('reportForm').reset();await loadReports();}catch(err){message('تعذر إرسال التقرير: '+(err.message||'خطأ غير معروف'),'error');}finally{btn.disabled=false;btn.textContent='إرسال التقرير للمدير العام';}});
 $('refresh').addEventListener('click',loadAll);$('logout').addEventListener('click',async()=>{await db.auth.signOut();location.replace('./supervisor-login.html');});init();
 })();
-</script></body></html>
+</script><script src="./language.js" defer></script></body></html>

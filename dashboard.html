@@ -66,6 +66,7 @@ button,input{font:inherit}button{cursor:pointer}
 #menuBtn{display:none}input[type=color]{height:48px;padding:4px!important}
 @media(max-width:900px){#menuBtn{display:block}.side,.side.open{display:none;position:fixed;inset:76px 0 0 0;z-index:40;height:auto;overflow:auto;padding:16px 16px 110px}.side.open{display:block}}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
+.bell{color:#17131d;display:grid;place-items:center;padding:0}.bell svg{width:22px;height:22px}#home .page-head{padding-top:14px}@media(max-width:430px){.top{padding:0 12px}.top-actions{gap:6px}.top .brand{gap:8px}.top .brand strong{font-size:17px}}
 /* Bottom bar: black icons, purple labels */
 .nav,.nav.active,.nav.scan{color:var(--purple);font-size:13px;font-weight:500}.nav.active{font-weight:800}
 .nav .ico{width:28px;height:28px;color:#17131d}.nav .ico svg{display:block;width:100%;height:100%}
@@ -73,7 +74,7 @@ button,input{font:inherit}button{cursor:pointer}
 </style></head>
 <body>
 <div id="toast"></div>
-<header class="top"><div class="brand"><div class="heart">♥</div><div><strong>ولف ولاء</strong><small class="subline" id="subLine"></small></div></div><div class="top-actions"><button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button><button class="icon-btn" id="refreshBtn" aria-label="تحديث">↻</button><button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج">⇥</button></div></header>
+<header class="top"><div class="brand"><div class="heart">♥</div><div><strong>ولف ولاء</strong><small class="subline" id="subLine"></small></div></div><div class="top-actions"><button class="icon-btn bell" data-go="notifications" aria-label="التنبيهات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10zM10 19.5a2.2 2.2 0 0 0 4 0"/></svg></button><button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button><button class="icon-btn" id="refreshBtn" aria-label="تحديث">↻</button><button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج">⇥</button></div></header>
 <div class="shell">
 <aside class="side" aria-label="قائمة التاجر">
 <div class="trial"><b id="sideSubTitle">الاشتراك</b><div class="muted" style="margin-top:5px" id="sideSub">جارٍ التحميل...</div></div>
@@ -85,7 +86,7 @@ button,input{font:inherit}button{cursor:pointer}
 <div class="main-area">
 <main class="wrap">
 <section id="home" class="panel active">
-<div class="page-head"><div><div class="eyebrow">مساحة إدارة منشأتك</div><h1 id="welcome">أهلاً بك</h1><div class="muted" id="orgLabel">ملخص أداء برنامج الولاء</div></div><button class="icon-btn" data-go="notifications" aria-label="التنبيهات">♧</button></div>
+<div class="page-head"><div><div class="eyebrow">مساحة إدارة منشأتك</div><h1 id="welcome">أهلاً بك</h1><div class="muted" id="orgLabel">ملخص أداء برنامج الولاء</div></div></div>
 <div class="card"><div class="card-title"><h2>الفترة الزمنية</h2><span class="coming">تصفية البيانات المتاحة</span></div><div class="period-row" id="periodFilters"><button data-period="1">24 ساعة</button><button data-period="7">7 أيام</button><button data-period="30" class="active">30 يوم</button><button data-period="90">3 أشهر</button><button data-period="365">سنة</button><button data-period="all">الكل</button><button data-period="custom">تاريخ مخصص</button></div><select class="period" id="period" style="display:none"><option value="all">كل الفترات</option><option value="30">آخر 30 يوم</option><option value="7">آخر 7 أيام</option><option value="1">آخر 24 ساعة</option><option value="90">آخر 3 أشهر</option><option value="365">آخر سنة</option></select><div id="customRange" class="muted" style="display:none;margin-top:10px">اختيار التاريخ المخصص — قريبًا</div></div>
 <div class="home-grid">
 <div class="metric"><small>عملاء جدد</small><strong id="customersCount">—</strong><span class="muted">من قاعدة البيانات</span></div>

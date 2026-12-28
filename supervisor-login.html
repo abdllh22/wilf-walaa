@@ -15,8 +15,8 @@ label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}input{width
 button{width:100%;border:0;border-radius:12px;background:var(--p);color:#fff;padding:14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:20px}button:disabled{opacity:.55;cursor:wait}
 .msg{display:none;margin-top:15px;padding:13px;border-radius:11px;font-size:13px;line-height:1.8}.msg.error{display:block;background:#fff0f0;color:#a12d36}.msg.success{display:block;background:#eaf7ef;color:#17633b}
 .links{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}footer{text-align:center;color:#9b94a4;font-size:12px;margin-top:20px}
-</style></head><body>
-<header><div class="brand"><span class="heart">♥</span><span>ولف ولاء</span></div><a href="./index.html">الرئيسية ←</a></header>
+</style><style>/* One logo and one name style on every page */.wlogo{display:block;flex:none;width:42px;height:42px}.brand:not(footer .brand){display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#17131d}.brand:not(footer .brand) h1,.brand:not(footer .brand) strong{font-size:19px;font-weight:800;color:#17131d}</style></head><body>
+<header><div class="brand"><img class="wlogo" src="./logo.svg" width="42" height="42" alt=""><span>ولف ولاء</span></div><a href="./index.html">الرئيسية ←</a></header>
 <main><section class="panel"><h1>دخول المشرف</h1><p class="sub">سجّل الدخول بالبريد الإلكتروني وكلمة المرور بعد اعتماد طلب انضمامك من المدير العام.</p>
 <form id="loginForm"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
 <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور">

@@ -110,13 +110,21 @@ window.WalaaHome = ({ sb, go, toast, origin, esc }) => {
   const code = (el, size) => { el.innerHTML = ''; new QRCode(el, { text: joinUrl(), width: size, height: size, correctLevel: QRCode.CorrectLevel.M }); };
   function poster(el) {
     const n = program?.stamps_required || 6, logo = design.logo_path && design.logo_path.startsWith(org.id + '/') ? sb.storage.from('card-logos').getPublicUrl(design.logo_path).data.publicUrl : '';
-    el.innerHTML = '<div class="ptop">' + (logo ? '<img alt="">' : '') + '<h3></h3></div><p class="pdeal"><span>اجمع ' + n + ' أختام</span><b></b></p><div class="pstamps">' + Array.from({ length: Math.min(n, 12) }, (_, i) => '<i class="' + (i === Math.min(n, 12) - 1 ? 'last' : '') + '"></i>').join('') + '</div><div class="pqr"></div><p class="phow"><b>امسح الباركود وخذ بطاقتك</b><span>بدون تطبيق ولا تسجيل</span></p><div class="pfoot">ولف ولاء</div>';
-    if (logo) el.querySelector('img').src = logo;
+    el.innerHTML = '<div class="ptop">' + (logo ? '<img alt="">' : '') + '<h3></h3></div><p class="pdeal"><span>اجمع ' + n + ' أختام</span><b></b></p><div class="pstamps"></div><div class="pqr"></div><p class="phow"><b>امسح الباركود وخذ بطاقتك</b><span>بدون تطبيق ولا تسجيل</span></p><div class="pfoot">ولف ولاء</div>';
+    if (logo) el.querySelector('.ptop img').src = logo;
+    // The store's own colour; a light one stays in the header and the rest of the sheet uses black.
+    const c = /^#[0-9a-f]{6}$/i.test(design.background_color || '') ? design.background_color : '#54258c', t = WalaaCard.textOn(c), accent = t === '#ffffff' ? c : '#17131d';
+    el.style.setProperty('--c', c); el.style.setProperty('--t', t); el.style.setProperty('--a', accent);
+    const last = Math.min(n, 12) - 1;
+    for (let i = 0; i <= last; i++) { const s = document.createElement('i'); s.append(WalaaCard.stamp(design.stamp_shape, accent, i === last, logo)); el.querySelector('.pstamps').append(s); }
     el.querySelector('h3').textContent = design.display_name || org.name;
     el.querySelector('.pdeal b').textContent = program?.reward_description || '';
     code(el.querySelector('.pqr'), 800);
   }
   function renderCode() {
+    const logo = design.logo_path && design.logo_path.startsWith(org.id + '/') ? sb.storage.from('card-logos').getPublicUrl(design.logo_path).data.publicUrl : '', pic = document.createElement('img');
+    pic.src = logo; pic.alt = ''; $('homeLogo').replaceChildren(logo ? pic : WalaaCard.stamp(design.stamp_shape, '#54258c', true, ''));
+    $('homeDesign').textContent = logo ? 'تعديل التصميم' : 'إضافة شعارك';
     code($('homeQr'), 480); poster($('posterView'));
     $('codeStamps').textContent = program?.stamps_required ?? '—'; $('codeReward').textContent = program?.reward_description || '—';
     $('codeOpen').href = joinUrl(); $('codeCard').classList.toggle('off', !program);
@@ -126,7 +134,7 @@ window.WalaaHome = ({ sb, go, toast, origin, esc }) => {
   $('codeWhatsapp').addEventListener('click', () => { if (!need()) window.open('https://wa.me/?text=' + encodeURIComponent('انضم لبطاقة ولاء ' + org.name + ': ' + joinUrl()), '_blank', 'noopener'); });
   $('codePrint').addEventListener('click', async () => {
     if (need()) return; poster($('printSheet'));
-    const img = $('printSheet').querySelector('.ptop img'); if (img) { try { await img.decode(); } catch (e) { img.remove(); } }
+    await Promise.all([...$('printSheet').querySelectorAll('.ptop img,.pstamps img')].map(img => img.decode().catch(() => img.remove())));
     await new Promise(r => setTimeout(r, 250)); store.set(key('printed'), '1'); window.print(); if (data) renderSteps();
   });
   $('codeSave').addEventListener('click', () => {
@@ -145,6 +153,6 @@ window.WalaaHome = ({ sb, go, toast, origin, esc }) => {
     if (!asked) { asked = true; if (!data.hours_asked) { openHours(); await sb.rpc('save_opening_hours', { p_org: org.id, p_hours: null }); } }
   }
   return {
-    async show(o, p) { org = o; program = p; const r = await sb.from('card_designs').select('display_name,logo_path').eq('organization_id', org.id).maybeSingle(); design = r.data || {}; renderCode(); await load(); }
+    async show(o, p) { org = o; program = p; const r = await sb.from('card_designs').select('display_name,logo_path,stamp_shape,background_color').eq('organization_id', org.id).maybeSingle(); design = r.data || {}; renderCode(); await load(); }
   };
 };

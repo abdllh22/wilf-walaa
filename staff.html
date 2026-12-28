@@ -15,8 +15,8 @@ button{font:700 16px Tajawal,sans-serif;border-radius:12px;min-height:48px;paddi
 .wide{width:100%;margin-top:14px}.row{display:flex;gap:10px;margin-top:12px}.row button{flex:1}
 #msg{border-radius:12px;padding:13px;margin-bottom:14px;background:#fff0f0;color:#a12626}#msg.ok{background:#eaf8ef;color:#17643a}
 video{width:100%;height:280px;object-fit:cover;border-radius:16px;background:#17131d;display:block}.client{border-top:1px solid #eee9f4;padding:10px 0;display:flex;justify-content:space-between;gap:10px}
-</style></head><body>
-<header><div><b id="title">ولف ولاء</b><small id="who">دخول الموظف</small></div><button class="line" id="logout" hidden>خروج</button></header>
+</style><style>/* One logo and one name style on every page */.wlogo{display:block;flex:none;width:42px;height:42px}.brand:not(footer .brand){display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#17131d}.brand:not(footer .brand) h1,.brand:not(footer .brand) strong{font-size:19px;font-weight:800;color:#17131d}</style></head><body>
+<header><img class="wlogo" src="./logo.svg" width="42" height="42" alt=""><div style="margin-inline-end:auto"><b id="title">ولف ولاء</b><small id="who">دخول الموظف</small></div><button class="line" id="logout" hidden>خروج</button></header>
 <main><div id="msg" role="status" aria-live="polite" hidden></div>
 <form class="card" id="login" hidden><h1>دخول الموظف</h1><label for="phone">رقم الجوال</label><input id="phone" type="tel" inputmode="numeric" pattern="05[0-9]{8}" maxlength="10" placeholder="05xxxxxxxx" autocomplete="username" required><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="wide" id="loginBtn">دخول</button></form>
 <div id="work" hidden>

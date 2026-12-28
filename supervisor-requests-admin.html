@@ -19,9 +19,9 @@ h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repea
 .msg{display:none;padding:12px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.7}.msg.error{display:block;background:#fff0f0;color:#a12626}.msg.success{display:block;background:#eaf7ef;color:#17643a}
 .empty{text-align:center;color:var(--muted);padding:30px}.meta{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:600px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.card{padding:16px}.actions button{flex:1}}
-</style></head>
+</style><style>/* One logo and one name style on every page */.wlogo{display:block;flex:none;width:42px;height:42px}.brand:not(footer .brand){display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#17131d}.brand:not(footer .brand) h1,.brand:not(footer .brand) strong{font-size:19px;font-weight:800;color:#17131d}</style></head>
 <body>
-<header><div class="brand">♥ ولف ولاء | مراجعة طلبات المشرفين</div><a href="./admin.html">العودة إلى الإدارة العامة ←</a></header>
+<header><div class="brand"><img class="wlogo" src="./logo.svg" width="42" height="42" alt=""><span>ولف ولاء | مراجعة طلبات المشرفين</span></div><a href="./admin.html">العودة إلى الإدارة العامة ←</a></header>
 <main>
 <div class="intro"><h1>طلبات الانضمام كمشرف</h1><p>هذه الصفحة للمدير العام فقط. لا تُمنح صلاحية المشرف إلا بعد اعتماد الطلب.</p></div>
 <div class="card"><div class="stats"><div class="stat"><span>قيد الانتظار</span><b id="pending">—</b></div><div class="stat"><span>مقبولة</span><b id="approved">—</b></div><div class="stat"><span>مرفوضة</span><b id="rejected">—</b></div></div></div>

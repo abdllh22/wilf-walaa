@@ -19,8 +19,8 @@ main{max-width:1160px;margin:27px auto;padding:0 18px 55px}.welcome{display:flex
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.message{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:13px;line-height:1.8}.message.error{display:block;background:#fff0f0;color:var(--red)}.message.success{display:block;background:#eaf7ef;color:var(--green)}
 .banner{margin-top:16px;background:#f1ebf9;border:1px solid #e5d9f4;border-radius:13px;padding:14px;color:#503477;font-size:13px;line-height:1.9}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.welcome h1{font-size:22px}}@media(max-width:420px){.stats{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="brand"><span class="heart">♥</span><span>ولف ولاء | لوحة المشرف</span></div><button class="secondary" id="logout">تسجيل الخروج</button></header>
+</style><style>/* One logo and one name style on every page */.wlogo{display:block;flex:none;width:42px;height:42px}.brand:not(footer .brand){display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#17131d}.brand:not(footer .brand) h1,.brand:not(footer .brand) strong{font-size:19px;font-weight:800;color:#17131d}</style></head><body>
+<header><div class="brand"><img class="wlogo" src="./logo.svg" width="42" height="42" alt=""><span>ولف ولاء | لوحة المشرف</span></div><button class="secondary" id="logout">تسجيل الخروج</button></header>
 <main>
 <section class="welcome"><div><h1 id="greeting">مرحبًا بك في لوحة المشرف</h1><p>إدارة المتاجر ومتابعة الاشتراكات ورفع التقارير إلى المدير العام.</p></div><button class="secondary" id="refresh">تحديث البيانات</button></section>
 <div class="stats">

@@ -185,7 +185,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
       form.reset();
     } catch (error) {
       const msg = error?.message || 'حدث خطأ غير متوقع أثناء التسجيل.';
-      showMessage(msg.includes('rate limit') || msg.includes('email rate') ? 'تعذر إرسال رسالة التأكيد بسبب حد الإرسال الحالي في Supabase. انتظر قبل إعادة المحاولة، أو أكمل إعداد SMTP الرسمي.' : 'تعذر إنشاء الحساب: ' + msg, 'error');
+      showMessage(msg.includes('rate limit') || msg.includes('email rate') ? 'ما قدرنا نرسل رسالة التأكيد الحين. جرّب بعد ساعة، أو راسلنا على walaa.manager@gmail.com' : 'تعذر إنشاء الحساب: ' + msg, 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = googleUser ? 'إرسال الطلب' : 'إنشاء حساب التاجر';

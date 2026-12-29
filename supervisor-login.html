@@ -21,7 +21,7 @@ button{width:100%;border:0;border-radius:12px;background:var(--p);color:#fff;pad
 <form id="loginForm"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
 <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور">
 <button id="submit" type="submit">تسجيل الدخول</button><div id="message" class="msg" role="status" aria-live="polite"></div></form>
-<div class="links"><a href="./supervisor-request.html">طلب انضمام كمشرف</a><a href="./index.html">العودة للموقع</a></div></section><footer>© 2026 ولف ولاء · معن، نبني ولاءك فعل.</footer></main>
+<div class="links"><a href="./supervisor-request.html">طلب انضمام كمشرف</a><a href="./index.html">العودة للموقع</a></div></section><footer>© 2026 ولف ولاء، جميع الحقوق محفوظة</footer></main>
 <script>
 (()=>{const db=window.supabase.createClient(window.WILF_SUPABASE_URL,window.WILF_SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:'wilf-walaa-supervisor-auth-v1',flowType:'pkce'}});const form=document.getElementById('loginForm'),btn=document.getElementById('submit'),msg=document.getElementById('message');const show=(t,c)=>{msg.textContent=t;msg.className='msg '+c;};
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;btn.disabled=true;btn.textContent='جارٍ التحقق...';msg.style.display='none';

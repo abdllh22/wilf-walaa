@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
-"ما فيه استرجاع للمدة المدفوعة إذا ألغيت قبل ما تنتهي.":"There is no refund for a paid period if you cancel before it ends.",
+"ما فيه استرجاع للمبلغ بعد الدفع.":"Payments are not refundable.",
 "تقدر تلغي اشتراكك من لوحتك في أي وقت، ومحلك يبقى شغّال لين تنتهي مدته.":"You can cancel from your dashboard at any time, and your store keeps working until its period ends.",
 "هنا نوضح لك وش البيانات اللي نحفظها، وليش، ومين يشوفها، ومتى تنحذف. وتشمل موقع ولف ولاء ولوحة التاجر وصفحة الموظف وبطاقة الزبون.":"This explains what data we keep, why, who sees it and when it is deleted. It covers the Walaa Loyalty website, the merchant dashboard, the staff page and the customer card.",
 "ولف ولاء تحفظ البيانات عشان الخدمة تشتغل، مثل دخول الموظف وأختام الزبون، وما تستخدمها لشي ثاني. وبيانات زبائنك تخص محلك، وولف ولاء مسؤولة عن حفظها.":"Walaa Loyalty keeps data so the service can work, such as staff sign-in and customer stamps, and uses it for nothing else. Your customers’ data belongs to your store, and Walaa Loyalty is responsible for looking after it.",

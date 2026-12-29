@@ -189,7 +189,7 @@ body{margin:0}
       { transform: 'scale(1.35)', opacity: 1, offset: .17 }, { transform: 'scale(1.7)', opacity: 0, offset: .21 },
       { transform: 'scale(0)', opacity: 0, offset: .22 }, { transform: 'scale(0)', opacity: 1, offset: .66 },
       { transform: 'scale(1.22)', opacity: 1, offset: .84 }, { transform: 'scale(1)', opacity: 1 }
-    ], { duration: 1300, easing: 'ease-out' }).finished.then(done, done);
+    ], { duration: 2200, easing: 'ease-out' }).finished.then(done, done);
     for (let i = 0; i < 14; i++) {
       const size = 9 + Math.random() * 9, turn = i / 14 * 2 * Math.PI + Math.random() * .4, far = 44 + Math.random() * 34;
       const x = Math.cos(turn) * far, y = Math.sin(turn) * far, spin = (Math.random() - .5) * 140;
@@ -202,7 +202,7 @@ body{margin:0}
         { transform: 'translate(0,0) scale(.3)', opacity: 1 },
         { transform: 'translate(' + x + 'px,' + y + 'px) scale(1) rotate(' + spin + 'deg)', opacity: 1, offset: .6 },
         { transform: 'translate(' + x * 1.12 + 'px,' + (y + 22) + 'px) scale(.5) rotate(' + spin * 1.4 + 'deg)', opacity: 0 }
-      ], { duration: 800, delay: 220, easing: 'cubic-bezier(.15,.7,.4,1)' }).finished.then(gone, gone);
+      ], { duration: 1450, delay: 370, easing: 'cubic-bezier(.15,.7,.4,1)' }).finished.then(gone, gone);
     }
   });
 })();

@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"اضغط القلب":"Press the heart",
 "ما قدرنا نرسل رسالة التأكيد الحين. جرّب بعد ساعة، أو راسلنا على walaa.manager@gmail.com":"We couldn’t send the confirmation email right now. Try again in an hour, or email us at walaa.manager@gmail.com",
 "ما حمّلت بعض بيانات اللوحة. حدّث الصفحة وجرّب مرة ثانية.":"Some dashboard data didn’t load. Refresh the page and try again.",
 "اختر الفرع ثم امسح بطاقة العميل. إذا انحفظ الختم تطلع لك رسالة.":"Choose a branch, then scan the customer card. You’ll see a message once the stamp is saved.",

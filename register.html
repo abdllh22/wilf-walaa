@@ -32,7 +32,7 @@ input::placeholder{color:#aaa4b2}
 .terms{display:flex;align-items:flex-start;gap:9px;margin:20px 0;color:#77717f;font-size:13px;line-height:1.8}
 .terms input{width:17px;height:17px;margin-top:3px;flex-shrink:0}
 .terms label{margin:0;font-weight:400}
-.terms a,.login a{color:#5d36a8;text-decoration:none}
+.terms a,.login a{color:#5d36a8;text-decoration:none}.terms a{text-decoration:underline;font-weight:700}
 .submit{width:100%;height:55px;border:none;border-radius:13px;background:#5d36a8;color:white;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .submit:disabled{opacity:.65;cursor:wait}
 .message{display:none;margin-top:17px;padding:14px;border-radius:11px;font-size:13px;line-height:1.8;background:#fff5e8;color:#855817}
@@ -83,7 +83,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
 <div class="form-group"><label for="city">المدينة</label><input id="city" name="city" type="text" maxlength="100" placeholder="مثال: الرياض" required></div>
 <div class="form-group" id="passwordGroup"><label for="password">كلمة المرور</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="أنشئ كلمة مرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="password">إظهار</button></div><p class="hint">يجب ألا تقل كلمة المرور عن 8 أحرف.</p></div>
 <div class="form-group" id="confirmGroup"><label for="confirmPassword">تأكيد كلمة المرور</label><div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" data-target="confirmPassword">إظهار</button></div></div>
-<div class="terms"><input id="agree" type="checkbox" required><label for="agree">أوافق على الشروط والأحكام وسياسة الخصوصية الخاصة بمنصة ولف ولاء.</label></div>
+<div class="terms"><input id="agree" type="checkbox" required><label for="agree">أوافق على <a href="./terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> <a href="./privacy.html" target="_blank" rel="noopener">وسياسة الخصوصية</a> الخاصة بمنصة ولف ولاء.</label></div>
 <button class="submit" id="submitBtn" type="submit">إنشاء حساب التاجر</button><p class="after">أول شهر مجاناً، وبعده 79 ريال شهرياً شامل الضريبة.</p><div class="message" id="message" role="status" aria-live="polite"></div>
 </form>
 <div class="login">لديك حساب بالفعل؟ <a href="./merchant-login.html">تسجيل الدخول</a></div>

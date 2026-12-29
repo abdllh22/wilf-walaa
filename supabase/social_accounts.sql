@@ -22,3 +22,9 @@ create policy "Platform admins can change social accounts" on public.platform_so
   for update to authenticated using ((select private.is_platform_admin())) with check ((select private.is_platform_admin()));
 create policy "Platform admins can remove social accounts" on public.platform_social_accounts
   for delete to authenticated using ((select private.is_platform_admin()));
+
+-- An icon can be shown before its account is added: it is then a plain icon, not a link.
+alter table public.platform_social_accounts alter column account_url drop not null;
+insert into public.platform_social_accounts (platform, display_name, account_url, is_active, sort_order) values
+  ('x','',null,true,0),('snapchat','',null,true,1),('instagram','',null,true,2),('tiktok','',null,true,3),('whatsapp','',null,true,4)
+on conflict (platform) do nothing;

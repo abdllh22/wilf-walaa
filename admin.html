@@ -120,7 +120,7 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
 
  <section class="page" id="social">
   <div class="page-head"><h2>حسابات التواصل</h2><button class="secondary" data-page="home">رجوع</button></div>
-  <p class="note">الحساب اللي تضيفه تطلع علامته في آخر الصفحة الرئيسية. وتقدر تخفيه أو تحذفه متى ما تبي.</p>
+  <p class="note">العلامات تطلع في آخر الصفحة الرئيسية، وتقدر تخفي أي وحدة. وإذا أضفت الحساب، صارت العلامة تفتحه.</p>
   <div id="socialList"></div>
  </section>
 
@@ -256,33 +256,34 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
   Object.keys(WalaaSocial.names).forEach(k=>drawSocial(k));
  }
  function drawSocial(k,msg,type){
-  const x=socialRows[k],box=document.querySelector('[data-soc="'+k+'"]'),wa=k==='whatsapp',name=WalaaSocial.names[k];
-  box.innerHTML='<div class="soc-top"><span class="soc-ico">'+WalaaSocial.icon(k,22)+'</span><b>'+name+'</b>'+(x?'<label class="switch"><span>'+(x.is_active?'ظاهر':'مخفي')+'</span><input type="checkbox" role="switch" data-soc-show'+(x.is_active?' checked':'')+'></label>':'')+'</div>'
-   +'<label for="soc-'+k+'">'+(wa?'رقم الواتساب':'اسم الحساب أو رابطه')+'</label><div class="soc-row"><input id="soc-'+k+'" '+(wa?'inputmode="tel" placeholder="05xxxxxxxx"':'placeholder="@walaa"')+' autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" value="'+(x?esc(x.display_name):'')+'"><button class="primary" data-soc-save>'+(x?'حفظ':'إضافة')+'</button></div>'
-   +(wa&&!x?'<p class="note" style="margin:8px 0 0">الرقم يشوفه أي أحد يفتح الموقع.</p>':'')
-   +(x?'<div class="soc-foot"><a href="'+esc(x.account_url)+'" target="_blank" rel="noopener">افتح الحساب وتأكد منه</a><button data-soc-del>حذف</button></div>':'')
+  const x=socialRows[k]||{},has=!!x.account_url,box=document.querySelector('[data-soc="'+k+'"]'),wa=k==='whatsapp',name=WalaaSocial.names[k];
+  box.innerHTML='<div class="soc-top"><span class="soc-ico">'+WalaaSocial.icon(k,22)+'</span><b>'+name+'</b>'+'<label class="switch"><span>'+(x.is_active?'ظاهر':'مخفي')+'</span><input type="checkbox" role="switch" data-soc-show'+(x.is_active?' checked':'')+'></label></div>'
+   +'<label for="soc-'+k+'">'+(wa?'رقم الواتساب':'اسم الحساب أو رابطه')+'</label><div class="soc-row"><input id="soc-'+k+'" '+(wa?'inputmode="tel" placeholder="05xxxxxxxx"':'placeholder="@walaa"')+' autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" value="'+(has?esc(x.display_name):'')+'"><button class="primary" data-soc-save>'+(has?'حفظ':'إضافة')+'</button></div>'
+   +(wa&&!has?'<p class="note" style="margin:8px 0 0">الرقم يشوفه أي أحد يفتح الموقع.</p>':'')
+   +(has?'<div class="soc-foot"><a href="'+esc(x.account_url)+'" target="_blank" rel="noopener">افتح الحساب وتأكد منه</a><button data-soc-del>حذف الحساب</button></div>':'')
    +'<div class="message'+(msg?' show '+type:'')+'" role="status">'+(msg||'')+'</div>';
  }
  async function saveSocial(k,b){
   const box=b.closest('[data-soc]'),got=WalaaSocial.read(k,box.querySelector('input:not([type=checkbox])').value),m=box.querySelector('.message');
   if(!got){m.textContent=k==='whatsapp'?'الرقم مو صحيح. اكتبه مثل 0512345678.':'الاسم أو الرابط مو صحيح. تأكد منه وجرّب مرة ثانية.';m.className='message show error';return;}
   b.disabled=true;const old=socialRows[k];
-  const row={platform:k,display_name:got.name,account_url:got.url,is_active:old?old.is_active:true,sort_order:Object.keys(WalaaSocial.names).indexOf(k),updated_at:new Date().toISOString()};
+  const row={platform:k,display_name:got.name,account_url:got.url,is_active:old?.account_url?old.is_active:true,sort_order:Object.keys(WalaaSocial.names).indexOf(k),updated_at:new Date().toISOString()};
   const {error}=await db.from('platform_social_accounts').upsert(row,{onConflict:'platform'});
   if(error){b.disabled=false;m.textContent='ما انحفظ. تأكد من الاتصال وجرّب مرة ثانية.';m.className='message show error';return;}
   socialRows[k]=row;drawSocial(k,row.is_active?'انحفظ، وعلامته ظاهرة في الصفحة الرئيسية.':'انحفظ، بس علامته مخفية.','success');
  }
  async function showSocial(k,input){
   const on=input.checked;input.disabled=true;
-  const {data,error}=await db.from('platform_social_accounts').update({is_active:on,updated_at:new Date().toISOString()}).eq('platform',k).select('platform');
-  if(!error&&data?.length)socialRows[k].is_active=on;
-  drawSocial(k,error||!data?.length?'ما تغيّر. تأكد من الاتصال وجرّب مرة ثانية.':on?'علامته ظاهرة في الصفحة الرئيسية.':'علامته مخفية من الصفحة الرئيسية.',error||!data?.length?'error':'success');
+  const old=socialRows[k]||{},row={platform:k,display_name:old.display_name||'',account_url:old.account_url||null,is_active:on,sort_order:Object.keys(WalaaSocial.names).indexOf(k),updated_at:new Date().toISOString()};
+  const {error}=await db.from('platform_social_accounts').upsert(row,{onConflict:'platform'});if(!error)socialRows[k]=row;
+  drawSocial(k,error?'ما تغيّر. تأكد من الاتصال وجرّب مرة ثانية.':!on?'علامته مخفية من الصفحة الرئيسية.':row.account_url?'علامته ظاهرة في الصفحة الرئيسية.':'علامته ظاهرة، بس ما تفتح شي لين تضيف الحساب.',error?'error':'success');
  }
  async function removeSocial(k){
   if(!confirm('حذف حساب '+WalaaSocial.names[k]+' من الموقع؟'))return;
-  const {error}=await db.from('platform_social_accounts').delete().eq('platform',k);
+  const row={platform:k,display_name:'',account_url:null,is_active:false,sort_order:Object.keys(WalaaSocial.names).indexOf(k),updated_at:new Date().toISOString()};
+  const {error}=await db.from('platform_social_accounts').upsert(row,{onConflict:'platform'});
   if(error){drawSocial(k,'ما انحذف. تأكد من الاتصال وجرّب مرة ثانية.','error');return;}
-  delete socialRows[k];drawSocial(k,'انحذف من الموقع.','success');
+  socialRows[k]=row;drawSocial(k,'انحذف الحساب، وعلامته مخفية.','success');
  }
  $('socialList').addEventListener('click',e=>{const box=e.target.closest('[data-soc]');if(!box)return;const s=e.target.closest('[data-soc-save]');if(s)saveSocial(box.dataset.soc,s);if(e.target.closest('[data-soc-del]'))removeSocial(box.dataset.soc);});
  $('socialList').addEventListener('change',e=>{if(e.target.matches('[data-soc-show]'))showSocial(e.target.closest('[data-soc]').dataset.soc,e.target);});

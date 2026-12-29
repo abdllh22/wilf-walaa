@@ -1,11 +1,14 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
-"للتواصل":"Contact us",
+"للتواصل عبر القنوات":"Contact us on",
+"حذف الحساب":"Delete account",
+"انحذف الحساب، وعلامته مخفية.":"Account deleted. Its icon is hidden.",
+"علامته ظاهرة، بس ما تفتح شي لين تضيف الحساب.":"Its icon is shown, but it opens nothing until you add the account.",
+"العلامات تطلع في آخر الصفحة الرئيسية، وتقدر تخفي أي وحدة. وإذا أضفت الحساب، صارت العلامة تفتحه.":"These icons show at the bottom of the home page, and you can hide any of them. Once you add an account, its icon opens it.",
 "حسابات التواصل":"Social accounts",
 "العلامات اللي تطلع في آخر الصفحة الرئيسية":"The icons at the bottom of the home page",
 "رجوع":"Back",
-"الحساب اللي تضيفه تطلع علامته في آخر الصفحة الرئيسية. وتقدر تخفيه أو تحذفه متى ما تبي.":"Each account you add shows its icon at the bottom of the home page. You can hide or delete it at any time.",
 "تيك توك":"TikTok",
 "سناب شات":"Snapchat",
 "إكس":"X",
@@ -16,7 +19,7 @@ const P={
 "اسم الحساب أو رابطه":"Account name or link",
 "حذف":"Delete",
 "الرقم يشوفه أي أحد يفتح الموقع.":"Anyone who opens the website can see this number.",
-"افتح الحساب وتأكد منه":"Open the account to check it",
+"افتح الحساب وتأكد منه":"Check the account",
 "الرقم مو صحيح. اكتبه مثل 0512345678.":"That number isn’t right. Write it like 0512345678.",
 "الاسم أو الرابط مو صحيح. تأكد منه وجرّب مرة ثانية.":"That name or link isn’t right. Check it and try again.",
 "ما انحفظ. تأكد من الاتصال وجرّب مرة ثانية.":"Not saved. Check your connection and try again.",
@@ -26,7 +29,6 @@ const P={
 "انحفظ، بس علامته مخفية.":"Saved, but its icon is hidden.",
 "علامته ظاهرة في الصفحة الرئيسية.":"Its icon is on the home page.",
 "علامته مخفية من الصفحة الرئيسية.":"Its icon is hidden from the home page.",
-"انحذف من الموقع.":"Removed from the website.",
 "تعذر تحميل الحسابات. اضغط رجوع وجرّب مرة ثانية.":"Couldn’t load the accounts. Press Back and try again.",
 "ما فيه استرجاع للمبلغ بعد الدفع.":"Payments are not refundable.",
 "تقدر تلغي اشتراكك من لوحتك في أي وقت، ومحلك يبقى شغّال لين تنتهي مدته.":"You can cancel from your dashboard at any time, and your store keeps working until its period ends.",

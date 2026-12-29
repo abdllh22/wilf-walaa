@@ -78,8 +78,9 @@ body{margin:0}
 .faq p{padding-bottom:20px!important}
 .purple{background:var(--purple)}.purple .in,.foot .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 28px}
 .foot{background:var(--deep);color:#ddd0ec}.foot .in{padding-block:30px}.foot .brand{color:#fff}
-.foot nav{display:flex;flex-wrap:wrap;gap:4px 24px}.foot nav a{padding:9px 0}.foot .brand{flex:1 1 100%;justify-content:center;margin:0}.social{flex:1 1 100%;display:grid;justify-items:center;gap:8px;color:#fff}.social .mail{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px}.soclist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.soclist a{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}.soclist a:hover{background:rgba(255,255,255,.2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 24px}.foot nav a{padding:9px 0}.foot .brand{flex:1 1 100%;justify-content:flex-start;margin:0}.social{flex:1 1 100%;display:grid;justify-items:center;gap:8px;color:#fff}.social .mail{margin-top:10px;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px}.soclist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.soclist>*{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}.soclist a:hover{background:rgba(255,255,255,.2)}
 .cards .card{flex:0 0 200px;padding:14px;gap:10px;border-radius:16px}.cards .row{gap:8px}.cards .row:not(:first-child) b{font-size:13px;white-space:nowrap}.cards small{font-size:13px}.cards .marks{gap:6px}.cards .marks svg{width:30px;height:30px}.cards .code{padding:7px;border-radius:12px}.cards .code svg{width:52px;height:52px}.dark .in{padding-block:clamp(26px,3.5vw,44px)}@media(max-width:700px){.cards{margin-inline:-20px;padding:0 20px 6px}.cards .card{flex-basis:180px}}
+@media(min-width:861px){.foot .in{display:grid;grid-template-columns:1fr auto 1fr}.foot .brand{align-self:start}.foot nav{grid-area:2/1}.foot small{grid-area:2/3;justify-self:end}}
 @media(max-width:860px){.links{display:none}.menu{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -151,7 +152,7 @@ body{margin:0}
 </div></section>
 <section class="purple"><div class="in"><h2 style="flex:1 1 340px">خلّ أول ختم يكون اليوم</h2><a class="btn white" href="register.html">سجّل محلك مجاناً</a></div></section>
 </main>
-<footer class="foot"><div class="in"><div class="brand"><img class="wlogo" src="./logo.svg" width="42" height="42" alt="">ولف ولاء</div><div class="social" id="social"><b>للتواصل</b><a class="mail" href="mailto:walaa.manager@gmail.com" dir="ltr">walaa.manager@gmail.com</a></div><nav aria-label="روابط"><a href="register.html">تسجيل محل</a><a href="merchant-login.html">دخول التاجر</a><a href="#faq">الأسئلة</a></nav><small>© 2026 ولف ولاء، جميع الحقوق محفوظة</small></div></footer>
+<footer class="foot"><div class="in"><div class="brand"><svg class="wlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#ffffff"/><path d="M24 35.200C17 30.100 12 25.900 12 20.300A6.500 6.500 0 0 1 24 17.100 6.500 6.500 0 0 1 36 20.300C36 25.900 31 30.100 24 35.200z" fill="var(--deep)" stroke="var(--deep)" stroke-width="1.400" stroke-linejoin="round"/></svg>ولف ولاء</div><div class="social" id="social"><b>للتواصل عبر القنوات</b><a class="mail" href="mailto:walaa.manager@gmail.com" dir="ltr">walaa.manager@gmail.com</a></div><nav aria-label="روابط"><a href="register.html">تسجيل محل</a><a href="merchant-login.html">دخول التاجر</a><a href="#faq">الأسئلة</a></nav><small>© 2026 ولف ولاء، جميع الحقوق محفوظة</small></div></footer>
 </div>
 <script>
 (() => {

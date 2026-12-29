@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"السياسات":"Policies",
 "للتواصل عبر القنوات":"Contact us on",
 "حذف الحساب":"Delete account",
 "انحذف الحساب، وعلامته مخفية.":"Account deleted. Its icon is hidden.",

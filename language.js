@@ -1,6 +1,23 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"تقدر تلغي اشتراكك من لوحتك في أي وقت، ومحلك يبقى شغّال لين تنتهي مدته.":"You can cancel from your dashboard at any time, and your store keeps working until its period ends.",
+"هنا نوضح لك وش البيانات اللي نحفظها، وليش، ومين يشوفها، ومتى تنحذف. وتشمل موقع ولف ولاء ولوحة التاجر وصفحة الموظف وبطاقة الزبون.":"This explains what data we keep, why, who sees it and when it is deleted. It covers the Walaa Loyalty website, the merchant dashboard, the staff page and the customer card.",
+"ولف ولاء تحفظ البيانات عشان الخدمة تشتغل، مثل دخول الموظف وأختام الزبون، وما تستخدمها لشي ثاني. وبيانات زبائنك تخص محلك، وولف ولاء مسؤولة عن حفظها.":"Walaa Loyalty keeps data so the service can work, such as staff sign-in and customer stamps, and uses it for nothing else. Your customers’ data belongs to your store, and Walaa Loyalty is responsible for looking after it.",
+"2. البيانات اللي نحفظها":"2. The data we keep",
+"إذا ألغى التاجر اشتراكه، يبقى محله شغّال لين تنتهي مدته، وبعدها بـ30 يوم تنحذف بيانات المحل وزبائنه وموظفينه تلقائياً. ويقدر يتراجع قبلها.":"If a merchant cancels, the store keeps working until its period ends. 30 days after that, the data of the store, its customers and its staff is deleted automatically. The merchant can change their mind before then.",
+"إلغاء الاشتراك":"Cancel subscription",
+"اشتراكك ملغي":"Your subscription is cancelled",
+"التراجع عن الإلغاء":"Undo cancellation",
+"تلغي اشتراكك؟":"Cancel your subscription?",
+"خلّ اشتراكي":"Keep my subscription",
+"انلغى اشتراكك":"Your subscription was cancelled",
+"رجع اشتراكك، وما راح ينحذف شي":"Your subscription is back. Nothing will be deleted",
+"عندك 30 يوم ترجع فيها عن قرارك.":"You have 30 days to change your mind.",
+"ما فيه تاريخ حذف، لأن اشتراكك بدون نهاية.":"There is no deletion date, because your subscription has no end date.",
+"صاحب المتجر بس يقدر يلغي الاشتراك":"Only the store owner can cancel the subscription",
+"محلك يبقى شغّال لين تنتهي مدتك، وبعدها بـ30 يوم تنحذف بياناتك تلقائياً.":"Your store keeps working until your period ends. 30 days after that, your data is deleted automatically.",
+"بعدها ينحذف محلك وزبائنك وأختامهم وحسابات موظفينك، وما نقدر نرجّعها.":"After that your store, customers, their stamps and your staff accounts are deleted, and we cannot bring them back.",
 "1. الخدمة":"1. The service",
 "ولف ولاء منصة تعطي المحلات بطاقات ولاء رقمية لزبائنها.":"Walaa Loyalty gives stores digital loyalty cards for their customers.",
 "بعد التسجيل تراجع الإدارة طلبك، ويشتغل حسابك بعد الموافقة.":"We review your application after you sign up, and your account works once it is approved.",
@@ -10,10 +27,7 @@ const P={
 "بيانات محلك لازم تكون صحيحة، وأنت مسؤول عن حسابك وحسابات موظفينك.":"Your store details must be correct, and you are responsible for your account and your staff accounts.",
 "المكافآت يحددها المحل، وهو المسؤول عن تسليمها لزبائنه.":"The store sets its rewards and is responsible for giving them to its customers.",
 "ارفع شعار تملكه أو مسموح لك تستخدمه.":"Upload only a logo you own or are allowed to use.",
-"هنا نوضح لك وش البيانات اللي ناخذها، وليش، ومين يشوفها، وكيف تطلب حذفها. وتشمل موقع ولف ولاء ولوحة التاجر وصفحة الموظف وبطاقة الزبون.":"This explains what data we take, why, who sees it and how to ask for its deletion. It covers the Walaa Loyalty website, the merchant dashboard, the staff page and the customer card.",
 "1. مين المسؤول عن البيانات":"1. Who is responsible for the data",
-"ولف ولاء مسؤولة عن بيانات حسابات التجار والموظفين. وبيانات بطاقات الزبائن تخص المحل صاحب البطاقة، وولف ولاء تشغّلها له.":"Walaa Loyalty is responsible for merchant and staff account data. Customer card data belongs to the store that issued the card, and Walaa Loyalty runs it on the store’s behalf.",
-"2. البيانات اللي ناخذها":"2. The data we take",
 "التاجر: الاسم، واسم المحل ونشاطه ومدينته، والجوال، والبريد، والشعار، والفروع، وأوقات العمل.":"Merchant: name, store name, activity and city, mobile, email, logo, branches and opening hours.",
 "الموظف: الاسم والجوال وصلاحياته، والأختام والمكافآت اللي سجّلها.":"Staff: name, mobile, permissions, and the stamps and rewards they recorded.",
 "الزبون: ما نطلب اسمه ولا جواله. نحفظ أختامه ومكافآته ووقت زياراته.":"Customer: we do not ask for a name or mobile. We keep their stamps, rewards and visit times.",
@@ -38,7 +52,6 @@ const P={
 "6. مدة الحفظ والحذف":"6. Keeping and deleting data",
 "نحفظ البيانات طول ما الحساب أو البطاقة شغّالة.":"We keep the data for as long as the account or card is active.",
 "إذا طلبت الحذف، نتأكد إنك صاحب البيانات ثم نحذفها، إلا اللي يلزمنا النظام نحتفظ فيه.":"If you ask for deletion, we confirm the data is yours and then delete it, except what the law requires us to keep.",
-"إيقاف الاشتراك ما يحذف الحساب لحاله، لازم تطلب الحذف.":"Stopping the subscription does not delete the account by itself. You need to ask for deletion.",
 "7. حقوقك":"7. Your rights",
 "تقدر تعرف وش عندنا عنك، وتاخذ نسخة منه، وتصححه، وتطلب حذفه، وتسحب موافقتك. ولك حق الشكوى عند الجهة المختصة.":"You can find out what we hold about you, get a copy, correct it, ask for its deletion and withdraw your consent. You also have the right to complain to the competent authority.",
 "8. حماية البيانات":"8. Protecting the data",
@@ -1151,6 +1164,8 @@ const P={
 };
 /* Sentences built around a number or a name. The captured part is translated only if it is a known phrase. */
 const R=[
+[/^تنحذف بيانات محلك يوم (\S+)\. تقدر ترجع عن الإلغاء قبل هذا اليوم\.$/,m=>'Your store data will be deleted on '+m[1]+'. You can undo the cancellation before that day.'],
+[/^محلك يبقى شغّال لين ينتهي اشتراكك \((\S+)\)، وعندك بعدها 30 يوم ترجع فيها عن قرارك\.$/,m=>'Your store keeps working until your subscription ends ('+m[1]+'). After that you have 30 days to change your mind.'],
 [/^باقي (.+) على انتهاء اشتراكك$/,m=>'Your subscription ends in '+num(m[1])],
 [/^(\d+) (ص|م)$/,m=>m[1]+(m[2]==='ص'?' AM':' PM')],[/^اجمع (\d+) أختام$/,m=>'Collect '+m[1]+' stamps'],
 [/^باقي (.+)$/,m=>num(m[1])+' left'],[/^(\d+) من (\d+)$/,m=>m[1]+' of '+m[2]],[/^من (\d+)$/,m=>'of '+m[1]],

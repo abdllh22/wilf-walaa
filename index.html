@@ -78,7 +78,7 @@ body{margin:0}
 .faq p{padding-bottom:20px!important}
 .purple{background:var(--purple)}.purple .in,.foot .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 28px}
 .foot{background:var(--deep);color:#ddd0ec}.foot .in{padding-block:30px;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:18px}.foot .brand{color:#fff}
-.foot small{text-align:center}.pop{position:relative;border:0;background:none;padding:1px;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}#popHeart{transform-box:fill-box;transform-origin:center}.bit{position:absolute;top:50%;left:50%;pointer-events:none}.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-block:-18px -10px}.legal a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.foot .brand{flex-direction:column;gap:8px;margin:0}.social{display:grid;justify-items:center;gap:8px;color:#fff}.social .mail{margin-top:10px;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px}.soclist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.soclist>*{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}.soclist a:hover{background:rgba(255,255,255,.2)}
+.foot small{text-align:center}.pop{flex:none;position:relative;z-index:6;margin:-1px;border:0;background:none;padding:1px;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.popheart{transform-box:fill-box;transform-origin:center}.bit{position:absolute;top:50%;left:50%;pointer-events:none}.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-block:-18px -10px}.legal a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.foot .brand{flex-direction:column;gap:8px;margin:0}.social{display:grid;justify-items:center;gap:8px;color:#fff}.social .mail{margin-top:10px;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px}.soclist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.soclist>*{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}.soclist a:hover{background:rgba(255,255,255,.2)}
 .cards .card{flex:0 0 200px;padding:14px;gap:10px;border-radius:16px}.cards .row{gap:8px}.cards .row:not(:first-child) b{font-size:13px;white-space:nowrap}.cards small{font-size:13px}.cards .marks{gap:6px}.cards .marks svg{width:30px;height:30px}.cards .code{padding:7px;border-radius:12px}.cards .code svg{width:52px;height:52px}.dark .in{padding-block:clamp(26px,3.5vw,44px)}@media(max-width:700px){.cards{margin-inline:-20px;padding:0 20px 6px}.cards .card{flex-basis:180px}}
 @media(max-width:860px){.links{display:none}.menu{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -87,7 +87,7 @@ body{margin:0}
 <body>
 <div class="page">
 <header class="bar"><div class="in">
-<div class="brand"><img class="wlogo" src="./logo.svg" width="42" height="42" alt="">ولف ولاء</div>
+<div class="brand"><button type="button" class="pop" aria-label="اضغط القلب"><svg class="wlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#54258c"/><path class="popheart" d="M24 35.200C17 30.100 12 25.900 12 20.300A6.500 6.500 0 0 1 24 17.100 6.500 6.500 0 0 1 36 20.300C36 25.900 31 30.100 24 35.200z" fill="#fff" stroke="#fff" stroke-width="1.400" stroke-linejoin="round"/></svg></button>ولف ولاء</div>
 <nav class="links" aria-label="أقسام الصفحة"><a href="#features">المزايا</a><a href="#how">كيف يعمل</a><a href="#price">السعر</a><a href="#faq">الأسئلة</a><a href="merchant-login.html">دخول التاجر</a></nav>
 <a class="btn small" href="register.html">سجّل محلك</a>
 <details class="menu"><summary aria-label="القائمة"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="#features">المزايا</a><a href="#how">كيف يعمل</a><a href="#price">السعر</a><a href="#faq">الأسئلة</a><a href="merchant-login.html">دخول التاجر</a></div></details>
@@ -151,7 +151,7 @@ body{margin:0}
 </div></section>
 <section class="purple"><div class="in"><h2 style="flex:1 1 340px">خلّ أول ختم يكون اليوم</h2><a class="btn white" href="register.html">سجّل محلك مجاناً</a></div></section>
 </main>
-<footer class="foot"><div class="in"><div class="brand"><button type="button" class="pop" id="pop" aria-label="اضغط القلب"><svg class="wlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#ffffff"/><path id="popHeart" d="M24 35.200C17 30.100 12 25.900 12 20.300A6.500 6.500 0 0 1 24 17.100 6.500 6.500 0 0 1 36 20.300C36 25.900 31 30.100 24 35.200z" fill="var(--deep)" stroke="var(--deep)" stroke-width="1.400" stroke-linejoin="round"/></svg></button>ولف ولاء</div><div class="social" id="social"><b>للتواصل عبر القنوات</b><a class="mail" href="mailto:walaa.manager@gmail.com" dir="ltr">walaa.manager@gmail.com</a></div><nav class="legal" aria-label="السياسات"><a href="./privacy.html">سياسة الخصوصية</a><a href="./terms.html">الشروط والأحكام</a></nav><small>© 2026 ولف ولاء، جميع الحقوق محفوظة</small></div></footer>
+<footer class="foot"><div class="in"><div class="brand"><button type="button" class="pop" aria-label="اضغط القلب"><svg class="wlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#ffffff"/><path class="popheart" d="M24 35.200C17 30.100 12 25.900 12 20.300A6.500 6.500 0 0 1 24 17.100 6.500 6.500 0 0 1 36 20.300C36 25.900 31 30.100 24 35.200z" fill="var(--deep)" stroke="var(--deep)" stroke-width="1.400" stroke-linejoin="round"/></svg></button>ولف ولاء</div><div class="social" id="social"><b>للتواصل عبر القنوات</b><a class="mail" href="mailto:walaa.manager@gmail.com" dir="ltr">walaa.manager@gmail.com</a></div><nav class="legal" aria-label="السياسات"><a href="./privacy.html">سياسة الخصوصية</a><a href="./terms.html">الشروط والأحكام</a></nav><small>© 2026 ولف ولاء، جميع الحقوق محفوظة</small></div></footer>
 </div>
 <script>
 (() => {
@@ -172,10 +172,12 @@ body{margin:0}
 })();
 </script>
 <script>
-// Press the heart in the footer: it bursts into little hearts, then comes back.
-(() => {
-  const btn = document.getElementById('pop'), heart = document.getElementById('popHeart');
-  if (!btn || !heart.animate) return;
+// Press the heart, in the header or the footer: it bursts into little hearts, then comes back.
+document.querySelectorAll('.pop').forEach(btn => {
+  const heart = btn.querySelector('.popheart');
+  if (!heart.animate) return;
+  // The colours of the lavender flower. The thin edge keeps white visible on white, and brown on the dark footer.
+  const colours = [['#ffffff', '#a97be0'], ['#9b63dc', '#9b63dc'], ['#3fa35b', '#3fa35b'], ['#f28a2e', '#f28a2e'], ['#5b3216', '#c9a27e']];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let busy = false;
   btn.addEventListener('click', () => {
@@ -190,12 +192,12 @@ body{margin:0}
       { transform: 'scale(0)', opacity: 0, offset: .22 }, { transform: 'scale(0)', opacity: 1, offset: .66 },
       { transform: 'scale(1.22)', opacity: 1, offset: .84 }, { transform: 'scale(1)', opacity: 1 }
     ], { duration: 2200, easing: 'ease-out' }).finished.then(done, done);
-    for (let i = 0; i < 14; i++) {
-      const size = 9 + Math.random() * 9, turn = i / 14 * 2 * Math.PI + Math.random() * .4, far = 44 + Math.random() * 34;
+    for (let i = 0; i < 15; i++) {
+      const size = 11 + Math.random() * 9, turn = i / 15 * 2 * Math.PI + Math.random() * .4, far = 44 + Math.random() * 34;
       const x = Math.cos(turn) * far, y = Math.sin(turn) * far, spin = (Math.random() - .5) * 140;
       const bit = document.createElement('span');
       bit.className = 'bit'; bit.style.cssText = 'margin:' + -size / 2 + 'px;opacity:0';
-      bit.innerHTML = '<svg viewBox="10.5 11.5 27 25.5" width="' + size + '" height="' + size + '" style="display:block" aria-hidden="true"><path d="' + heart.getAttribute('d') + '" fill="' + ['#ffffff', '#c9a7f0', '#a97be0'][i % 3] + '"/></svg>';
+      bit.innerHTML = '<svg viewBox="10 11 28 26.5" width="' + size + '" height="' + size + '" style="display:block" aria-hidden="true"><path d="' + heart.getAttribute('d') + '" fill="' + colours[i % 5][0] + '" stroke="' + colours[i % 5][1] + '" stroke-width="1.6"/></svg>';
       btn.append(bit);
       const gone = () => bit.remove();
       bit.animate([
@@ -205,7 +207,7 @@ body{margin:0}
       ], { duration: 1450, delay: 370, easing: 'cubic-bezier(.15,.7,.4,1)' }).finished.then(gone, gone);
     }
   });
-})();
+});
 </script>
 <script src="./config.js"></script>
 <script src="./social.js"></script>

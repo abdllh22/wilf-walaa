@@ -147,12 +147,18 @@ window.WalaaHome = ({ sb, go, toast, origin, esc }) => {
   async function load() {
     const mine = ++request, { data: d, error } = await sb.rpc('merchant_home', { p_org: org.id, p_days: days });
     if (mine !== request) return;
+    if ((error || !d) && data) return; // a failed refresh keeps the numbers already shown
     if (error || !d) { $('homeNumbers').innerHTML = '<p class="muted">تعذر تحميل الأرقام، حدّث الصفحة</p>'; return; }
     data = d; renderSteps(); renderNumbers(); renderTimes();
     // The question opens by itself once per store, on any device; later it is under "أوقات العمل".
     if (!asked) { asked = true; if (!data.hours_asked) { openHours(); await sb.rpc('save_opening_hours', { p_org: org.id, p_hours: null }); } }
   }
+  // The card is taken on another page, so check the steps again whenever the merchant comes back here.
+  const refresh = () => { if (data && document.visibilityState === 'visible' && $('home').classList.contains('active')) load(); };
+  document.addEventListener('visibilitychange', refresh);
+  ['focus', 'pageshow'].forEach(k => window.addEventListener(k, refresh));
   return {
+    refresh,
     async show(o, p) { org = o; program = p; const r = await sb.from('card_designs').select('display_name,logo_path,stamp_shape,background_color').eq('organization_id', org.id).maybeSingle(); design = r.data || {}; renderCode(); await load(); }
   };
 };

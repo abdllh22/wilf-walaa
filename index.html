@@ -83,7 +83,16 @@ body{margin:0}
 @media(max-width:860px){.links{display:none}.menu{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<style>/* One logo and one name style on every page */.wlogo{display:block;flex:none;width:42px;height:42px}.brand:not(footer .brand){display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#17131d}.brand:not(footer .brand) h1,.brand:not(footer .brand) strong{font-size:19px;font-weight:800;color:#17131d}</style></head>
+<style>/* One logo and one name style on every page */.wlogo{display:block;flex:none;width:42px;height:42px}.brand:not(footer .brand){display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#17131d}.brand:not(footer .brand) h1,.brand:not(footer .brand) strong{font-size:19px;font-weight:800;color:#17131d}</style><script>
+// A shared link always opens at the top, even one copied after using the menu.
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]'), to = link && document.getElementById(link.getAttribute('href').slice(1));
+  if (!to) return;
+  e.preventDefault(); link.closest('details.menu')?.removeAttribute('open'); to.scrollIntoView();
+});
+</script>
+</head>
 <body>
 <div class="page">
 <header class="bar"><div class="in">

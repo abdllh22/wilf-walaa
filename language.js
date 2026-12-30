@@ -2,7 +2,7 @@
 const KEY='wilf-walaa-language';
 const P={
 "قيّم التطبيق بضغطة قلب":"Rate the app with a tap of the heart",
-"كم مرة انضغط القلب":"Times the heart was pressed",
+"كم واحد ضغط القلب":"People who pressed the heart",
 "انتهت تجربتك المجانية":"Your free trial has ended",
 "تجربتك المجانية تنتهي اليوم":"Your free trial ends today",
 "انتهى اشتراك المحل. يرجع الختم بعد التجديد.":"The store subscription has ended. Stamping returns after renewal.",

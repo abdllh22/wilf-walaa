@@ -124,9 +124,9 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
       ['email', 'password', 'confirm'].forEach(k => { document.getElementById(k + 'Group').hidden = true; });
       ['email', 'password', 'confirmPassword'].forEach(k => { document.getElementById(k).disabled = true; });
       document.getElementById('title').textContent = 'باقي بيانات محلك';
-      document.getElementById('lead').textContent = 'دخلت بحساب ' + user.email + '. كمّل البيانات عشان نراجع طلبك.';
+      document.getElementById('lead').textContent = 'دخلت بحساب ' + user.email + '. كمّل البيانات وتبدأ على طول.';
       document.getElementById('ownerName').value = user.user_metadata?.full_name || '';
-      submitBtn.textContent = 'إرسال الطلب';
+      submitBtn.textContent = 'إنشاء حساب التاجر';
     });
   }
   document.querySelectorAll('.toggle').forEach(button => button.addEventListener('click', () => {
@@ -161,10 +161,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
           p_category_code: category, p_subcategory_code: subcategory, p_city: payload.city
         });
         if (error) throw error;
-        await db.auth.signOut();
-        form.hidden = true;
-        showMessage('وصلنا طلب متجرك. بعد موافقة الإدارة تقدر تدخل بحساب Google نفسه.', 'success');
-        form.after(message);
+        window.location.replace('./merchant-login.html');
         return;
       }
       const { data, error } = await db.auth.signUp({
@@ -178,9 +175,9 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
       if (error) throw error;
       if (!data.user) throw new Error('لم يرجع نظام المصادقة بيانات الحساب. حاول مرة أخرى.');
       if (data.session) {
-        showMessage('تم إنشاء الحساب وإرسال طلب تسجيل المتجر للمراجعة. لن تتمكن من دخول لوحة التاجر حتى تتم الموافقة على الطلب.', 'success');
+        showMessage('متجرك جاهز. ادخل من صفحة دخول التاجر.', 'success');
       } else {
-        showMessage('تم إنشاء الحساب مبدئياً. تحقق من بريدك الإلكتروني واضغط رابط تأكيد البريد، ثم انتظر موافقة إدارة ولف ولاء على طلب المتجر.', 'success');
+        showMessage('باقي خطوة: افتح إيميلك واضغط رابط التأكيد، وبعدها تدخل لوحة متجرك على طول.', 'success');
       }
       form.reset();
     } catch (error) {
@@ -188,7 +185,7 @@ footer{text-align:center;padding:20px;color:#aaa5b0;font-size:12px}
       showMessage(msg.includes('rate limit') || msg.includes('email rate') ? 'ما قدرنا نرسل رسالة التأكيد الحين. جرّب بعد ساعة، أو راسلنا على walaa.manager@gmail.com' : 'تعذر إنشاء الحساب: ' + msg, 'error');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = googleUser ? 'إرسال الطلب' : 'إنشاء حساب التاجر';
+      submitBtn.textContent = 'إنشاء حساب التاجر';
     }
   });
 })();

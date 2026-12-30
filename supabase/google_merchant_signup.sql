@@ -1,5 +1,5 @@
 -- Lets a merchant who signed in with Google submit store details.
--- Mirrors private.handle_new_merchant_signup(): the request stays pending until a platform admin approves it.
+-- Mirrors private.handle_new_merchant_signup(): the store is approved right away.
 create or replace function public.complete_merchant_signup(
   p_owner_full_name text, p_store_name text, p_phone text,
   p_category_code text, p_subcategory_code text, p_city text
@@ -46,6 +46,8 @@ begin
     (user_id, owner_full_name, store_name, phone, email, activity_category_code, activity_subcategory_code, form_data, status)
   values (v_uid, v_owner, v_store, v_phone, v_email, p_category_code, p_subcategory_code,
           jsonb_build_object('city', nullif(trim(p_city), '')), 'pending');
+  -- The update fires private.sync_merchant_approval(), which activates the store and its free month.
+  update public.merchant_registration_requests set status = 'approved', reviewed_at = now() where user_id = v_uid;
 end;
 $$;
 revoke all on function public.complete_merchant_signup(text, text, text, text, text, text) from public, anon;

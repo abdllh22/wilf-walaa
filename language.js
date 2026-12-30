@@ -1,6 +1,21 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"متجرك جاهز. ادخل من صفحة دخول التاجر.":"Your store is ready. Sign in from the merchant sign-in page.",
+"باقي خطوة: افتح إيميلك واضغط رابط التأكيد، وبعدها تدخل لوحة متجرك على طول.":"One step left: open your email and press the confirmation link. Then you can enter your store dashboard right away.",
+"متجرك موقوف حالياً. تواصل مع إدارة ولف ولاء.":"Your store is suspended right now. Contact Walaa Loyalty.",
+"على طول. سجّل محلك وأكّد إيميلك، وتدخل لوحة التاجر.":"Right away. Register your store, confirm your email, and enter the merchant dashboard.",
+"يشتغل حسابك بعد ما تسجّل وتأكد إيميلك. وتقدر الإدارة توقف أي متجر أو تحذفه إذا خالف الشروط.":"Your account works once you sign up and confirm your email. We can suspend or delete any store that breaks the terms.",
+"حذف المتجر":"Delete store",
+"نفتح الحسابات وندير الاشتراك.":"To open accounts and manage subscriptions.",
+"إدارة ولف ولاء، لمتابعة المتاجر وتشغيل المنصة.":"Walaa Loyalty management, to look after stores and run the platform.",
+"المتجر يشتغل على طول بعد التسجيل. تقدر توقف أي متجر أو ترجّعه من هنا.":"Stores work right after sign-up. You can suspend a store or bring it back here.",
+"المتاجر المسجلة وإيقافها أو تفعيلها":"Registered stores, and suspending or activating them",
+"إيقاف المتجر":"Suspend store",
+"تفعيل المتجر":"Activate store",
+"كل المتاجر":"All stores",
+"شغّالة":"Active",
+"موقوفة":"Suspended",
 "اضغط القلب":"Press the heart",
 "ما قدرنا نرسل رسالة التأكيد الحين. جرّب بعد ساعة، أو راسلنا على walaa.manager@gmail.com":"We couldn’t send the confirmation email right now. Try again in an hour, or email us at walaa.manager@gmail.com",
 "ما حمّلت بعض بيانات اللوحة. حدّث الصفحة وجرّب مرة ثانية.":"Some dashboard data didn’t load. Refresh the page and try again.",
@@ -1204,7 +1219,7 @@ const R=[
 [/^من (\S+) إلى (\S+)$/,m=>m[1]+' to '+m[2]],
 [/^أهلاً بك في ([\s\S]+)$/,m=>'Welcome to '+m[1]],[/^مرحبًا بك، ([\s\S]+)$/,m=>'Welcome, '+m[1]],
 [/^بطاقة ولاء ([\s\S]+)$/,m=>m[1]+' loyalty card'],[/^اجمع (\d+) أختام، ومكافأتك: ([\s\S]*)$/,m=>'Collect '+m[1]+' stamps. Your reward: '+m[2]],
-[/^عميل (\S+)$/,m=>'Customer '+m[1]],[/^دخلت بحساب (\S+)\. كمّل البيانات عشان نراجع طلبك\.$/,m=>'Signed in as '+m[1]+'. Complete your details so we can review your application.'],
+[/^عميل (\S+)$/,m=>'Customer '+m[1]],[/^دخلت بحساب (\S+)\. كمّل البيانات وتبدأ على طول\.$/,m=>'Signed in as '+m[1]+'. Complete your details and start right away.'],
 [/^تمت إضافة الختم بنجاح\. الرصيد الحالي: (\d+) من (\d+)( — المكافأة جاهزة!)?$/,m=>'Stamp added. Current balance: '+m[1]+' of '+m[2]+(m[3]?' — the reward is ready!':'')],
 [/^انضاف الختم\. الرصيد (\d+) من (\d+)(\. المكافأة جاهزة!)?$/,m=>'Stamp added. Balance '+m[1]+' of '+m[2]+(m[3]?'. The reward is ready!':'')],
 [/^انصرفت المكافأة\. الرصيد الباقي (\d+)$/,m=>'Reward redeemed. Remaining balance '+m[1]]

@@ -19,19 +19,27 @@ Deno.serve(async (req) => {
     let deleted = 0, failed = 0;
     for (const org of (await call("due_store_closings")) as string[]) {
       try {
+        // purge_store checks the date again, so a store that renewed meanwhile stays.
+        if (await call("purge_store", { p_org: org })) deleted++;
+      } catch (e) {
+        failed++;
+        console.error("close-stores", org, (e as Error).message);
+      }
+    }
+    // Logo files of every deleted store, including those the general manager deleted.
+    for (const org of (await call("closed_store_files")) as string[]) {
+      try {
         const logos = db.storage.from("card-logos");
         const { data: files, error } = await logos.list(org, { limit: 1000 });
         if (error) throw error;
-        // purge_store checks the date again, so a store that renewed meanwhile stays.
-        if (!(await call("purge_store", { p_org: org }))) continue;
-        deleted++;
         if (files?.length) {
           const { error: gone } = await logos.remove(files.map((f) => `${org}/${f.name}`));
           if (gone) throw gone;
         }
+        await call("closed_store_files", { p_done: org });
       } catch (e) {
         failed++;
-        console.error("close-stores", org, (e as Error).message);
+        console.error("close-stores files", org, (e as Error).message);
       }
     }
     return reply({ deleted, failed });

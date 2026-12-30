@@ -89,7 +89,7 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
   </div>
   <h2 class="section-title">إدارة المنصة</h2>
   <div class="panel">
-   <button class="menu-row" data-page="merchants"><span class="menu-icon"><svg width="27" height="27" aria-hidden="true"><use href="#i-merchants"/></svg></span><span class="menu-copy"><b>إدارة التجار</b><small>طلبات التسجيل واعتماد المتاجر ومتابعتها</small></span><span class="chev">‹</span></button>
+   <button class="menu-row" data-page="merchants"><span class="menu-icon"><svg width="27" height="27" aria-hidden="true"><use href="#i-merchants"/></svg></span><span class="menu-copy"><b>إدارة التجار</b><small>المتاجر المسجلة وإيقافها أو تفعيلها</small></span><span class="chev">‹</span></button>
    <button class="menu-row" data-page="employees"><span class="menu-icon"><svg width="27" height="27" aria-hidden="true"><use href="#i-employees"/></svg></span><span class="menu-copy"><b>إدارة الموظفين</b><small>الموظفون والمشرفون والاعتمادات والصلاحيات</small></span><span class="chev">‹</span></button>
    <button class="menu-row" data-page="reports"><span class="menu-icon"><svg width="27" height="27" aria-hidden="true"><use href="#i-reports"/></svg></span><span class="menu-copy"><b>التقارير والإحصائيات</b><small>تقارير المشرفين ومتابعة أداء المنصة</small></span><span class="chev">‹</span></button>
    <button class="menu-row" data-page="social"><span class="menu-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="#17131c" aria-hidden="true"><path d="M17.500 2.500a3.500 3.500 0 0 0-3.400 4.330L8.700 9.900a3.500 3.500 0 1 0 0 4.200l5.400 3.070a3.500 3.500 0 1 0 1-1.740l-5.400-3.060a3.520 3.520 0 0 0 0-.74l5.400-3.060a3.500 3.500 0 1 0 2.400-6.070z"/></svg></span><span class="menu-copy"><b>حسابات التواصل</b><small>العلامات اللي تطلع في آخر الصفحة الرئيسية</small></span><span class="chev">‹</span></button>
@@ -101,8 +101,8 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
 
  <section class="page" id="merchants">
   <div class="page-head"><h2>إدارة التجار</h2><button class="secondary" data-refresh="merchants">تحديث ↻</button></div>
-  <p class="note">مراجعة طلبات تسجيل التجار واعتمادها أو رفضها.</p>
-  <div class="toolbar"><select id="merchantFilter"><option value="pending">قيد الانتظار</option><option value="all">كل الطلبات</option><option value="approved">مقبولة</option><option value="rejected">مرفوضة</option></select><input id="merchantSearch" placeholder="بحث باسم المتجر أو المالك"></div>
+  <p class="note">المتجر يشتغل على طول بعد التسجيل. تقدر توقف أي متجر أو ترجّعه من هنا.</p>
+  <div class="toolbar"><select id="merchantFilter"><option value="all">كل المتاجر</option><option value="approved">شغّالة</option><option value="rejected">موقوفة</option><option value="pending">قيد الانتظار</option></select><input id="merchantSearch" placeholder="بحث باسم المتجر أو المالك"></div>
   <div id="merchantList"></div>
  </section>
 
@@ -186,16 +186,25 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
   if(!rows.length){$('merchantList').innerHTML='<div class="empty">لا توجد طلبات مطابقة.</div>';return;}
   $('merchantList').innerHTML=rows.map(x=>{
    const city=x.form_data&&typeof x.form_data==='object'?x.form_data.city:'';
-   const action=x.status==='pending'?'<div class="actions"><button class="primary" data-merchant="'+esc(x.id)+'" data-decision="approved">اعتماد</button><button class="secondary" data-merchant="'+esc(x.id)+'" data-decision="rejected">رفض</button></div>':'';
-   return '<article class="record"><h3>'+esc(x.store_name)+'</h3><div class="details"><div class="detail"><strong>صاحب المتجر:</strong> '+esc(x.owner_full_name)+'</div><div class="detail"><strong>الجوال:</strong> '+esc(x.phone)+'</div><div class="detail"><strong>البريد:</strong> '+esc(x.email)+'</div><div class="detail"><strong>النشاط:</strong> '+esc([x.activity_category_code,x.activity_subcategory_code].filter(Boolean).join(' / '))+'</div><div class="detail"><strong>الحالة:</strong> <span class="pill '+esc(x.status)+'">'+statusName(x.status)+'</span></div>'+(city?'<div class="detail"><strong>المدينة:</strong> '+esc(city)+'</div>':'')+'</div><p class="note">تاريخ الطلب: '+date(x.created_at)+'</p>'+action+'</article>';
+   const btn=(d,c,t)=>'<button class="'+c+'" data-merchant="'+esc(x.id)+'" data-decision="'+d+'">'+t+'</button>';
+   const action='<div class="actions">'+(x.status==='pending'?btn('approved','primary','اعتماد')+btn('rejected','secondary','رفض'):x.status==='approved'?btn('rejected','secondary','إيقاف المتجر'):btn('approved','primary','تفعيل المتجر'))+'<button class="secondary" style="color:var(--red)" data-delete-store="'+esc(x.id)+'">حذف المتجر</button></div>';
+   return '<article class="record"><h3>'+esc(x.store_name)+'</h3><div class="details"><div class="detail"><strong>صاحب المتجر:</strong> '+esc(x.owner_full_name)+'</div><div class="detail"><strong>الجوال:</strong> '+esc(x.phone)+'</div><div class="detail"><strong>البريد:</strong> '+esc(x.email)+'</div><div class="detail"><strong>النشاط:</strong> '+esc([x.activity_category_code,x.activity_subcategory_code].filter(Boolean).join(' / '))+'</div><div class="detail"><strong>الحالة:</strong> <span class="pill '+esc(x.status)+'">'+({approved:'نشط',rejected:'موقوف'}[x.status]||statusName(x.status))+'</span></div>'+(city?'<div class="detail"><strong>المدينة:</strong> '+esc(city)+'</div>':'')+'</div><p class="note">تاريخ الطلب: '+date(x.created_at)+'</p>'+action+'</article>';
   }).join('');
  }
  async function reviewMerchant(id,decision){
-  const row=merchantRows.find(x=>x.id===id);if(!row||row.status!=='pending'||!confirm((decision==='approved'?'اعتماد':'رفض')+' طلب متجر '+row.store_name+'؟'))return;
-  let note=decision==='rejected'?(prompt('سبب الرفض (اختياري):','')||'').trim():null;
-  const {data,error}=await db.from('merchant_registration_requests').update({status:decision,reviewed_by:user.id,reviewed_at:new Date().toISOString(),review_note:note||null}).eq('id',id).eq('status','pending').select('id').maybeSingle();
+  const row=merchantRows.find(x=>x.id===id);if(!row||row.status===decision||!confirm((decision==='approved'?'تفعيل':'إيقاف')+' متجر '+row.store_name+'؟'))return;
+  let note=decision==='rejected'?(prompt('السبب (اختياري):','')||'').trim():null;
+  const {data,error}=await db.from('merchant_registration_requests').update({status:decision,reviewed_by:user.id,reviewed_at:new Date().toISOString(),review_note:note||null}).eq('id',id).eq('status',row.status).select('id').maybeSingle();
   if(error){alert('تعذر تحديث الطلب: '+error.message);return;}if(!data){alert('لم يتغير الطلب؛ ربما تمت مراجعته مسبقاً.');return;}
   await loadMerchants();await loadOverview();
+ }
+ async function deleteStore(id){
+  const row=merchantRows.find(x=>x.id===id);if(!row)return;
+  const typed=prompt('بينحذف متجر '+row.store_name+' نهائياً، مع زبائنه وأختامهم وموظفينه، وما يرجع.\nللتأكيد اكتب: حذف','');
+  if(typed===null)return;if(typed.trim()!=='حذف'){alert('ما انحذف شي. لازم تكتب كلمة حذف.');return;}
+  const {error}=await db.rpc('admin_delete_store',{p_request:id});
+  if(error){alert('ما انحذف المتجر: '+error.message);return;}
+  await loadMerchants();await loadOverview();alert('انحذف متجر '+row.store_name+'.');
  }
  async function loadEmployees(){
   if(!user)return;
@@ -308,6 +317,7 @@ input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px var(--
  $('merchantFilter').addEventListener('change',renderMerchants);$('merchantSearch').addEventListener('input',renderMerchants);
  document.addEventListener('click',e=>{
   const m=e.target.closest('[data-merchant]');if(m)reviewMerchant(m.dataset.merchant,m.dataset.decision);
+  const del=e.target.closest('[data-delete-store]');if(del)deleteStore(del.dataset.deleteStore);
   const s=e.target.closest('[data-supervisor]');if(s)reviewSupervisor(s.dataset.supervisor,s.dataset.decision);
   const st=e.target.closest('[data-staff]');if(st)changeStaffStatus(st.dataset.staff,st.dataset.status);
   const r=e.target.closest('[data-report]');if(r)reviewReport(r.dataset.report);

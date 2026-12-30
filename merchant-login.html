@@ -67,7 +67,7 @@ footer{text-align:center;color:#aaa5b0;font-size:12px;padding:20px}@media(max-wi
    if(!request){await db.auth.signOut();show('هذا الحساب ليس مرتبطاً بطلب تسجيل تاجر في ولف ولاء.','error');return;}
    if(request.status!=='approved'){
     await db.auth.signOut();
-    show(request.status==='pending'?'حسابك مسجل، وطلب متجرك قيد مراجعة الإدارة. ستتمكن من الدخول بعد الموافقة.':'طلب تسجيل متجرك غير مقبول حالياً. يرجى التواصل مع إدارة ولف ولاء.','error');return;
+    show(request.status==='pending'?'حسابك مسجل، وطلب متجرك قيد مراجعة الإدارة. ستتمكن من الدخول بعد الموافقة.':'متجرك موقوف حالياً. تواصل مع إدارة ولف ولاء.','error');return;
    }
    const {data:members,error:memberError}=await db.from('organization_members').select('organization_id,status').eq('user_id',userId).eq('role','owner').eq('status','active').limit(1);
    if(memberError)throw memberError;

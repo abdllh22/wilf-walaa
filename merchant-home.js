@@ -93,6 +93,11 @@ window.WalaaHome = ({ sb, go, toast, origin, esc }) => {
     $('tabBody').innerHTML = '<div class="big"><span>' + rows[0] + '</span><strong>' + rows[1] + '</strong><p>' + rows[2] + '</p></div>' + rows[3].map(r => '<div class="line"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
   }
   document.querySelectorAll('[data-hometab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.hometab; if (data) renderTab(); }));
+  let drawn = '';
+  function renderShop() { // redraw only when a figure changed, so the animation does not replay on every refresh
+    const d = { total: data.cards, added: data.new, people: data.people, back: data.back, heat: data.heat }, now = JSON.stringify(d);
+    if (now !== drawn) { drawn = now; ShopNumbers.render($('shopNumbers'), d, { plain: true }); }
+  }
   function renderTimes() {
     const m = heat(), sum = d => openSlots(d).reduce((a, h) => a + at(m, d, h), 0), totals = DAYS.map(([d]) => sum(d)), top = Math.max(1, ...totals), all = totals.reduce((a, b) => a + b, 0);
     if (day === null) day = all ? DAYS[totals.indexOf(Math.max(...totals))][0] : DAYS[0][0];
@@ -149,7 +154,7 @@ window.WalaaHome = ({ sb, go, toast, origin, esc }) => {
     if (mine !== request) return;
     if ((error || !d) && data) return; // a failed refresh keeps the numbers already shown
     if (error || !d) { $('homeNumbers').innerHTML = '<p class="muted">تعذر تحميل الأرقام، حدّث الصفحة</p>'; return; }
-    data = d; renderSteps(); renderNumbers(); renderTimes();
+    data = d; renderSteps(); renderNumbers(); renderShop(); renderTimes();
     // The question opens by itself once per store, on any device; later it is under "أوقات العمل".
     if (!asked) { asked = true; if (!data.hours_asked) { openHours(); await sb.rpc('save_opening_hours', { p_org: org.id, p_hours: null }); } }
   }

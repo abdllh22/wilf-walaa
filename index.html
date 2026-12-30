@@ -111,6 +111,7 @@ body{margin:0}
 <section id="features" class="pale"><div class="in">
 <h2>كل اللي يحتاجه ولاء محلك</h2><p class="soft">الأسماء والأرقام هنا أمثلة للعرض.</p>
 <div class="grid">
+<article class="box" style="grid-column:1/-1"><div><h3>محلك بالأرقام</h3><p class="soft">تعرف كم زبون عندك، وكم واحد رجع لك، وأي يوم وساعة يزحم محلك.</p></div><div id="shopNumbers"></div></article>
 <article class="box"><div><h3>تمسح وتختم من جوالك</h3><p class="soft">الكاميرا تقرأ بطاقة الزبون، والختم ينضاف في حسابه.</p></div><div class="list"><div><span><b>بطاقة الزبون</b><small>انقرت بالكاميرا</small></span><span class="tag">ختم جديد</span></div><div><span><b>رصيده الحين</b><small>باقي ختم على المكافأة</small></span><span class="tag">5 من 6</span></div></div></article>
 <article class="box"><div><h3>كل موظف وصلاحياته</h3><p class="soft">تحدد مين يختم، ومين يصرف المكافأة، ومين يشوف العملاء.</p></div><div class="list"><div><span><b>سارة</b><small>ختم ومكافآت</small></span><span class="tag">شغّال</span></div><div><span><b>فهد</b><small>ختم فقط</small></span><span class="tag">شغّال</span></div></div></article>
 <article class="box"><div><h3>كل عملية مسجلة</h3><p class="soft">الأختام والمكافآت محفوظة بتاريخها.</p></div><div class="list"><div><span><b>إضافة ختم</b><small>اليوم</small></span><span class="tag">+1</span></div><div><span><b>استبدال مكافأة</b><small>أمس</small></span><span class="tag">-6</span></div></div></article>
@@ -212,6 +213,14 @@ document.querySelectorAll('.pop').forEach(btn => {
 <script src="./config.js"></script>
 <script src="./social.js"></script>
 <script>WalaaSocial.footer(document.getElementById('social'));</script>
+<script src="./shop-numbers.js"></script>
+<script>
+{ // Sample store: busier in the evening and at the weekend.
+  const day = [38, 44, 41, 52, 78, 71, 64], hour = [6, 0, 9, 17, 42, 58]; // Sunday first, then four-hour blocks
+  const heat = day.flatMap((d, i) => hour.map((h, k) => [i, k * 4, Math.round(d * h / 132)]));
+  ShopNumbers.render(document.getElementById('shopNumbers'), { total: 486, added: 72, people: 214, back: 93, heat });
+}
+</script>
 <script src="./language.js" defer></script>
 <script>
 // The example cards drift by themselves in a loop. A finger or the mouse on them stops them, and they can still be swiped.

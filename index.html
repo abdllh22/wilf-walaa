@@ -225,7 +225,7 @@ document.querySelectorAll('.pop').forEach(btn => {
 <script src="./config.js"></script>
 <script>
 { // One shared count of heart presses, one for each visitor's device.
-  const box = document.getElementById('presses'), KEY = 'walaa-heart';
+  const box = document.getElementById('presses'), KEY = 'walaa-heart-pressed';
   let shown = null, counted = false;
   try { counted = localStorage.getItem(KEY) === '1'; } catch (e) {}
   const show = n => { shown = shown === null ? n : Math.max(shown, n); box.textContent = shown.toLocaleString('en-US'); box.hidden = false; };

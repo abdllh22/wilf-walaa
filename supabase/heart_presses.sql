@@ -5,7 +5,8 @@ create function public.heart_presses(p_add boolean default false) returns bigint
 language plpgsql security definer set search_path = '' as $$
 declare v bigint;
 begin
-  if p_add then update private.heart_presses set presses = presses + 1 returning presses into v;
+  -- The API refuses an update without a where clause.
+  if p_add then update private.heart_presses set presses = presses + 1 where singleton returning presses into v;
   else select presses into v from private.heart_presses; end if;
   return v;
 end; $$;

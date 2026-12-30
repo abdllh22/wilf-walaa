@@ -1,6 +1,8 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"انتهت تجربتك المجانية":"Your free trial has ended",
+"تجربتك المجانية تنتهي اليوم":"Your free trial ends today",
 "انتهى اشتراك المحل. يرجع الختم بعد التجديد.":"The store subscription has ended. Stamping returns after renewal.",
 "س":"S",
 "ح":"S",
@@ -1236,6 +1238,7 @@ const P={
 const R=[
 [/^تنحذف بيانات محلك يوم (\S+)\. تقدر ترجع عن الإلغاء قبل هذا اليوم\.$/,m=>'Your store data will be deleted on '+m[1]+'. You can undo the cancellation before that day.'],
 [/^محلك يبقى شغّال لين ينتهي اشتراكك \((\S+)\)، وعندك بعدها 30 يوم ترجع فيها عن قرارك\.$/,m=>'Your store keeps working until your subscription ends ('+m[1]+'). After that you have 30 days to change your mind.'],
+[/^باقي (.+) على نهاية تجربتك المجانية$/,m=>'Your free trial ends in '+num(m[1])],
 [/^باقي (.+) على انتهاء اشتراكك$/,m=>'Your subscription ends in '+num(m[1])],
 [/^(\d+) (ص|م)$/,m=>m[1]+(m[2]==='ص'?' AM':' PM')],[/^اجمع (\d+) أختام$/,m=>'Collect '+m[1]+' stamps'],
 [/^باقي (.+)$/,m=>num(m[1])+' left'],[/^(\d+) من (\d+)$/,m=>m[1]+' of '+m[2]],[/^من (\d+)$/,m=>'of '+m[1]],

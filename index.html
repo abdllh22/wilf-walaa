@@ -182,7 +182,7 @@ document.addEventListener('click', e => {
 })();
 </script>
 <script>
-// Press the heart, in the header or the footer: it bursts into little hearts, then comes back.
+// Press the heart, in the header or the footer: it bursts into twinkling dots, then comes back.
 document.querySelectorAll('.pop').forEach(btn => {
   const heart = btn.querySelector('.popheart');
   if (!heart.animate) return;
@@ -202,19 +202,20 @@ document.querySelectorAll('.pop').forEach(btn => {
       { transform: 'scale(0)', opacity: 0, offset: .22 }, { transform: 'scale(0)', opacity: 1, offset: .66 },
       { transform: 'scale(1.22)', opacity: 1, offset: .84 }, { transform: 'scale(1)', opacity: 1 }
     ], { duration: 2200, easing: 'ease-out' }).finished.then(done, done);
-    for (let i = 0; i < 15; i++) {
-      const size = 11 + Math.random() * 9, turn = i / 15 * 2 * Math.PI + Math.random() * .4, far = 44 + Math.random() * 34;
-      const x = Math.cos(turn) * far, y = Math.sin(turn) * far, spin = (Math.random() - .5) * 140;
+    for (let i = 0; i < 34; i++) {
+      const size = 3 + Math.random() * 5, turn = i / 34 * 2 * Math.PI + Math.random() * .4, far = 30 + Math.random() * 56;
+      const x = Math.cos(turn) * far, y = Math.sin(turn) * far, [fill, edge] = colours[i % 5];
       const bit = document.createElement('span');
-      bit.className = 'bit'; bit.style.cssText = 'margin:' + -size / 2 + 'px;opacity:0';
-      bit.innerHTML = '<svg viewBox="10 11 28 26.5" width="' + size + '" height="' + size + '" style="display:block" aria-hidden="true"><path d="' + heart.getAttribute('d') + '" fill="' + colours[i % 5][0] + '" stroke="' + colours[i % 5][1] + '" stroke-width="1.6"/></svg>';
+      bit.className = 'bit'; bit.style.cssText = 'width:' + size + 'px;height:' + size + 'px;margin:' + -size / 2 + 'px;border-radius:50%;background:' + fill + ';box-shadow:0 0 0 .8px ' + edge + ',0 0 ' + size * 1.6 + 'px ' + edge + ';opacity:0';
       btn.append(bit);
       const gone = () => bit.remove();
       bit.animate([
         { transform: 'translate(0,0) scale(.3)', opacity: 1 },
-        { transform: 'translate(' + x + 'px,' + y + 'px) scale(1) rotate(' + spin + 'deg)', opacity: 1, offset: .6 },
-        { transform: 'translate(' + x * 1.12 + 'px,' + (y + 22) + 'px) scale(.5) rotate(' + spin * 1.4 + 'deg)', opacity: 0 }
-      ], { duration: 1450, delay: 370, easing: 'cubic-bezier(.15,.7,.4,1)' }).finished.then(gone, gone);
+        { transform: 'translate(' + x * .8 + 'px,' + y * .8 + 'px) scale(1.2)', opacity: 1, offset: .4 },
+        { transform: 'translate(' + x * .92 + 'px,' + y * .92 + 'px) scale(.6)', opacity: .25, offset: .58 }, // twinkle
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(1.2)', opacity: 1, offset: .76 },
+        { transform: 'translate(' + x * 1.05 + 'px,' + (y + 8) + 'px) scale(.2)', opacity: 0 }
+      ], { duration: 1500, delay: 370, easing: 'cubic-bezier(.15,.7,.4,1)' }).finished.then(gone, gone);
     }
   });
 });

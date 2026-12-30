@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"انتهى اشتراك المحل. يرجع الختم بعد التجديد.":"The store subscription has ended. Stamping returns after renewal.",
 "س":"S",
 "ح":"S",
 "ن":"M",

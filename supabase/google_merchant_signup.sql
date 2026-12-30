@@ -46,7 +46,7 @@ begin
     (user_id, owner_full_name, store_name, phone, email, activity_category_code, activity_subcategory_code, form_data, status)
   values (v_uid, v_owner, v_store, v_phone, v_email, p_category_code, p_subcategory_code,
           jsonb_build_object('city', nullif(trim(p_city), '')), 'pending');
-  -- The update fires private.sync_merchant_approval(), which activates the store and its free month.
+  -- The update fires private.sync_merchant_approval(), which activates the store.
   update public.merchant_registration_requests set status = 'approved', reviewed_at = now() where user_id = v_uid;
 end;
 $$;

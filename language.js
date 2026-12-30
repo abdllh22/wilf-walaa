@@ -335,7 +335,7 @@ const P={
 "تمسح رمزه كل زيارة، لين ياخذ مكافأته.":"Scan their code on each visit until they earn a reward.",
 "عندك كتاجر":"For you as a merchant",
 "تسجّل محلك":"Register your store",
-"ونراجع طلبك ونفعّل حسابك.":"We review your application and activate your account.",
+"تأكد إيميلك وتدخل لوحتك على طول.":"Confirm your email and enter your dashboard right away.",
 "تجهّز بطاقتك":"Set up your card",
 "كم ختم، ووش المكافأة، وبأي لون.":"Choose the stamp count, reward, and colors.",
 "تشارك الرابط":"Share the link",

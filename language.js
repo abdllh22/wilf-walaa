@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"كم مرة انضغط القلب":"Times the heart was pressed",
 "انتهت تجربتك المجانية":"Your free trial has ended",
 "تجربتك المجانية تنتهي اليوم":"Your free trial ends today",
 "انتهى اشتراك المحل. يرجع الختم بعد التجديد.":"The store subscription has ended. Stamping returns after renewal.",

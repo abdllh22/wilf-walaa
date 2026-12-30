@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const KEY='wilf-walaa-language';
 const P={
+"قيّم التطبيق بضغطة قلب":"Rate the app with a tap of the heart",
 "كم مرة انضغط القلب":"Times the heart was pressed",
 "انتهت تجربتك المجانية":"Your free trial has ended",
 "تجربتك المجانية تنتهي اليوم":"Your free trial ends today",
